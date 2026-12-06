@@ -2,7 +2,17 @@
 
 **一座可运行的北宋汴京三维城。** 昼夜、四季、天气、节庆、一千二百名居民的一日行程，以及 39 条真实录音组成的声景，都跑在同一套模拟里。
 
-![汴京图志·东京梦华 全城鸟瞰](docs/images/hero.jpg)
+<p align="center">
+  <a href="https://github.com/micah928/little-town-3d/blob/main/docs/video/little-town-3d-promo.mp4">
+    <img src="docs/images/video-cover.jpg" alt="《汴京图志·东京梦华》1 分钟演示视频" width="100%">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/micah928/little-town-3d/blob/main/docs/video/little-town-3d-promo.mp4"><b>▶ 观看 1 分钟演示视频</b></a>
+  ·
+  <a href="https://micah928.github.io/little-town-3d-web/">在线版</a>
+</p>
 
 <p align="center">
   <img src="docs/images/plan-mode.jpg" alt="营造模式：路网、地块与营城图志" width="470">
