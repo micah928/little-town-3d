@@ -1,0 +1,368 @@
+/*
+ * Stage 8.2 · 十二时辰 strip/badge and the 二十四节气 wheel.
+ *
+ * Warm paper, ink, a gold hairline and one seal red. Everything is scoped to
+ * sh- / st- classes and every colour falls back, so the components render the
+ * same inside the dark shell as on a light surface. No global .panel override.
+ */
+
+.sh-strip,
+.sh-badge,
+.st-wheel,
+.st-glyph,
+.sh-glyph {
+  --sh-paper: var(--paper, #f2ead9);
+  --sh-ink: var(--ink, #2f2a24);
+  --sh-gold: var(--gold, #b0863f);
+  --sh-wash: var(--gold-wash, rgba(176, 134, 63, 0.16));
+  --sh-seal: var(--seal, #9e3b32);
+  --sh-line: rgba(47, 42, 36, 0.22);
+  --st-paper: var(--paper, #f2ead9);
+  --st-ink: var(--ink, #2f2a24);
+  --st-gold: var(--gold, #b0863f);
+  --st-wash: var(--gold-wash, rgba(176, 134, 63, 0.16));
+  --st-seal: var(--seal, #9e3b32);
+  --st-line: rgba(47, 42, 36, 0.22);
+}
+
+/* ---------- 十二时辰 · long scroll ---------- */
+
+.sh-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px 6px;
+  color: var(--sh-ink);
+  background: var(--sh-paper);
+  border: 1px solid var(--sh-line);
+  border-radius: 6px;
+  font-family: "Songti SC", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+}
+
+.sh-strip__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sh-strip__now {
+  font-size: var(--type-body);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sh-strip__aid {
+  flex: none;
+  font-size: var(--type-label);
+  letter-spacing: 0.02em;
+  color: rgba(47, 42, 36, 0.58);
+  font-variant-numeric: tabular-nums;
+}
+
+.sh-strip__rail {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--sh-line);
+  border-bottom: 1px solid var(--sh-line);
+}
+
+.sh-strip__seg {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 0;
+  padding: 5px 0 7px;
+  border-right: 1px solid rgba(47, 42, 36, 0.1);
+}
+
+.sh-strip__seg:last-child {
+  border-right: 0;
+}
+
+.sh-strip__seg.is-current {
+  background: linear-gradient(180deg, rgba(176, 134, 63, 0.2), rgba(176, 134, 63, 0.04));
+  box-shadow: inset 0 2px 0 var(--sh-gold);
+}
+
+.sh-strip__char {
+  font-size: var(--type-body);
+  line-height: 1;
+  color: rgba(47, 42, 36, 0.82);
+}
+
+.sh-strip__seg.is-current .sh-strip__char {
+  color: var(--sh-seal);
+  font-weight: 600;
+}
+
+.sh-strip__name {
+  font-size: var(--type-label);
+  line-height: 1.5;
+  white-space: nowrap;
+  color: rgba(47, 42, 36, 0.58);
+}
+
+.sh-strip__fill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--sh-gold);
+  opacity: 0.85;
+  transition: width 240ms linear;
+}
+
+.sh-strip--compact {
+  gap: 4px;
+  padding: 6px 8px 5px;
+}
+
+.sh-strip--compact .sh-strip__head {
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.sh-strip--compact .sh-strip__now {
+  font-size: var(--type-body);
+}
+
+.sh-strip--compact .sh-strip__seg {
+  padding: 4px 0 5px;
+}
+
+.sh-strip--compact .sh-strip__char {
+  font-size: var(--type-body);
+}
+
+/* ---------- 十二时辰 · badge ---------- */
+
+.sh-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  color: var(--sh-ink);
+  background: var(--sh-paper);
+  border: 1px solid var(--sh-line);
+  border-radius: 6px;
+  font-family: "Songti SC", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+}
+
+.sh-badge__glyph {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--sh-line);
+  border-radius: 50%;
+  background: rgba(176, 134, 63, 0.08);
+}
+
+.sh-badge__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sh-badge__line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--type-body);
+  white-space: nowrap;
+}
+
+.sh-badge__line b {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.sh-badge__line em {
+  font-style: normal;
+  color: var(--gilt-ink);
+}
+
+.sh-badge__line i {
+  font-style: normal;
+  font-size: var(--type-label);
+  color: var(--sh-seal);
+  font-variant-numeric: tabular-nums;
+}
+
+.sh-badge__aid {
+  font-size: var(--type-label);
+  color: rgba(47, 42, 36, 0.58);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sh-badge--compact {
+  gap: 8px;
+  padding: 6px 8px;
+}
+
+.sh-badge--compact .sh-badge__glyph {
+  width: 32px;
+  height: 32px;
+}
+
+.sh-badge--compact .sh-badge__line {
+  font-size: var(--type-body);
+}
+
+.sh-glyph,
+.st-glyph {
+  display: block;
+  flex: none;
+}
+
+/* ---------- 二十四节气 · wheel ---------- */
+
+.st-wheel {
+  width: 280px;
+  max-width: 100%;
+  margin: 0 auto;
+  color: var(--st-ink);
+  font-family: "Songti SC", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+}
+
+.st-wheel__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.st-wheel__rim {
+  fill: var(--st-paper);
+  stroke: var(--st-gold);
+  stroke-width: 1.2;
+}
+
+.st-wheel__season {
+  fill: rgba(176, 134, 63, 0.06);
+  stroke: var(--st-line);
+  stroke-width: 0.8;
+}
+
+.st-wheel__season--spring {
+  fill: rgba(126, 150, 96, 0.13);
+}
+
+.st-wheel__season--summer {
+  fill: rgba(176, 134, 63, 0.14);
+}
+
+.st-wheel__season--autumn {
+  fill: rgba(158, 96, 64, 0.11);
+}
+
+.st-wheel__season--winter {
+  fill: rgba(96, 120, 140, 0.11);
+}
+
+.st-wheel__season.is-current {
+  stroke: var(--st-gold);
+  stroke-width: 1.2;
+}
+
+.st-wheel__season-label {
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.st-wheel__season-label.is-current {
+  opacity: 1;
+}
+
+.st-wheel__spoke {
+  stroke: var(--st-line);
+  stroke-width: 0.9;
+}
+
+.st-wheel__tick {
+  stroke: var(--st-line);
+  stroke-width: 0.7;
+}
+
+.st-wheel__term {
+  opacity: 0.82;
+  cursor: default;
+}
+
+.st-wheel__term.is-current {
+  opacity: 1;
+}
+
+.st-wheel__halo {
+  fill: var(--st-paper);
+  stroke: var(--st-gold);
+  stroke-width: 1.6;
+}
+
+/* Stage 10 · 抽屉里可点选的那一格：选中的节气会被读进物候卡，并给出去那一日的入口 */
+.st-wheel__select {
+  fill: rgba(124, 43, 29, 0.12);
+  stroke: var(--st-seal);
+  stroke-width: 1.4;
+  font-size: var(--type-label);
+}
+
+.st-wheel__term.is-selected {
+  opacity: 1;
+}
+
+/* 年度进度环：轨道取淡线，进度取印泥红（纸底 5.5:1），数字读在盘心 meta 行 */
+.st-wheel__year-track,
+.st-wheel__year-fill {
+  pointer-events: none;
+}
+
+.st-wheel__disc {
+  fill: rgba(255, 251, 240, 0.6);
+  stroke: var(--st-gold);
+  stroke-width: 0.9;
+}
+
+.st-wheel__term-name {
+  letter-spacing: 0.1em;
+}
+
+.st-wheel__meta {
+  letter-spacing: 0.08em;
+}
+
+.st-wheel__countdown {
+  opacity: 0.8;
+  letter-spacing: 0.05em;
+}
+
+.st-wheel__seal {
+  fill: var(--st-seal);
+  opacity: 0.85;
+}
+
+@media (max-width: 700px) {
+  .sh-strip__name {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-strip__fill {
+    transition: none;
+  }
+}

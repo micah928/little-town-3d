@@ -1,0 +1,354 @@
+/*
+ * 汴京历书 — the double reading folded under the scene.
+ *
+ * Two rows: the watch row is bare transparency so the city shows through it;
+ * the date row is a whisper of paper. Colours and type come from the same
+ * paper/ink/gold variables as the time strip, with plain fallbacks so the board
+ * still reads if it is mounted on its own.
+ *
+ * The board stays in normal flow inside .app-bottom: the shell's
+ * .bottom-scroll-lip is an absolutely positioned 26px lip on top:-26px, so a
+ * negative offset here would slide this board underneath it.
+ */
+
+.alm-board {
+  --alm-paper: var(--sh-paper, var(--paper, #f4ecdc));
+  --alm-ink: var(--sh-ink, var(--ink, #2a2118));
+  --alm-gold: var(--sh-gold, var(--gold, #b08a3e));
+  --alm-line: var(--sh-line, rgba(42, 33, 24, 0.16));
+  --alm-serif: "Songti SC", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  font-family: var(--alm-serif);
+  font-variant-numeric: tabular-nums;
+  color: var(--alm-ink);
+}
+
+/* ---- upper row: no panel, no blur, nothing but type on the scene ---- */
+.alm-board__watch {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 1px clamp(10px, 1.4vw, 20px);
+  font-size: var(--type-label);
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+/* the reading itself: double name, the board's one clock, sun times, weather */
+.alm-board__watch-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 30px;
+  white-space: nowrap;
+}
+
+.alm-board__glyph {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.78;
+  color: var(--gilt-ink);
+}
+
+.alm-board__label {
+  font-size: var(--type-body);
+  font-weight: 600;
+  color: var(--alm-ink);
+  letter-spacing: 0.1em;
+}
+
+button.alm-board__label--fold {
+  padding: 1px 4px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.alm-board__label--fold:hover {
+  color: var(--gilt-ink);
+}
+
+.alm-board__dot {
+  color: var(--alm-line);
+  opacity: 0.9;
+}
+
+.alm-board__moment {
+  color: var(--alm-ink);
+  opacity: 0.82;
+}
+
+/* 17:35 — an aside beside the watch's own names: no figure font, no weight */
+.alm-board__clock {
+  font-size: var(--type-label);
+  letter-spacing: 0.04em;
+  opacity: 0.72;
+}
+
+.alm-weather {
+  color: var(--alm-ink);
+  opacity: 0.86;
+}
+
+/* a quiet ▲ / ▼ fold mark, drawn in currentColor so it follows the ink */
+button.alm-board__fold {
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--alm-ink);
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+button.alm-board__fold::before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin: 0 auto;
+  border-left: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-2px) rotate(-45deg);
+  transition: transform 140ms ease;
+}
+
+button.alm-board__fold:hover {
+  opacity: 0.9;
+}
+
+/* ---- the twelve-watch axis: hairlines in ink and gold, no panel ----
+   The rail opens where 子时 opens and runs one day in watch order; every mark is
+   positioned by the component, so this file only draws lines, never geometry. */
+.alm-axis {
+  position: relative;
+  box-sizing: border-box;
+  height: 27px;
+  padding: 0 2px 1px;
+  cursor: ew-resize;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  outline: none;
+}
+
+.alm-axis:focus-visible {
+  outline: 1px solid var(--alm-gold);
+  outline-offset: 1px;
+}
+
+.alm-axis__rail {
+  position: relative;
+  height: 100%;
+  border-bottom: 1px solid var(--alm-line);
+}
+
+.alm-axis__seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-sizing: border-box;
+  padding-bottom: 3px;
+  border-left: 1px solid var(--alm-line);
+}
+
+.alm-axis__seg:first-child {
+  border-left-color: transparent;
+}
+
+.alm-axis__seg.is-current {
+  background: rgba(244, 236, 220, 0.3);
+  background: color-mix(in srgb, var(--alm-paper) 30%, transparent);
+}
+
+.alm-axis__branch {
+  font-size: var(--type-caption);
+  letter-spacing: 0.1em;
+  opacity: 0.46;
+}
+
+.alm-axis__seg.is-current .alm-axis__branch {
+  color: var(--gilt-ink);
+  opacity: 0.95;
+}
+
+/* sunrise, sunset: a dashed gold tick; the running minute: one drawn line */
+.alm-axis__sun,
+.alm-axis__cursor {
+  position: absolute;
+  width: 0;
+  pointer-events: none;
+}
+
+.alm-axis__sun {
+  top: 3px;
+  bottom: 5px;
+  border-left: 1px dashed var(--alm-gold);
+  opacity: 0.6;
+}
+
+.alm-axis__cursor {
+  top: -1px;
+  bottom: 2px;
+  border-left: 1px solid var(--alm-ink);
+  opacity: 0.88;
+}
+
+/* ≤1100px: the axis folds away, the text line with its HH:MM stays */
+@media (max-width: 1100px) {
+  .alm-axis {
+    display: none;
+  }
+}
+/* ---- lower row: a whisper of paper ---- */
+.alm-board__paper {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45em;
+  padding: 2px clamp(10px, 1.4vw, 20px) 3px;
+  border-top: 1px solid var(--alm-line);
+  background: rgba(244, 236, 220, 0.24);
+  background: color-mix(in srgb, var(--alm-paper) 24%, transparent);
+  font-size: var(--type-body);
+  letter-spacing: 0.05em;
+  line-height: var(--leading-body);
+  color: var(--alm-ink);
+}
+
+.alm-board__date,
+.alm-board__lunar {
+  opacity: 0.78;
+}
+
+.alm-board__lunar--unavailable {
+  opacity: 0.62;
+  font-style: italic;
+}
+
+button.alm-board__term {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 5px 0 3px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--type-label);
+  letter-spacing: 0.08em;
+  color: var(--gilt-ink);
+  cursor: pointer;
+}
+
+button.alm-board__term:hover,
+button.alm-board__term[aria-expanded="true"] {
+  border-color: var(--alm-line);
+}
+
+button.alm-board__term:focus-visible {
+  outline: 1px solid var(--alm-gold);
+  outline-offset: 1px;
+}
+
+/* ---- the detail card ---- */
+.alm-term-backdrop {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 clamp(10px, 1.4vw, 20px) 4px;
+  pointer-events: auto;
+}
+
+.alm-term-card {
+  min-width: 232px;
+  max-width: 320px;
+  padding: 10px 12px 11px;
+  border: 1px solid var(--alm-line);
+  border-radius: 4px;
+  background: var(--alm-paper);
+  box-shadow: 0 10px 28px rgba(24, 18, 12, 0.28);
+  color: var(--alm-ink);
+}
+
+.alm-term-card__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.alm-term-card__glyph {
+  display: inline-flex;
+  color: var(--gilt-ink);
+}
+
+.alm-term-card__title {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-right: auto;
+}
+
+.alm-term-card__name {
+  font-size: var(--type-module);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.alm-term-card__meta {
+  font-size: var(--type-caption);
+  opacity: 0.66;
+  letter-spacing: 0.04em;
+}
+
+.alm-term-card__close {
+  align-self: flex-start;
+  padding: 1px 6px;
+  border: 1px solid var(--alm-line);
+  border-radius: 3px;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--type-label);
+  color: var(--alm-ink);
+  opacity: 0.72;
+  cursor: pointer;
+}
+
+.alm-term-card__note {
+  margin: 8px 0 0;
+  padding-top: 7px;
+  border-top: 1px solid var(--alm-line);
+  font-size: var(--type-body);
+  line-height: 1.72;
+  letter-spacing: 0.05em;
+  opacity: 0.88;
+}
+
+/* collapsed: one watch label and nothing else */
+.alm-board--collapsed .alm-board__watch {
+  min-height: 26px;
+  align-items: flex-start;
+  gap: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button.alm-board__fold::before {
+    transition: none;
+  }
+}

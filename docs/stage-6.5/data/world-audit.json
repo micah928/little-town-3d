@@ -1,0 +1,388 @@
+{
+  "generatedFor": {
+    "seed": "little-town-001",
+    "stylePreset": "northern-song-bianjing"
+  },
+  "counts": {
+    "blocks": 35,
+    "parcels": 66,
+    "buildings": 63,
+    "greenSpaces": 3,
+    "props": 361,
+    "shops": 37,
+    "docks": 15
+  },
+  "zones": {
+    "civic": 2,
+    "commercial": 34,
+    "park": 5,
+    "residential": 25
+  },
+  "blockWidths": {
+    "min": 13.53,
+    "p25": 22.31,
+    "median": 26,
+    "p75": 28.33,
+    "max": 31.2
+  },
+  "blockDepths": {
+    "min": 11.86,
+    "p25": 14.57,
+    "median": 14.86,
+    "p75": 17.39,
+    "max": 18.16
+  },
+  "blockAreas": {
+    "min": 197.13,
+    "p25": 326.87,
+    "median": 370.11,
+    "p75": 450.16,
+    "max": 566.63
+  },
+  "parcelWidths": {
+    "min": 7.28,
+    "p25": 9.93,
+    "median": 12.14,
+    "p75": 24.4,
+    "max": 31.2
+  },
+  "parcelDepths": {
+    "min": 8.37,
+    "p25": 8.8,
+    "median": 11.86,
+    "p75": 14.86,
+    "max": 18.16
+  },
+  "parcelAreas": {
+    "min": 69.77,
+    "p25": 116.16,
+    "median": 146.51,
+    "p75": 223.35,
+    "max": 566.63
+  },
+  "landmarks": [
+    {
+      "building": "bldg-0013",
+      "archetype": "yamen",
+      "parcel": "parcel-0000",
+      "block": "block-000",
+      "lot": {
+        "w": 29.4,
+        "d": 14.86,
+        "area": 436.8
+      },
+      "footprint": {
+        "w": 28.6,
+        "d": 12.49,
+        "floors": 1,
+        "height": 3
+      },
+      "lotCoverage": 0.818,
+      "parts": 12,
+      "position": {
+        "x": -103.3,
+        "z": -74.15
+      }
+    },
+    {
+      "building": "bldg-0014",
+      "archetype": "temple",
+      "parcel": "parcel-0011",
+      "block": "block-005",
+      "lot": {
+        "w": 30.3,
+        "d": 14.86,
+        "area": 450.2
+      },
+      "footprint": {
+        "w": 27.48,
+        "d": 12.86,
+        "floors": 2,
+        "height": 6
+      },
+      "lotCoverage": 0.785,
+      "parts": 9,
+      "position": {
+        "x": -66.15,
+        "z": -74.33
+      }
+    },
+    {
+      "building": "bldg-0015",
+      "archetype": "courtyard-mansion",
+      "parcel": "parcel-0016",
+      "block": "block-008",
+      "lot": {
+        "w": 31.2,
+        "d": 18.16,
+        "area": 566.5
+      },
+      "footprint": {
+        "w": 23.16,
+        "d": 14.24,
+        "floors": 2,
+        "height": 6
+      },
+      "lotCoverage": 0.582,
+      "parts": 15,
+      "position": {
+        "x": -65.7,
+        "z": 57.45
+      }
+    },
+    {
+      "building": "bldg-0016",
+      "archetype": "courtyard-mansion",
+      "parcel": "parcel-0027",
+      "block": "block-013",
+      "lot": {
+        "w": 31.2,
+        "d": 18.16,
+        "area": 566.6
+      },
+      "footprint": {
+        "w": 23.89,
+        "d": 14.74,
+        "floors": 2,
+        "height": 6
+      },
+      "lotCoverage": 0.621,
+      "parts": 15,
+      "position": {
+        "x": -29.6,
+        "z": 57.21
+      }
+    },
+    {
+      "building": "bldg-0017",
+      "archetype": "school",
+      "parcel": "parcel-0036",
+      "block": "block-018",
+      "lot": {
+        "w": 28.33,
+        "d": 18.16,
+        "area": 514.5
+      },
+      "footprint": {
+        "w": 17.36,
+        "d": 12.28,
+        "floors": 2,
+        "height": 6
+      },
+      "lotCoverage": 0.414,
+      "parts": 10,
+      "position": {
+        "x": 3.24,
+        "z": 56.7
+      }
+    },
+    {
+      "building": "bldg-0018",
+      "archetype": "courtyard-mansion",
+      "parcel": "parcel-0053",
+      "block": "block-028",
+      "lot": {
+        "w": 27.51,
+        "d": 18.16,
+        "area": 499.6
+      },
+      "footprint": {
+        "w": 22.61,
+        "d": 14.63,
+        "floors": 2,
+        "height": 6
+      },
+      "lotCoverage": 0.662,
+      "parts": 15,
+      "position": {
+        "x": 78.42,
+        "z": 57.26
+      }
+    }
+  ],
+  "riverfront": {
+    "count": 13,
+    "items": [
+      {
+        "id": "bldg-0000",
+        "archetype": "teahouse",
+        "floors": 2,
+        "width": 12.85,
+        "depth": 7.88,
+        "bridgehead": false,
+        "economyEnabled": true
+      },
+      {
+        "id": "bldg-0001",
+        "archetype": "storefront",
+        "floors": 3,
+        "width": 6.38,
+        "depth": 7.88,
+        "bridgehead": false,
+        "economyEnabled": true
+      },
+      {
+        "id": "bldg-0002",
+        "archetype": "teahouse",
+        "floors": 2,
+        "width": 11.79,
+        "depth": 7.88,
+        "bridgehead": false,
+        "economyEnabled": true
+      },
+      {
+        "id": "bldg-0003",
+        "archetype": "restaurant",
+        "floors": 3,
+        "width": 13.12,
+        "depth": 7.88,
+        "bridgehead": true,
+        "economyEnabled": true
+      },
+      {
+        "id": "bldg-0004",
+        "archetype": "teahouse",
+        "floors": 4,
+        "width": 9.24,
+        "depth": 7.88,
+        "bridgehead": true,
+        "economyEnabled": true
+      },
+      {
+        "id": "bldg-0005",
+        "archetype": "restaurant",
+        "floors": 4,
+        "width": 13.12,
+        "depth": 7.88,
+        "bridgehead": true,
+        "economyEnabled": true
+      },
+      {
+        "id": "bldg-0006",
+        "archetype": "teahouse",
+        "floors": 3,
+        "width": 11.35,
+        "depth": 7.88,
+        "bridgehead": true,
+        "economyEnabled": true
+      },
+      {
+        "id": "bldg-0007",
+        "archetype": "storefront",
+        "floors": 2,
+        "width": 9.07,
+        "depth": 7.88,
+        "bridgehead": false,
+        "economyEnabled": false
+      },
+      {
+        "id": "bldg-0008",
+        "archetype": "teahouse",
+        "floors": 2,
+        "width": 9.79,
+        "depth": 7.88,
+        "bridgehead": false,
+        "economyEnabled": false
+      },
+      {
+        "id": "bldg-0009",
+        "archetype": "storefront",
+        "floors": 2,
+        "width": 9.77,
+        "depth": 7.88,
+        "bridgehead": false,
+        "economyEnabled": false
+      },
+      {
+        "id": "bldg-0010",
+        "archetype": "teahouse",
+        "floors": 3,
+        "width": 9.98,
+        "depth": 7.88,
+        "bridgehead": false,
+        "economyEnabled": false
+      },
+      {
+        "id": "bldg-0011",
+        "archetype": "storefront",
+        "floors": 3,
+        "width": 8.71,
+        "depth": 7.88,
+        "bridgehead": false,
+        "economyEnabled": false
+      },
+      {
+        "id": "bldg-0012",
+        "archetype": "teahouse",
+        "floors": 2,
+        "width": 7.85,
+        "depth": 7.88,
+        "bridgehead": false,
+        "economyEnabled": false
+      }
+    ]
+  },
+  "networks": {
+    "walk": {
+      "nodes": 282,
+      "edges": 312,
+      "byKind": {
+        "street": 105,
+        "alley": 40,
+        "riverside": 39,
+        "plaza": 7,
+        "dock-connector": 15,
+        "entrance-connector": 69,
+        "courtyard": 35,
+        "bridge": 2
+      },
+      "entrances": 63,
+      "entranceTypes": {
+        "main": 40,
+        "service": 5,
+        "residential": 18
+      }
+    },
+    "transport": {
+      "nodes": 200,
+      "edges": 230,
+      "loadingZones": 37
+    },
+    "waterway": {
+      "nodes": 52,
+      "edges": 51,
+      "slots": 15,
+      "bridgeApproaches": 4
+    }
+  },
+  "economy": {
+    "subjects": 33,
+    "shops": 37,
+    "operating": 0
+  },
+  "river": {
+    "width": 24,
+    "bankWidth": 6,
+    "depth": 2.6
+  },
+  "bridges": [
+    {
+      "id": "bridge-rainbow",
+      "center": {
+        "x": -12,
+        "z": 18.9922
+      },
+      "span": 28,
+      "navigationClearance": 5.48
+    },
+    {
+      "id": "bridge-east",
+      "center": {
+        "x": 26,
+        "z": 18.3042
+      },
+      "span": 28,
+      "navigationClearance": 3.3
+    }
+  ]
+}

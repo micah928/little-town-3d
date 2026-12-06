@@ -1,0 +1,35 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+dist-ssr/
+dist-lite/
+dist-web/
+dist-online/
+
+# tsbuildinfo cache
+*.tsbuildinfo
+
+# logs
+npm-debug.log*
+*.log
+
+# local scratch (dev server log, probe output)
+.tmp/
+.tmp-*/
+.tmp-*.json
+
+# editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# reference repo (never commit)
+.reference/
+
+# env
+.env
+.env.*

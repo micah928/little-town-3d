@@ -1,0 +1,657 @@
+{
+  "generatedAt": "2026-11-22T02:41:34.236Z",
+  "seed": "little-town-001",
+  "stylePreset": "northern-song-bianjing",
+  "startMinuteOfDay": 300,
+  "totalMinutes": 10080,
+  "wallClockMs": 49076,
+  "world": {
+    "buildings": 63,
+    "shops": 37,
+    "businesses": 33,
+    "households": 21,
+    "residents": 100,
+    "employedResidents": 43
+  },
+  "validation": {
+    "navigation": true,
+    "transport": true,
+    "ports": true
+  },
+  "opening": {
+    "businesses": 33,
+    "stockUnits": 1303,
+    "stockValue": 63669,
+    "moneySupply": 500000,
+    "households": 21,
+    "inventories": 54
+  },
+  "days": [
+    {
+      "day": 1,
+      "minute": 1740,
+      "completed": 321,
+      "failed": 21,
+      "revenue": 16220,
+      "averageWalkMetres": 123.5,
+      "elapsedMs": 2239
+    },
+    {
+      "day": 2,
+      "minute": 3180,
+      "completed": 548,
+      "failed": 68,
+      "revenue": 26301,
+      "averageWalkMetres": 128.7,
+      "elapsedMs": 3251
+    },
+    {
+      "day": 3,
+      "minute": 4620,
+      "completed": 706,
+      "failed": 142,
+      "revenue": 33138,
+      "averageWalkMetres": 129.2,
+      "elapsedMs": 4966
+    },
+    {
+      "day": 4,
+      "minute": 6060,
+      "completed": 853,
+      "failed": 206,
+      "revenue": 39308,
+      "averageWalkMetres": 129.6,
+      "elapsedMs": 6340
+    },
+    {
+      "day": 5,
+      "minute": 7500,
+      "completed": 993,
+      "failed": 281,
+      "revenue": 44535,
+      "averageWalkMetres": 129.7,
+      "elapsedMs": 8377
+    },
+    {
+      "day": 6,
+      "minute": 8940,
+      "completed": 1084,
+      "failed": 367,
+      "revenue": 48240,
+      "averageWalkMetres": 130.5,
+      "elapsedMs": 10808
+    },
+    {
+      "day": 7,
+      "minute": 10380,
+      "completed": 1169,
+      "failed": 455,
+      "revenue": 51536,
+      "averageWalkMetres": 131.1,
+      "elapsedMs": 13093
+    }
+  ],
+  "final": {
+    "minute": 10380,
+    "minuteOfDay": 300,
+    "dayIndex": 8,
+    "businesses": 33,
+    "openBusinesses": 0,
+    "closedBusinesses": 33,
+    "outOfStockBusinesses": 0,
+    "goodsKinds": 39,
+    "stockUnits": 4279,
+    "stockValue": 120530,
+    "transactions": {
+      "attempts": 1624,
+      "completed": 1169,
+      "failed": 455,
+      "unitsSold": 2227,
+      "revenue": 51536,
+      "spend": 51536
+    },
+    "demand": {
+      "created": 1747,
+      "completed": 1169,
+      "cancelled": 578,
+      "unitsSold": 2227,
+      "revenue": 51536,
+      "averageWalkMetres": 131.1,
+      "averageBasket": 44
+    },
+    "production": {
+      "started": 28,
+      "completed": 28,
+      "failed": 0,
+      "cancelled": 0,
+      "unitsProduced": 164,
+      "materialsConsumed": 98
+    },
+    "procurement": {
+      "created": 225,
+      "dispatched": 225,
+      "received": 225,
+      "cancelled": 0,
+      "unitsReceived": 2537,
+      "spend": 50830,
+      "open": 0
+    },
+    "supply": {
+      "ordered": 195,
+      "received": 195,
+      "cancelled": 0,
+      "unitsReceived": 3041,
+      "spend": 53251,
+      "open": 0
+    },
+    "households": 21,
+    "moneySupply": 500000,
+    "operatorBalance": 472140,
+    "eventCount": 2557
+  },
+  "ledger": {
+    "credit": 380674,
+    "debit": 380674,
+    "byCategory": {
+      "sales": {
+        "credit": 55650,
+        "debit": 55650
+      },
+      "purchase": {
+        "credit": 0,
+        "debit": 0
+      },
+      "procurement": {
+        "credit": 167750,
+        "debit": 167750
+      },
+      "wages": {
+        "credit": 61074,
+        "debit": 61074
+      },
+      "production": {
+        "credit": 0,
+        "debit": 0
+      },
+      "storage": {
+        "credit": 0,
+        "debit": 0
+      },
+      "service": {
+        "credit": 0,
+        "debit": 0
+      },
+      "capital": {
+        "credit": 96200,
+        "debit": 96200
+      }
+    }
+  },
+  "byTrade": {
+    "食店": {
+      "businesses": 3,
+      "revenue": 37976,
+      "unitsSold": 2011,
+      "stockUnits": 225
+    },
+    "酒楼": {
+      "businesses": 4,
+      "revenue": 4443,
+      "unitsSold": 75,
+      "stockUnits": 217
+    },
+    "布庄": {
+      "businesses": 5,
+      "revenue": 4025,
+      "unitsSold": 22,
+      "stockUnits": 148
+    },
+    "药铺": {
+      "businesses": 3,
+      "revenue": 2333,
+      "unitsSold": 72,
+      "stockUnits": 70
+    },
+    "茶坊": {
+      "businesses": 7,
+      "revenue": 1062,
+      "unitsSold": 7,
+      "stockUnits": 162
+    },
+    "杂货铺": {
+      "businesses": 2,
+      "revenue": 842,
+      "unitsSold": 30,
+      "stockUnits": 113
+    },
+    "香铺": {
+      "businesses": 3,
+      "revenue": 477,
+      "unitsSold": 7,
+      "stockUnits": 96
+    },
+    "客店": {
+      "businesses": 1,
+      "revenue": 378,
+      "unitsSold": 3,
+      "stockUnits": 28
+    },
+    "车作": {
+      "businesses": 2,
+      "revenue": 0,
+      "unitsSold": 0,
+      "stockUnits": 20
+    },
+    "货栈": {
+      "businesses": 2,
+      "revenue": 0,
+      "unitsSold": 0,
+      "stockUnits": 1004
+    },
+    "木作": {
+      "businesses": 1,
+      "revenue": 0,
+      "unitsSold": 0,
+      "stockUnits": 23
+    }
+  },
+  "businesses": [
+    {
+      "id": "biz-bldg-0033",
+      "buildingId": "bldg-0033",
+      "tradeLabel": "食店",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 61,
+      "accountBalance": 1040,
+      "revenue": 20760,
+      "unitsSold": 1090
+    },
+    {
+      "id": "biz-bldg-0036",
+      "buildingId": "bldg-0036",
+      "tradeLabel": "食店",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 80,
+      "accountBalance": 664,
+      "revenue": 9614,
+      "unitsSold": 518
+    },
+    {
+      "id": "biz-bldg-0056",
+      "buildingId": "bldg-0056",
+      "tradeLabel": "食店",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 84,
+      "accountBalance": 1035,
+      "revenue": 7602,
+      "unitsSold": 403
+    },
+    {
+      "id": "biz-bldg-0031",
+      "buildingId": "bldg-0031",
+      "tradeLabel": "布庄",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 30,
+      "accountBalance": 24,
+      "revenue": 1503,
+      "unitsSold": 8
+    },
+    {
+      "id": "biz-bldg-0034",
+      "buildingId": "bldg-0034",
+      "tradeLabel": "酒楼",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 49,
+      "accountBalance": 976,
+      "revenue": 1473,
+      "unitsSold": 31
+    },
+    {
+      "id": "biz-bldg-0005",
+      "buildingId": "bldg-0005",
+      "tradeLabel": "酒楼",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 56,
+      "accountBalance": 722,
+      "revenue": 1347,
+      "unitsSold": 21
+    },
+    {
+      "id": "biz-bldg-0022",
+      "buildingId": "bldg-0022",
+      "tradeLabel": "药铺",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 28,
+      "accountBalance": 793,
+      "revenue": 1114,
+      "unitsSold": 34
+    },
+    {
+      "id": "biz-bldg-0050",
+      "buildingId": "bldg-0050",
+      "tradeLabel": "布庄",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 29,
+      "accountBalance": 7,
+      "revenue": 1111,
+      "unitsSold": 6
+    },
+    {
+      "id": "biz-bldg-0052",
+      "buildingId": "bldg-0052",
+      "tradeLabel": "药铺",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 9,
+      "accountBalance": 754,
+      "revenue": 963,
+      "unitsSold": 30
+    },
+    {
+      "id": "biz-bldg-0003",
+      "buildingId": "bldg-0003",
+      "tradeLabel": "酒楼",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 56,
+      "accountBalance": 635,
+      "revenue": 830,
+      "unitsSold": 15
+    },
+    {
+      "id": "biz-bldg-0019",
+      "buildingId": "bldg-0019",
+      "tradeLabel": "酒楼",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 56,
+      "accountBalance": 264,
+      "revenue": 793,
+      "unitsSold": 8
+    },
+    {
+      "id": "biz-bldg-0046",
+      "buildingId": "bldg-0046",
+      "tradeLabel": "茶坊",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 21,
+      "accountBalance": 326,
+      "revenue": 720,
+      "unitsSold": 5
+    },
+    {
+      "id": "biz-bldg-0023",
+      "buildingId": "bldg-0023",
+      "tradeLabel": "布庄",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 29,
+      "accountBalance": 38,
+      "revenue": 706,
+      "unitsSold": 4
+    },
+    {
+      "id": "biz-bldg-0027",
+      "buildingId": "bldg-0027",
+      "tradeLabel": "布庄",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 32,
+      "accountBalance": 73,
+      "revenue": 705,
+      "unitsSold": 4
+    },
+    {
+      "id": "biz-bldg-0045",
+      "buildingId": "bldg-0045",
+      "tradeLabel": "杂货铺",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 56,
+      "accountBalance": 137,
+      "revenue": 470,
+      "unitsSold": 18
+    },
+    {
+      "id": "biz-bldg-0021",
+      "buildingId": "bldg-0021",
+      "tradeLabel": "客店",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 28,
+      "accountBalance": 1772,
+      "revenue": 378,
+      "unitsSold": 3
+    },
+    {
+      "id": "biz-bldg-0053",
+      "buildingId": "bldg-0053",
+      "tradeLabel": "杂货铺",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 57,
+      "accountBalance": 21,
+      "revenue": 372,
+      "unitsSold": 12
+    },
+    {
+      "id": "biz-bldg-0028",
+      "buildingId": "bldg-0028",
+      "tradeLabel": "香铺",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 19,
+      "accountBalance": 650,
+      "revenue": 270,
+      "unitsSold": 4
+    },
+    {
+      "id": "biz-bldg-0032",
+      "buildingId": "bldg-0032",
+      "tradeLabel": "药铺",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 33,
+      "accountBalance": 596,
+      "revenue": 256,
+      "unitsSold": 8
+    },
+    {
+      "id": "biz-bldg-0026",
+      "buildingId": "bldg-0026",
+      "tradeLabel": "香铺",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 37,
+      "accountBalance": 291,
+      "revenue": 207,
+      "unitsSold": 3
+    },
+    {
+      "id": "biz-bldg-0004",
+      "buildingId": "bldg-0004",
+      "tradeLabel": "茶坊",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 20,
+      "accountBalance": 583,
+      "revenue": 176,
+      "unitsSold": 1
+    },
+    {
+      "id": "biz-bldg-0006",
+      "buildingId": "bldg-0006",
+      "tradeLabel": "茶坊",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 22,
+      "accountBalance": 365,
+      "revenue": 166,
+      "unitsSold": 1
+    },
+    {
+      "id": "biz-bldg-0000",
+      "buildingId": "bldg-0000",
+      "tradeLabel": "茶坊",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 28,
+      "accountBalance": 67,
+      "revenue": 0,
+      "unitsSold": 0
+    },
+    {
+      "id": "biz-bldg-0001",
+      "buildingId": "bldg-0001",
+      "tradeLabel": "香铺",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 40,
+      "accountBalance": 190,
+      "revenue": 0,
+      "unitsSold": 0
+    },
+    {
+      "id": "biz-bldg-0002",
+      "buildingId": "bldg-0002",
+      "tradeLabel": "茶坊",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 28,
+      "accountBalance": 67,
+      "revenue": 0,
+      "unitsSold": 0
+    },
+    {
+      "id": "biz-bldg-0020",
+      "buildingId": "bldg-0020",
+      "tradeLabel": "茶坊",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 22,
+      "accountBalance": 362,
+      "revenue": 0,
+      "unitsSold": 0
+    },
+    {
+      "id": "biz-bldg-0024",
+      "buildingId": "bldg-0024",
+      "tradeLabel": "车作",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 10,
+      "accountBalance": 1631,
+      "revenue": 0,
+      "unitsSold": 0
+    },
+    {
+      "id": "biz-bldg-0025",
+      "buildingId": "bldg-0025",
+      "tradeLabel": "货栈",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 530,
+      "accountBalance": 462,
+      "revenue": 0,
+      "unitsSold": 0
+    },
+    {
+      "id": "biz-bldg-0029",
+      "buildingId": "bldg-0029",
+      "tradeLabel": "茶坊",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 21,
+      "accountBalance": 334,
+      "revenue": 0,
+      "unitsSold": 0
+    },
+    {
+      "id": "biz-bldg-0030",
+      "buildingId": "bldg-0030",
+      "tradeLabel": "木作",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 23,
+      "accountBalance": 1477,
+      "revenue": 0,
+      "unitsSold": 0
+    },
+    {
+      "id": "biz-bldg-0047",
+      "buildingId": "bldg-0047",
+      "tradeLabel": "车作",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 10,
+      "accountBalance": 1631,
+      "revenue": 0,
+      "unitsSold": 0
+    },
+    {
+      "id": "biz-bldg-0048",
+      "buildingId": "bldg-0048",
+      "tradeLabel": "货栈",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 474,
+      "accountBalance": 327,
+      "revenue": 0,
+      "unitsSold": 0
+    },
+    {
+      "id": "biz-bldg-0057",
+      "buildingId": "bldg-0057",
+      "tradeLabel": "布庄",
+      "operatingState": "closed",
+      "staff": 1,
+      "presentStaff": 0,
+      "stockUnits": 28,
+      "accountBalance": 8,
+      "revenue": 0,
+      "unitsSold": 0
+    }
+  ],
+  "inventoryRows": 53
+}

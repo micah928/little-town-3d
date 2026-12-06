@@ -1,0 +1,1109 @@
+{
+  "version": "2.1.0",
+  "imported": [
+    {
+      "id": "music-01",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.1814
+      },
+      "outputBytes": 3297063,
+      "outputSha256": "66e73ad6d4fba5e629c413c34e60c1d8be7def375106b9dca4c8f4f14504348f",
+      "duration": 170.819,
+      "sourceFile": "01-东京晓市i.mp3",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/背景音乐/01-东京晓市i.mp3",
+      "sourceBytes": 4275341,
+      "sourceSha256": "bbcce8388a2b67681879f634fa0514e9fc0c5f02a78024d947525ed51486ada7",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 1.302,
+        "trimTailSeconds": 2.695,
+        "crossfadeSeconds": 3,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "01-东京晓市i.mp3",
+      "format": "mp3",
+      "sourceTool": "Gemini (user-reported)",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "music-02",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.1831
+      },
+      "outputBytes": 3206913,
+      "outputSha256": "416486b43b4d9aadabe3ef48756edea9603aa98cd00185d587c5b1d4c9de43a1",
+      "duration": 169.023,
+      "sourceFile": "02.汴水流光.mp3",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/背景音乐/02.汴水流光.mp3",
+      "sourceBytes": 4234590,
+      "sourceSha256": "f2f46aced92fd59bd1eeab1a9d97be880d70d6b22c0d0a2f6dafb271ee223542",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 1.87,
+        "trimTailSeconds": 2.224,
+        "crossfadeSeconds": 3,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "02.汴水流光.mp3",
+      "format": "mp3",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "music-03",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.1863
+      },
+      "outputBytes": 3035649,
+      "outputSha256": "7e219e9042cafce53674f0c10dd61ab9ba7a3c257bc88555c0f21fd918b6e07f",
+      "duration": 164.606,
+      "sourceFile": "03.汴河晚照.mp3",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/背景音乐/03.汴河晚照.mp3",
+      "sourceBytes": 4063436,
+      "sourceSha256": "2af7e1988f4cbc39d4304182b7c3e25c7ec79349a6524f962142be96119d0b85",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 1.381,
+        "trimTailSeconds": 0,
+        "crossfadeSeconds": 3,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "03.汴河晚照.mp3",
+      "format": "mp3",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "music-04",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.1832
+      },
+      "outputBytes": 2941867,
+      "outputSha256": "d254b25d7be88a722921f416bf75bef72ae1ea6ccad29918fb33d80d87558d39",
+      "duration": 162.561,
+      "sourceFile": "04-东京梦华.mp3",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/背景音乐/04-东京梦华.mp3",
+      "sourceBytes": 4030208,
+      "sourceSha256": "41811311f14d62a6e3e2b203a2ace3063e75f15af6dbfa0cb4d374db8dd0ce0a",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.972,
+        "trimTailSeconds": 1.069,
+        "crossfadeSeconds": 3,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "04-东京梦华.mp3",
+      "format": "mp3",
+      "sourceTool": "Gemini (user-reported)",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "music-05",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.1839
+      },
+      "outputBytes": 3113479,
+      "outputSha256": "15f4a0b5e7c0e33595143b6bf652a48d7c878998d464de2b68891cf64b3fc20e",
+      "duration": 167.134,
+      "sourceFile": "05.春·杏花烟雨.mp3",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/背景音乐/05.春·杏花烟雨.mp3",
+      "sourceBytes": 4113591,
+      "sourceSha256": "f69c5581b1dbdd481d1e1d51f3ef4700f11ef65175426efc161f0bc07b27efff",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.049,
+        "trimTailSeconds": 0.892,
+        "crossfadeSeconds": 3,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "05.春·杏花烟雨.mp3",
+      "format": "mp3",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "music-06",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.1823
+      },
+      "outputBytes": 3196680,
+      "outputSha256": "33eabef39811a84cd298461339f510e8f301060e4b57e077f528942d12b4ea62",
+      "duration": 171.137,
+      "sourceFile": "06.柳岸清流.mp3",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/背景音乐/06.柳岸清流.mp3",
+      "sourceBytes": 4254025,
+      "sourceSha256": "10c1fafa6839f2631a7495ec2bd9693b359d920570930327ef378a42a953e6a9",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.087,
+        "trimTailSeconds": 2.703,
+        "crossfadeSeconds": 3,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "06.柳岸清流.mp3",
+      "format": "mp3",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "music-07",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.1819
+      },
+      "outputBytes": 3036893,
+      "outputSha256": "93237b60702dcee99c8d68fb731e49ad5b8337838f6cdef77b87c482e7d0bdf7",
+      "duration": 168.624,
+      "sourceFile": "07.秋·平湖秋月.mp3",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/背景音乐/07.秋·平湖秋月.mp3",
+      "sourceBytes": 4152461,
+      "sourceSha256": "1c5ca011a521ee4d0a0dfd7fada43e04aa65fd85dcd73c979f285507153984d2",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 1.065,
+        "trimTailSeconds": 0.006,
+        "crossfadeSeconds": 3,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "07.秋·平湖秋月.mp3",
+      "format": "mp3",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "music-08",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.1808
+      },
+      "outputBytes": 3177503,
+      "outputSha256": "0107613470cf8bc2d445171be0ccc8d605ab4f57a0e2f526caf7617c8ade5a8e",
+      "duration": 172.329,
+      "sourceFile": "08.冬·雪落东京.mp3",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/背景音乐/08.冬·雪落东京.mp3",
+      "sourceBytes": 4263429,
+      "sourceSha256": "db0fd05332735864fbf25810b52096fac183b19d21c645e7c02acd6f3edd445a",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 1.987,
+        "trimTailSeconds": 0.003,
+        "crossfadeSeconds": 3,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "08.冬·雪落东京.mp3",
+      "format": "mp3",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "music-09",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.181
+      },
+      "outputBytes": 3231479,
+      "outputSha256": "8522700ec797c02e2ee155e75a76ed286ddb6cec341df609097223f917b777de",
+      "duration": 174.024,
+      "sourceFile": "09.雨 · 烟雨汴梁.mp3",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/背景音乐/09.雨 · 烟雨汴梁.mp3",
+      "sourceBytes": 4258414,
+      "sourceSha256": "60f989159956056a0f25dcdc99523e1a4dfb501985744943b187587f40607059",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.086,
+        "trimTailSeconds": 0,
+        "crossfadeSeconds": 3,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "09.雨 · 烟雨汴梁.mp3",
+      "format": "mp3",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "music-10",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.179
+      },
+      "outputBytes": 3117248,
+      "outputSha256": "33a40938a1c1e3c79baba3dd03110c2cd09cf486ba7f9e664ca7a4d2aa6efc8e",
+      "duration": 171.529,
+      "sourceFile": "10.雪 · 寒江夜泊.mp3",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/背景音乐/10.雪 · 寒江夜泊.mp3",
+      "sourceBytes": 4230828,
+      "sourceSha256": "466377979b1687706cdd4a831352d8847a1aa7cfe32e5c1ecde6748d58a8901a",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.032,
+        "trimTailSeconds": 1.399,
+        "crossfadeSeconds": 3,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "10.雪 · 寒江夜泊.mp3",
+      "format": "mp3",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "music-11",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.179
+      },
+      "outputBytes": 3296495,
+      "outputSha256": "e3464b5b8f10ccb04a1d0281ab094eaebcaaa468aab72dd9572b5bcfc693c92c",
+      "duration": 170.45,
+      "sourceFile": "11.上元 · 灯火万家.mp3",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/背景音乐/11.上元 · 灯火万家.mp3",
+      "sourceBytes": 4275968,
+      "sourceSha256": "6e405ca0ae1c9c1a32bbe75b88cb46845f2cce4f96c78c494f27dcdc936e8ba9",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 1.665,
+        "trimTailSeconds": 2.727,
+        "crossfadeSeconds": 3,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "11.上元 · 灯火万家.mp3",
+      "format": "mp3",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "music-12",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.18
+      },
+      "outputBytes": 3267900,
+      "outputSha256": "b7c2aa8a9420d3921d76aa2f01e85e4a93241e9aa4f39c69993af5a8f28cb75f",
+      "duration": 171.354,
+      "sourceFile": "12.端午 · 汴河竞渡.mp3",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/背景音乐/12.端午 · 汴河竞渡.mp3",
+      "sourceBytes": 4253398,
+      "sourceSha256": "965f86d7439b67c4eefec496a6317ca1fa4864f9cd11791fff6a698e38b6d44e",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.039,
+        "trimTailSeconds": 2.508,
+        "crossfadeSeconds": 3,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "12.端午 · 汴河竞渡.mp3",
+      "format": "mp3",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-market-bed",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.0432
+      },
+      "outputBytes": 492242,
+      "outputSha256": "1c66794467075a32a08b2a9e195a01881dcf13375a3f0a6e92ba83ed93b52afc",
+      "duration": 29,
+      "sourceFile": "A01 · 市井环境氛围.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/A01 · 市井环境氛围.wav",
+      "sourceBytes": 5313588,
+      "sourceSha256": "f5600279f356b6270974e2a6ac300b2c591c569b8085b26f420228ffcca749b3",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0,
+        "trimTailSeconds": 0,
+        "crossfadeSeconds": 1,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "A01 · 市井环境氛围.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-stone-footsteps",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.0296
+      },
+      "outputBytes": 61562,
+      "outputSha256": "80c133f4b607284d689d82e8de18069d28fb392aa4e13f40da82ecbac29c108e",
+      "duration": 2.997,
+      "sourceFile": "A02 · 石板路脚步.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/A02 · 石板路脚步.wav",
+      "sourceBytes": 550788,
+      "sourceSha256": "78b2a91a333f31b87d50a9c101c47e6cdad51f0750f03c4566d0d88d15079be9",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0,
+        "trimTailSeconds": 0.003,
+        "crossfadeSeconds": 0,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "A02 · 石板路脚步.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-wooden-door",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.0862
+      },
+      "outputBytes": 27978,
+      "outputSha256": "ea4158d43e6859bf23bf5a180bc0041cfdc6b1bcf10bb3b8177bd0d976fe7601",
+      "duration": 1.919,
+      "sourceFile": "A03 · 木门开合.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/A03 · 木门开合.wav",
+      "sourceBytes": 374388,
+      "sourceSha256": "0494ef2b235f21373f51b6ecbc7e169aad35f8e2dd6c631078a28528ab3cf63e",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.008,
+        "trimTailSeconds": 0.073,
+        "crossfadeSeconds": 0,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "A03 · 木门开合.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-horse-carriage",
+      "output": {
+        "peak": 0.733,
+        "rms": 0.0992
+      },
+      "outputBytes": 59392,
+      "outputSha256": "a1e31aa9c695747c45f99e6974c3ca5c73c96312e67fa5d6905abc9be91937bb",
+      "duration": 4,
+      "sourceFile": "A04 · 古代马车经过.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/A04 · 古代马车经过.wav",
+      "sourceBytes": 727188,
+      "sourceSha256": "003bbf30ed2029a903c24a402eb128ed01caa7aef5c9baf4c4b18472c0b064f3",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0,
+        "trimTailSeconds": 0,
+        "crossfadeSeconds": 0,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "A04 · 古代马车经过.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-cargo-handling",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.0488
+      },
+      "outputBytes": 71016,
+      "outputSha256": "162185d2d9e1778ddf155fda76fa42337d9d073a78d54e677ce8276766bb36d8",
+      "duration": 4.979,
+      "sourceFile": "A05 · 货物搬运.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/A05 · 货物搬运.wav",
+      "sourceBytes": 903588,
+      "sourceSha256": "6c34232b12d798bce4ef18f5c597850f3031d05a2822ff158c782680263a2ae1",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.021,
+        "trimTailSeconds": 0,
+        "crossfadeSeconds": 0,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "A05 · 货物搬运.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-stall-utensils",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.0265
+      },
+      "outputBytes": 153523,
+      "outputSha256": "3bf6910bf5fc8a2c3f6c4b3303c5ca56354f2ccb1785b0d55829e9a6b718860b",
+      "duration": 9.953,
+      "sourceFile": "A06 · 摊位器具声.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/A06 · 摊位器具声.wav",
+      "sourceBytes": 1785588,
+      "sourceSha256": "e76e2761e451b6e0060d2571e99675df408594f8f3b85e6d7933f7b770c787f8",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.012,
+        "trimTailSeconds": 0.034,
+        "crossfadeSeconds": 0,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "A06 · 摊位器具声.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-river-flow",
+      "output": {
+        "peak": 0.9594,
+        "rms": 0.1529
+      },
+      "outputBytes": 2815633,
+      "outputSha256": "abcc8caabe6b7e8a6c83ea4b25d529db9fdbee49be7c62b17b8dc5d69432f694",
+      "duration": 179.017,
+      "sourceFile": "B01 · 汴河流水.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/B01 · 汴河流水.wav",
+      "sourceBytes": 47666978,
+      "sourceSha256": "3105385a55fad95243567c08017edaba0dd92a6d59399b1695fcfaf72e806f5a",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.08,
+        "trimTailSeconds": 0.05,
+        "crossfadeSeconds": 1,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "B01 · 汴河流水.wav",
+      "format": "wav",
+      "sourceTool": "user-supplied recording (field source unknown)",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-boat-oar",
+      "output": {
+        "peak": 0.9582,
+        "rms": 0.0999
+      },
+      "outputBytes": 144833,
+      "outputSha256": "f9c02a03787d1d743f7cedb2f8fd22d93a9909cccca3ad0d45f0feba467bf13f",
+      "duration": 10,
+      "sourceFile": "B02 · 木船划桨.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/B02 · 木船划桨.wav",
+      "sourceBytes": 1785588,
+      "sourceSha256": "c8f8aee458f496ce070bd34ca43ee2ee5244a938525f8fa126043f8a884e843a",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0,
+        "trimTailSeconds": 0,
+        "crossfadeSeconds": 0,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "B02 · 木船划桨.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-boat-hull",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.0519
+      },
+      "outputBytes": 355071,
+      "outputSha256": "f3d023bbd618db8e01c626b7aa901f47f66f8ef0203c71ac9ec920d64084c29a",
+      "duration": 18.926,
+      "sourceFile": "B03 · 木船船体声.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/B03 · 木船船体声.wav",
+      "sourceBytes": 3549588,
+      "sourceSha256": "a6a8923237c07b44e38d6aa75a4f3fa06cf22bf3ee689c1e60fe8fdedf6dc104",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.017,
+        "trimTailSeconds": 0.058,
+        "crossfadeSeconds": 1,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "B03 · 木船船体声.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-dock-rope",
+      "output": {
+        "peak": 0.6038,
+        "rms": 0.0425
+      },
+      "outputBytes": 48296,
+      "outputSha256": "e0e116ca506402b48bb9dbb344b9a563e1430e2faba550b49a4e2467809da957",
+      "duration": 2.986,
+      "sourceFile": "B04 · 码头绳索声.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/B04 · 码头绳索声.wav",
+      "sourceBytes": 550788,
+      "sourceSha256": "c35205faf3de80824a7282045d3b5bb75899ff0c2fa53d7accc78a4f5537e6fe",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.014,
+        "trimTailSeconds": 0,
+        "crossfadeSeconds": 0,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "B04 · 码头绳索声.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-boat-berthing",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.0501
+      },
+      "outputBytes": 52671,
+      "outputSha256": "1b9fea3afdf07107b269cc58804af7c8bd4db297e5004a035670688e8f6da8d5",
+      "duration": 2.994,
+      "sourceFile": "B05 · 船只靠岸碰撞.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/B05 · 船只靠岸碰撞.wav",
+      "sourceBytes": 550788,
+      "sourceSha256": "8cc08e7caacca1001f6bca69f9d76496e30bb8f0b70e0f3e6be8603f3ef73f75",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.006,
+        "trimTailSeconds": 0,
+        "crossfadeSeconds": 0,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "B05 · 船只靠岸碰撞.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-school-study",
+      "output": {
+        "peak": 0.6459,
+        "rms": 0.0291
+      },
+      "outputBytes": 59288,
+      "outputSha256": "4ede3453bebc5b1a09d32295c00397acb36620578397eec09e1f5d6c21115454",
+      "duration": 4,
+      "sourceFile": "C01 · 学堂书斋.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/C01 · 学堂书斋.wav",
+      "sourceBytes": 903588,
+      "sourceSha256": "50b4d4eb49f41f6472874df41894cbedd69475d0ab37cb00db1e59835c4ce3bb",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0,
+        "trimTailSeconds": 0,
+        "crossfadeSeconds": 1,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "C01 · 学堂书斋.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-tavern-glasses",
+      "output": {
+        "peak": 0.7778,
+        "rms": 0.0424
+      },
+      "outputBytes": 105902,
+      "outputSha256": "02b594d6b34a4d9e86593f4284b7c4072e0265ceab0896c528a519510090000f",
+      "duration": 7,
+      "sourceFile": "C02 · 酒楼杯盏.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/C02 · 酒楼杯盏.wav",
+      "sourceBytes": 1432788,
+      "sourceSha256": "8e808b38160a608271fdb0e2640e872a64afc5ce995da770c980d336e19580cf",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0,
+        "trimTailSeconds": 0,
+        "crossfadeSeconds": 1,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "C02 · 酒楼杯盏.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-teahouse-brewing",
+      "output": {
+        "peak": 0.5607,
+        "rms": 0.0252
+      },
+      "outputBytes": 82663,
+      "outputSha256": "3067f56822c66d2274fcca0b0184c00d41634b9c259d72160b338e3d3e87a5ea",
+      "duration": 4.996,
+      "sourceFile": "C03 · 茶坊煮水.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/C03 · 茶坊煮水.wav",
+      "sourceBytes": 1079988,
+      "sourceSha256": "cfc8cbbf99bb0cf5f783388899b96027bfc84e7c98bad4595e3b580f10b3c5a6",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.004,
+        "trimTailSeconds": 0,
+        "crossfadeSeconds": 1,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "C03 · 茶坊煮水.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-temple-wooden-fish",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.0776
+      },
+      "outputBytes": 129412,
+      "outputSha256": "3b48f8025d0650c8803dc3f525af86f2efdc0f076329882a731e051e8f32f352",
+      "duration": 9.957,
+      "sourceFile": "C04 · 寺庙木鱼.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/C04 · 寺庙木鱼.wav",
+      "sourceBytes": 1785588,
+      "sourceSha256": "dddeb74cfab55170144c5e0a3db7fb6f18c8ade856620c2531f1a5cca1b31668",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.017,
+        "trimTailSeconds": 0.026,
+        "crossfadeSeconds": 0,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "C04 · 寺庙木鱼.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-temple-bell",
+      "output": {
+        "peak": 0.7499,
+        "rms": 0.1001
+      },
+      "outputBytes": 154083,
+      "outputSha256": "dcbfb63467f6a7a65f84f87e1b7cc6b0072ce8ca0c8b47dd5aac2264895122fa",
+      "duration": 9.98,
+      "sourceFile": "C04 · 寺庙钟声.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/C04 · 寺庙钟声.wav",
+      "sourceBytes": 1785588,
+      "sourceSha256": "ba498f6b57a073844c6a15e7e03602e8b81306d20d65062ee15494fda94dc0bf",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.009,
+        "trimTailSeconds": 0.012,
+        "crossfadeSeconds": 0,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "C04 · 寺庙钟声.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-courtyard",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.0606
+      },
+      "outputBytes": 247769,
+      "outputSha256": "5e5d71e948ca9f248b80672ba842962890c2554ede27d59cb1647f50e88f4df7",
+      "duration": 12.74,
+      "sourceFile": "C05 · 四合院庭院流水与风铃.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/C05 · 四合院庭院流水与风铃.wav",
+      "sourceBytes": 2447532,
+      "sourceSha256": "1fb41ecfcba79a8dd28625214f8d0c8d7ee8582b6489ce123451b3c3fe81d0a7",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0,
+        "trimTailSeconds": 0.012,
+        "crossfadeSeconds": 1,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "C05 · 四合院庭院流水与风铃.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-light-breeze",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.0607
+      },
+      "outputBytes": 125497,
+      "outputSha256": "3fe0d44782ea4668f272b397e904e8ad82d72b282c78f90ed2a08b97ec4be3d4",
+      "duration": 7,
+      "sourceFile": "D01 · 汴京微风.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/D01 · 汴京微风.wav",
+      "sourceBytes": 1432788,
+      "sourceSha256": "e710734b16e4c1a5dcf967079dd91b4144061513bb78727499b558ecd525b261",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0,
+        "trimTailSeconds": 0,
+        "crossfadeSeconds": 1,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "D01 · 汴京微风.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-strong-wind",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.0721
+      },
+      "outputBytes": 114167,
+      "outputSha256": "8c09891efb08dfda9b230f14441f4df412219c9bad6db4df4372b7f8e22aa407",
+      "duration": 6.993,
+      "sourceFile": "D02 · 古城强风.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/D02 · 古城强风.wav",
+      "sourceBytes": 1432788,
+      "sourceSha256": "6164ae18e57c5518f5df0a71af6d7f34137b08c0c305ca1b123d62ae4b4e5af2",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.007,
+        "trimTailSeconds": 0,
+        "crossfadeSeconds": 1,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "D02 · 古城强风.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-eaves-rain",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.0299
+      },
+      "outputBytes": 285512,
+      "outputSha256": "e4232d3a16dc04b432bafbf67b4ee679efc82d9dfab0d7038d5c35211dad0a23",
+      "duration": 14,
+      "sourceFile": "D03 · 屋檐细雨.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/D03 · 屋檐细雨.wav",
+      "sourceBytes": 2667588,
+      "sourceSha256": "3819c8381f091d9b4e00e31059eda5d9928c8fddd638a6a55890031c4426dc84",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0,
+        "trimTailSeconds": 0,
+        "crossfadeSeconds": 1,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "D03 · 屋檐细雨.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-downpour",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.0829
+      },
+      "outputBytes": 166222,
+      "outputSha256": "183717af963d4adb6f72f777c7b424872dff78ad26768d822184a838dfb49bd8",
+      "duration": 9,
+      "sourceFile": "D04 · 暴雨与檐水.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/D04 · 暴雨与檐水.wav",
+      "sourceBytes": 1785588,
+      "sourceSha256": "aabab72ac49ece42e5b09b87cc134e97a516e0a32da85b4a372c6645e2663cdc",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0,
+        "trimTailSeconds": 0,
+        "crossfadeSeconds": 1,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "D04 · 暴雨与檐水.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-winter-wind-snow",
+      "output": {
+        "peak": 0.4693,
+        "rms": 0.0999
+      },
+      "outputBytes": 151313,
+      "outputSha256": "ee40357a7c639926f16764e99400d27712c0443ae452a5e1050ba9c77761a204",
+      "duration": 9,
+      "sourceFile": "D05 · 冬日寒风与落雪.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/D05 · 冬日寒风与落雪.wav",
+      "sourceBytes": 1785588,
+      "sourceSha256": "59e67045f32c8e52183f4ef424eb1125ffdfd384f6d4c6b49c8455121d324a08",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0,
+        "trimTailSeconds": 0,
+        "crossfadeSeconds": 1,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "D05 · 冬日寒风与落雪.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-festival-drums",
+      "output": {
+        "peak": 0.4216,
+        "rms": 0.1079
+      },
+      "outputBytes": 203253,
+      "outputSha256": "c8558b8e4a4b96dc1f5a79f97abea27fe176030515b9d57bf6f968b5136948fe",
+      "duration": 11.169,
+      "sourceFile": "E01 · 传统节庆鼓乐.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/E01 · 传统节庆鼓乐.wav",
+      "sourceBytes": 2171444,
+      "sourceSha256": "4c09de7a5276a738ebee8b9cf804f50f5716216b5a4c2b86c8e690ae2233d155",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0,
+        "trimTailSeconds": 0.019,
+        "crossfadeSeconds": 1,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "E01 · 传统节庆鼓乐.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-bells-chimes",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.0532
+      },
+      "outputBytes": 292623,
+      "outputSha256": "e525bf87e441fca58c118559b1930ac09e02a8777062da2fffa391da7c8f3ecd",
+      "duration": 17.958,
+      "sourceFile": "E02 · 编钟与钟磬.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/E02 · 编钟与钟磬.wav",
+      "sourceBytes": 3410584,
+      "sourceSha256": "558f9e5cc5351614b28dd889d1daa94062e6cbc16bd56350fe75844d4b6ede52",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.122,
+        "trimTailSeconds": 1.133,
+        "crossfadeSeconds": 0,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "E02 · 编钟与钟磬.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-firework-launch",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.0398
+      },
+      "outputBytes": 338039,
+      "outputSha256": "9fcf5c4757562cba338dbbe4df6f3f698abe749543a84c36b06423861f60746a",
+      "duration": 19.071,
+      "sourceFile": "E03 · 上元灯会烟花-A. 烟花升空.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/E03 · 上元灯会烟花-A. 烟花升空.wav",
+      "sourceBytes": 3421948,
+      "sourceSha256": "7161f702a538d7e9fac2876e82072a7cf0a08a77af05153368973f214dcebfba",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.063,
+        "trimTailSeconds": 0.142,
+        "crossfadeSeconds": 0,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "E03 · 上元灯会烟花-A. 烟花升空.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-firework-burst",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.0639
+      },
+      "outputBytes": 351973,
+      "outputSha256": "c1c31531757660df42e8d7345532cdb1fb97968388a80c9a47bb41771ea229a0",
+      "duration": 19.154,
+      "sourceFile": "E03 · 上元灯会烟花-B. 近距离烟花爆响.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/E03 · 上元灯会烟花-B. 近距离烟花爆响.wav",
+      "sourceBytes": 3419324,
+      "sourceSha256": "68812609f8b666a3554d0c37a78d1d238581984bbf8c6eb127f236a626678e39",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.056,
+        "trimTailSeconds": 0.052,
+        "crossfadeSeconds": 0,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "E03 · 上元灯会烟花-B. 近距离烟花爆响.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    },
+    {
+      "id": "amb-distant-firework",
+      "output": {
+        "peak": 0.94,
+        "rms": 0.0367
+      },
+      "outputBytes": 300876,
+      "outputSha256": "702fbdb29a9874104283d4db5219cd13acc9b7808a8e3e3db1a292d26b12daca",
+      "duration": 19.963,
+      "sourceFile": "E03 · 上元灯会烟花-C. 远岸烟花.wav",
+      "sourcePath": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音/E03 · 上元灯会烟花-C. 远岸烟花.wav",
+      "sourceBytes": 3549588,
+      "sourceSha256": "e3a9696b62e316b066aeacd881e0f235099378d721d0f191cb1b18e95b4ccae1",
+      "processing": {
+        "trim": "silence trimmed to -42 dBFS threshold with 0.02 s pad",
+        "trimLeadSeconds": 0.021,
+        "trimTailSeconds": 0.016,
+        "crossfadeSeconds": 0,
+        "normalize": "peak clamp 0.94",
+        "encoder": "libsndfile MPEG_LAYER_III (soundfile 0.14.0)"
+      },
+      "originalFilename": "E03 · 上元灯会烟花-C. 远岸烟花.wav",
+      "format": "wav",
+      "sourceTool": "unknown",
+      "sourceUrl": "unknown",
+      "commercialUse": "unknown",
+      "licenseNote": "User supplied the file; generation tool and licence terms are not recorded in the repository."
+    }
+  ],
+  "retainedMasters": [
+    {
+      "path": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/背景音乐",
+      "note": "Twelve original Gemini music masters, 44.1 kHz stereo MP3, kept untouched."
+    },
+    {
+      "path": "D:/deepseek中three.js项目/现代千人小镇/incoming-audio/城市环境音",
+      "note": "Twenty-seven original WAV masters, 44.1 kHz stereo PCM, kept untouched."
+    }
+  ],
+  "legacyRetained": [],
+  "note": "Per-file source audit: only original filename, format, bytes and SHA-256 are verifiable from the repository. Unknown tool, URL and commercial-use fields stay unknown rather than inferred."
+}

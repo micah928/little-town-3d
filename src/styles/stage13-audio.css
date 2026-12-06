@@ -1,0 +1,99 @@
+/* V1.2.8 sound settings: a paper slip over the city, never a permanent column. */
+.sound-button { position: relative; }
+.sound-button .sound-glyph { font-size: 15px; line-height: 1; }
+.sound-button.is-muted { color: #8d3a28; }
+.sound-button.is-muted::after { content: ""; position: absolute; width: 13px; height: 1px; background: currentColor; transform: rotate(-42deg); opacity: .8; }
+
+.audio-panel-layer { position: fixed; inset: 0; z-index: 80; display: flex; justify-content: flex-end; align-items: flex-start; padding: 72px 22px 22px; background: rgba(18, 13, 9, .22); backdrop-filter: blur(1.5px); }
+.audio-panel { width: min(424px, calc(100vw - 28px)); max-height: calc(100vh - 92px); overflow: auto; padding: 20px 20px 16px; color: var(--ink, #2b2117); background: linear-gradient(160deg, rgba(250, 242, 226, .98), rgba(232, 218, 190, .98)); border: 1px solid rgba(80, 56, 28, .3); box-shadow: 0 18px 54px rgba(32, 22, 12, .28); scrollbar-width: thin; }
+.audio-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(80, 56, 28, .18); }
+.audio-eyebrow { margin: 0 0 3px; font-size: 12px; letter-spacing: .22em; color: #8d3a28; }
+.audio-panel-head h2 { margin: 0; font: 600 23px/1.15 "Songti SC", "STSong", "Noto Serif CJK SC", serif; letter-spacing: .08em; }
+.audio-close { min-width: 36px; min-height: 36px; border: 0; background: none; color: #6f5a3b; font: 26px/1 "Songti SC", serif; cursor: pointer; padding: 0 2px; }
+
+.audio-live { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0 8px; padding: 9px 11px; border: 1px solid rgba(80, 56, 28, .16); background: rgba(255, 250, 238, .52); }
+.audio-live-dot { width: 7px; height: 7px; margin-top: 4px; border-radius: 50%; background: #9a8769; flex: 0 0 auto; }
+.audio-live.is-live .audio-live-dot { background: #4f7b54; box-shadow: 0 0 0 3px rgba(79, 123, 84, .12); }
+.audio-live b { display: block; font-size: 14px; letter-spacing: .08em; }
+.audio-live small { display: block; margin-top: 3px; color: #776245; font-size: 12px; line-height: 1.55; }
+.audio-start { width: 100%; min-height: 40px; margin: 2px 0 12px; padding: 10px 12px; border: 1px solid rgba(155, 59, 40, .55); background: #9b3b28; color: #fbf1df; font: inherit; font-size: 14px; letter-spacing: .18em; cursor: pointer; }
+.audio-start:disabled { opacity: .55; cursor: default; }
+.audio-error { margin: 0 0 10px; color: #8d2f22; font-size: 12px; line-height: 1.55; }
+.audio-error-box { margin-bottom: 10px; }
+.audio-error-box .audio-start { margin-bottom: 0; }
+
+
+.audio-now { margin: 0 0 6px; padding: 8px 10px; border-left: 3px solid rgba(155, 59, 40, .55); background: rgba(255, 250, 238, .5); }
+.audio-now b { display: block; font: 600 15px/1.3 "Songti SC", "STSong", "Noto Serif CJK SC", serif; letter-spacing: .06em; }
+.audio-now small { display: block; margin-top: 3px; color: #776245; font-size: 12px; line-height: 1.5; }
+.audio-now .audio-now-score { color: #8a7351; font-size: 12px; }
+.audio-now-route { color: #7a6444; }
+.audio-now-voices { color: #8a7759; }
+
+.audio-spatial-state { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 7px; padding: 7px 9px; border: 1px dotted rgba(80, 56, 28, .26); }
+.audio-spatial-state b { display: block; font-size: 13px; font-weight: 500; letter-spacing: .04em; }
+.audio-spatial-state small { display: block; margin-top: 2px; color: #776245; font-size: 12px; line-height: 1.5; }
+.audio-spatial-dot { flex: 0 0 auto; width: 7px; height: 7px; margin-top: 6px; border-radius: 50%; background: #9a8769; }
+.audio-spatial-state.is-live { border-style: solid; border-color: rgba(79, 123, 84, .42); }
+.audio-spatial-state.is-live .audio-spatial-dot { background: #4f7b54; box-shadow: 0 0 0 3px rgba(79, 123, 84, .12); }
+.audio-spatial-state.is-warn { border-style: solid; border-color: rgba(155, 59, 40, .42); }
+.audio-spatial-state.is-warn .audio-spatial-dot { background: #9b3b28; }
+
+.audio-section { padding: 10px 0 2px; border-top: 1px solid rgba(80, 56, 28, .14); }
+.audio-section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.audio-section-title b { font-size: 14px; letter-spacing: .1em; }
+.audio-section-title span { color: #8a7759; font-size: 12px; letter-spacing: .02em; }
+.audio-modes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.audio-modes button { min-height: 36px; padding: 7px 4px; border: 1px solid rgba(80, 56, 28, .2); background: rgba(255, 250, 238, .58); color: #58452f; font: inherit; font-size: 13px; cursor: pointer; }
+.audio-modes button.active { border-color: #9b3b28; background: #9b3b28; color: #fbf1df; }
+.audio-select { display: flex; flex-direction: column; gap: 5px; margin-top: 9px; color: #6f5a3b; font-size: 14px; }
+.audio-select select { width: 100%; min-height: 36px; padding: 6px 8px; border: 1px solid rgba(80, 56, 28, .25); background: rgba(255, 250, 238, .8); color: #3d2e1d; font: inherit; font-size: 14px; }
+
+.audio-advanced { margin-top: 2px; border-top: 1px dotted rgba(80, 56, 28, .18); }
+.audio-advanced summary { min-height: 36px; padding: 9px 0 4px; color: #6f5a3b; font-size: 13px; letter-spacing: .06em; cursor: pointer; list-style: none; }
+.audio-advanced summary::after { content: " ▾"; color: #9b3b28; }
+.audio-advanced[open] summary::after { content: " ▴"; }
+.audio-advanced[open] summary { padding-bottom: 6px; }
+.audio-volume-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.audio-volume-wide { grid-column: 1 / -1; }
+.audio-slider { display: block; margin: 0 0 6px; min-width: 0; }
+.audio-slider-head { display: flex; align-items: baseline; gap: 6px; font-size: 14px; }
+.audio-slider-head b { font-weight: 500; letter-spacing: .05em; flex: 0 0 auto; }
+.audio-slider-state { flex: 1 1 auto; font-style: normal; font-size: 12px; color: #94805f; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.audio-slider-head em { flex: 0 0 auto; color: #8d3a28; font-style: normal; font-size: 13px; }
+.audio-slider input[type="range"] { width: 100%; height: 36px; margin: 0; accent-color: #9b3b28; cursor: pointer; }
+.audio-mute { width: 100%; min-height: 38px; margin-top: 4px; padding: 8px 10px; border: 1px solid rgba(80, 56, 28, .25); background: transparent; color: #5d4930; font: inherit; font-size: 13px; letter-spacing: .12em; cursor: pointer; }
+.audio-mute.is-muted { border-color: rgba(155, 59, 40, .5); color: #8d3a28; }
+
+.audio-panel-foot { position: sticky; bottom: -16px; margin: 8px -20px -16px; padding: 8px 20px 12px; border-top: 1px solid rgba(80, 56, 28, .16); background: linear-gradient(180deg, rgba(240, 229, 205, .96), rgba(232, 218, 190, .99)); color: #7d6848; font-size: 12px; line-height: 1.6; }
+.audio-panel-foot p { margin: 0; }
+
+@media (max-width: 720px) {
+  .audio-panel-layer { padding: 56px 10px 10px; align-items: flex-end; }
+  .audio-panel { width: 100%; max-height: 78vh; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .audio-panel { animation: audio-panel-in .18s ease-out both; }
+  @keyframes audio-panel-in { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
+}
+
+/* The silence has to be visible: the splash is gone, the gesture is still owed. */
+.sound-chip { position: fixed; top: calc(var(--top-h, 56px) + 14px); left: 50%; z-index: 72; display: flex; align-items: stretch; transform: translateX(-50%); color: #2b2117; background: linear-gradient(160deg, rgba(250, 242, 226, .96), rgba(232, 218, 190, .96)); border: 1px solid rgba(80, 56, 28, .3); box-shadow: 0 10px 28px rgba(32, 22, 12, .26); }
+.sound-chip-main { display: flex; align-items: center; gap: 9px; min-height: 40px; padding: 8px 13px 8px 12px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.sound-chip-main:disabled { opacity: .6; cursor: default; }
+.sound-chip-glyph { display: grid; place-items: center; flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: #9b3b28; color: #fbf1df; font: 12px/1 "Songti SC", "STSong", serif; }
+.sound-chip.is-muted .sound-chip-glyph { background: #7d6848; }
+.sound-chip-text { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; white-space: nowrap; }
+.sound-chip-text b { font: 500 14px/1.2 "Songti SC", "STSong", "Noto Serif CJK SC", serif; letter-spacing: .1em; }
+.sound-chip-text small { color: #776245; font-size: 12px; letter-spacing: .02em; }
+.sound-chip-more { padding: 0 12px; border: 0; border-left: 1px solid rgba(80, 56, 28, .18); background: none; color: #6f5a3b; font: inherit; font-size: 12px; letter-spacing: .1em; cursor: pointer; }
+.sound-chip-more:hover { color: #9b3b28; }
+@media (prefers-reduced-motion: no-preference) {
+  .sound-chip { animation: sound-chip-in .5s ease-out both; }
+  .sound-chip:not(.is-muted) .sound-chip-glyph { animation: sound-chip-beat 2.6s ease-in-out infinite; }
+  @keyframes sound-chip-in { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  @keyframes sound-chip-beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+}
+@media (max-width: 720px) {
+  .sound-chip-text small { display: none; }
+}

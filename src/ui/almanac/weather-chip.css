@@ -1,0 +1,26 @@
+/*
+ * Stage 10 · 天候芯片（weather chip）
+ *
+ * 图案与文字同基线：一个 48 单位线描方块，再一个不可断行的读数。字号沿用
+ * clock-board.css 的 --type-caption；本文件不写字面 font-size，也不使用
+ * !important。
+ */
+
+.alm-weather {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34em;
+  vertical-align: -0.08em;
+}
+
+.alm-weather__glyph {
+  display: block;
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  color: var(--ink-2);
+}
+
+.alm-weather__text {
+  white-space: nowrap;
+}

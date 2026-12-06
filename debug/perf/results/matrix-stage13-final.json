@@ -1,0 +1,834 @@
+{
+  "build": "stage13-final",
+  "url": "http://localhost:5260/?seed=4242&pause=1&view=A&population=1200&weather=clear&at=10:00",
+  "headless": true,
+  "chrome": "headless=new",
+  "startedAt": "2026-11-27T10:20:28.516Z",
+  "viewports": [
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "frames": 617,
+          "fps": 42.9,
+          "frameMsAvg": 23.32,
+          "frameMsP95": 40.4,
+          "frameMsMax": 73.2,
+          "windowSeconds": 14.86,
+          "drawCalls": 62,
+          "triangles": 828163,
+          "heapMb": 244.7,
+          "geometries": 71,
+          "textures": 4,
+          "programs": 27
+        },
+        {
+          "round": 2,
+          "frames": 605,
+          "fps": 44.5,
+          "frameMsAvg": 22.45,
+          "frameMsP95": 37.5,
+          "frameMsMax": 67.3,
+          "windowSeconds": 14.03,
+          "drawCalls": 62,
+          "triangles": 828163,
+          "heapMb": 244.4,
+          "geometries": 71,
+          "textures": 4,
+          "programs": 27
+        },
+        {
+          "round": 3,
+          "frames": 611,
+          "fps": 46.2,
+          "frameMsAvg": 21.63,
+          "frameMsP95": 36.1,
+          "frameMsMax": 51.6,
+          "windowSeconds": 13.62,
+          "drawCalls": 62,
+          "triangles": 828163,
+          "heapMb": 243.5,
+          "geometries": 71,
+          "textures": 4,
+          "programs": 27
+        }
+      ],
+      "loads": [
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 420.80000000074506,
+          "loadEventEnd": 420.90000000037253,
+          "firstDrawAt": 3650.7000000011176,
+          "dpr": 1,
+          "viewport": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 475.09999999962747,
+          "loadEventEnd": 475.19999999925494,
+          "firstDrawAt": 2833.0999999996275,
+          "dpr": 1,
+          "viewport": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 347.2999999988824,
+          "loadEventEnd": 347.40000000037253,
+          "firstDrawAt": 2599.5999999996275,
+          "dpr": 1,
+          "viewport": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 636.4000000003725,
+          "loadEventEnd": 636.5999999996275,
+          "firstDrawAt": 3181.0999999996275,
+          "dpr": 1,
+          "viewport": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 415,
+          "loadEventEnd": 415.09999999962747,
+          "firstDrawAt": 2678.0999999996275,
+          "dpr": 1,
+          "viewport": [
+            1920,
+            1080
+          ]
+        }
+      ],
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009BC4) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "median": {
+        "fps": 44.5,
+        "frameMsAvg": 22.45,
+        "frameMsP95": 37.5,
+        "frameMsMax": 67.3,
+        "drawCalls": 62,
+        "triangles": 828163,
+        "heapMb": 244.4
+      },
+      "range": {
+        "fps": 3.3,
+        "frameMsAvg": 1.69,
+        "frameMsP95": 4.3,
+        "frameMsMax": 21.6,
+        "drawCalls": 0,
+        "triangles": 0,
+        "heapMb": 1.2
+      },
+      "loadMedian": {
+        "loadEventEnd": 420.9,
+        "firstDrawAt": 2833.1,
+        "firstDrawAfterLoad": 2357.9,
+        "totalEncodedBytes": 1493172,
+        "resources": 8
+      },
+      "loadRange": {
+        "loadEventEnd": 289.2,
+        "firstDrawAfterLoad": 977.6
+      }
+    },
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "frames": 615,
+          "fps": 55.1,
+          "frameMsAvg": 18.15,
+          "frameMsP95": 32.8,
+          "frameMsMax": 115.5,
+          "windowSeconds": 11.63,
+          "drawCalls": 62,
+          "triangles": 828163,
+          "heapMb": 261.6,
+          "geometries": 71,
+          "textures": 4,
+          "programs": 27
+        },
+        {
+          "round": 2,
+          "frames": 606,
+          "fps": 58.6,
+          "frameMsAvg": 17.05,
+          "frameMsP95": 30,
+          "frameMsMax": 41,
+          "windowSeconds": 10.74,
+          "drawCalls": 62,
+          "triangles": 828163,
+          "heapMb": 262.5,
+          "geometries": 71,
+          "textures": 4,
+          "programs": 27
+        },
+        {
+          "round": 3,
+          "frames": 624,
+          "fps": 56,
+          "frameMsAvg": 17.87,
+          "frameMsP95": 31.9,
+          "frameMsMax": 70.4,
+          "windowSeconds": 11.59,
+          "drawCalls": 62,
+          "triangles": 828163,
+          "heapMb": 262.1,
+          "geometries": 71,
+          "textures": 4,
+          "programs": 27
+        }
+      ],
+      "loads": [
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 415.59999999962747,
+          "loadEventEnd": 415.69999999925494,
+          "firstDrawAt": 2795.800000000745,
+          "dpr": 1,
+          "viewport": [
+            1600,
+            900
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 430.40000000037253,
+          "loadEventEnd": 430.5,
+          "firstDrawAt": 2619.2000000011176,
+          "dpr": 1,
+          "viewport": [
+            1600,
+            900
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 359.90000000037253,
+          "loadEventEnd": 360,
+          "firstDrawAt": 2511.5,
+          "dpr": 1,
+          "viewport": [
+            1600,
+            900
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 375.09999999962747,
+          "loadEventEnd": 375.19999999925494,
+          "firstDrawAt": 2641.5,
+          "dpr": 1,
+          "viewport": [
+            1600,
+            900
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 339.5,
+          "loadEventEnd": 339.59999999962747,
+          "firstDrawAt": 2175.0999999996275,
+          "dpr": 1,
+          "viewport": [
+            1600,
+            900
+          ]
+        }
+      ],
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009BC4) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "median": {
+        "fps": 56,
+        "frameMsAvg": 17.87,
+        "frameMsP95": 31.9,
+        "frameMsMax": 70.4,
+        "drawCalls": 62,
+        "triangles": 828163,
+        "heapMb": 262.1
+      },
+      "range": {
+        "fps": 3.5,
+        "frameMsAvg": 1.1,
+        "frameMsP95": 2.8,
+        "frameMsMax": 74.5,
+        "drawCalls": 0,
+        "triangles": 0,
+        "heapMb": 0.9
+      },
+      "loadMedian": {
+        "loadEventEnd": 375.2,
+        "firstDrawAt": 2619.2,
+        "firstDrawAfterLoad": 2188.7,
+        "totalEncodedBytes": 1493172,
+        "resources": 8
+      },
+      "loadRange": {
+        "loadEventEnd": 90.9,
+        "firstDrawAfterLoad": 544.6
+      }
+    },
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "frames": 605,
+          "fps": 58.3,
+          "frameMsAvg": 17.15,
+          "frameMsP95": 30.2,
+          "frameMsMax": 130.9,
+          "windowSeconds": 10.82,
+          "drawCalls": 62,
+          "triangles": 828163,
+          "heapMb": 261.6,
+          "geometries": 71,
+          "textures": 4,
+          "programs": 27
+        },
+        {
+          "round": 2,
+          "frames": 618,
+          "fps": 59.9,
+          "frameMsAvg": 16.7,
+          "frameMsP95": 30.9,
+          "frameMsMax": 52.3,
+          "windowSeconds": 10.77,
+          "drawCalls": 62,
+          "triangles": 828163,
+          "heapMb": 262.9,
+          "geometries": 71,
+          "textures": 4,
+          "programs": 27
+        },
+        {
+          "round": 3,
+          "frames": 617,
+          "fps": 59.9,
+          "frameMsAvg": 16.69,
+          "frameMsP95": 31.6,
+          "frameMsMax": 58.8,
+          "windowSeconds": 10.72,
+          "drawCalls": 62,
+          "triangles": 828163,
+          "heapMb": 261.6,
+          "geometries": 71,
+          "textures": 4,
+          "programs": 27
+        }
+      ],
+      "loads": [
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 357.80000000074506,
+          "loadEventEnd": 357.90000000037253,
+          "firstDrawAt": 2662.800000000745,
+          "dpr": 1,
+          "viewport": [
+            1366,
+            768
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 367.09999999962747,
+          "loadEventEnd": 367.09999999962747,
+          "firstDrawAt": 2844,
+          "dpr": 1,
+          "viewport": [
+            1366,
+            768
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 355.09999999962747,
+          "loadEventEnd": 355.2000000011176,
+          "firstDrawAt": 2647.4000000003725,
+          "dpr": 1,
+          "viewport": [
+            1366,
+            768
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 292.7000000011176,
+          "loadEventEnd": 292.80000000074506,
+          "firstDrawAt": 2530.800000000745,
+          "dpr": 1,
+          "viewport": [
+            1366,
+            768
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 346.5,
+          "loadEventEnd": 346.7000000011176,
+          "firstDrawAt": 2596.7000000011176,
+          "dpr": 1,
+          "viewport": [
+            1366,
+            768
+          ]
+        }
+      ],
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009BC4) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "median": {
+        "fps": 59.9,
+        "frameMsAvg": 16.7,
+        "frameMsP95": 30.9,
+        "frameMsMax": 58.8,
+        "drawCalls": 62,
+        "triangles": 828163,
+        "heapMb": 261.6
+      },
+      "range": {
+        "fps": 1.6,
+        "frameMsAvg": 0.46,
+        "frameMsP95": 1.4,
+        "frameMsMax": 78.6,
+        "drawCalls": 0,
+        "triangles": 0,
+        "heapMb": 1.3
+      },
+      "loadMedian": {
+        "loadEventEnd": 355.2,
+        "firstDrawAt": 2647.4,
+        "firstDrawAfterLoad": 2292.2,
+        "totalEncodedBytes": 1493172,
+        "resources": 8
+      },
+      "loadRange": {
+        "loadEventEnd": 74.3,
+        "firstDrawAfterLoad": 238.9
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "frames": 613,
+          "fps": 59,
+          "frameMsAvg": 16.96,
+          "frameMsP95": 30.6,
+          "frameMsMax": 136.4,
+          "windowSeconds": 10.84,
+          "drawCalls": 62,
+          "triangles": 828163,
+          "heapMb": 261.5,
+          "geometries": 71,
+          "textures": 4,
+          "programs": 27
+        },
+        {
+          "round": 2,
+          "frames": 616,
+          "fps": 59.9,
+          "frameMsAvg": 16.7,
+          "frameMsP95": 30.5,
+          "frameMsMax": 49.4,
+          "windowSeconds": 10.72,
+          "drawCalls": 62,
+          "triangles": 828163,
+          "heapMb": 261.7,
+          "geometries": 71,
+          "textures": 4,
+          "programs": 27
+        },
+        {
+          "round": 3,
+          "frames": 618,
+          "fps": 60,
+          "frameMsAvg": 16.68,
+          "frameMsP95": 29.5,
+          "frameMsMax": 37.4,
+          "windowSeconds": 10.74,
+          "drawCalls": 62,
+          "triangles": 828163,
+          "heapMb": 263.2,
+          "geometries": 71,
+          "textures": 4,
+          "programs": 27
+        }
+      ],
+      "loads": [
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 357,
+          "loadEventEnd": 357.09999999962747,
+          "firstDrawAt": 2347.0999999996275,
+          "dpr": 1,
+          "viewport": [
+            1280,
+            720
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 434.90000000037253,
+          "loadEventEnd": 435,
+          "firstDrawAt": 2814.7000000011176,
+          "dpr": 1,
+          "viewport": [
+            1280,
+            720
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 355.09999999962747,
+          "loadEventEnd": 355.2999999988824,
+          "firstDrawAt": 2561.0999999996275,
+          "dpr": 1,
+          "viewport": [
+            1280,
+            720
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 342.1000000014901,
+          "loadEventEnd": 342.2000000011176,
+          "firstDrawAt": 2531.60000000149,
+          "dpr": 1,
+          "viewport": [
+            1280,
+            720
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 364.5,
+          "loadEventEnd": 364.6000000014901,
+          "firstDrawAt": 2608.4000000003725,
+          "dpr": 1,
+          "viewport": [
+            1280,
+            720
+          ]
+        }
+      ],
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009BC4) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "median": {
+        "fps": 59.9,
+        "frameMsAvg": 16.7,
+        "frameMsP95": 30.5,
+        "frameMsMax": 49.4,
+        "drawCalls": 62,
+        "triangles": 828163,
+        "heapMb": 261.7
+      },
+      "range": {
+        "fps": 1,
+        "frameMsAvg": 0.28,
+        "frameMsP95": 1.1,
+        "frameMsMax": 99,
+        "drawCalls": 0,
+        "triangles": 0,
+        "heapMb": 1.7
+      },
+      "loadMedian": {
+        "loadEventEnd": 357.1,
+        "firstDrawAt": 2561.1,
+        "firstDrawAfterLoad": 2205.8,
+        "totalEncodedBytes": 1493172,
+        "resources": 8
+      },
+      "loadRange": {
+        "loadEventEnd": 92.8,
+        "firstDrawAfterLoad": 389.7
+      }
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "frames": 616,
+          "fps": 59.3,
+          "frameMsAvg": 16.86,
+          "frameMsP95": 30.2,
+          "frameMsMax": 159.3,
+          "windowSeconds": 10.84,
+          "drawCalls": 62,
+          "triangles": 828163,
+          "heapMb": 261.6,
+          "geometries": 71,
+          "textures": 4,
+          "programs": 27
+        },
+        {
+          "round": 2,
+          "frames": 618,
+          "fps": 60,
+          "frameMsAvg": 16.65,
+          "frameMsP95": 30,
+          "frameMsMax": 37.2,
+          "windowSeconds": 10.73,
+          "drawCalls": 62,
+          "triangles": 828163,
+          "heapMb": 261.8,
+          "geometries": 71,
+          "textures": 4,
+          "programs": 27
+        },
+        {
+          "round": 3,
+          "frames": 618,
+          "fps": 60.1,
+          "frameMsAvg": 16.65,
+          "frameMsP95": 29.7,
+          "frameMsMax": 37,
+          "windowSeconds": 10.72,
+          "drawCalls": 62,
+          "triangles": 828163,
+          "heapMb": 262.4,
+          "geometries": 71,
+          "textures": 4,
+          "programs": 27
+        }
+      ],
+      "loads": [
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 365.69999999925494,
+          "loadEventEnd": 365.7999999988824,
+          "firstDrawAt": 2695,
+          "dpr": 1,
+          "viewport": [
+            1024,
+            768
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 402.69999999925494,
+          "loadEventEnd": 402.69999999925494,
+          "firstDrawAt": 2970.199999999255,
+          "dpr": 1,
+          "viewport": [
+            1024,
+            768
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 442.2999999988824,
+          "loadEventEnd": 442.40000000037253,
+          "firstDrawAt": 2969,
+          "dpr": 1,
+          "viewport": [
+            1024,
+            768
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 390.19999999925494,
+          "loadEventEnd": 390.30000000074506,
+          "firstDrawAt": 2642,
+          "dpr": 1,
+          "viewport": [
+            1024,
+            768
+          ]
+        },
+        {
+          "resources": 8,
+          "resourceEncodedBytes": 1492686,
+          "resourceDecodedBytes": 2776323,
+          "resourceTransferBytes": 1495086,
+          "navEncodedBytes": 486,
+          "totalEncodedBytes": 1493172,
+          "domContentLoaded": 321.69999999925494,
+          "loadEventEnd": 321.80000000074506,
+          "firstDrawAt": 2519.800000000745,
+          "dpr": 1,
+          "viewport": [
+            1024,
+            768
+          ]
+        }
+      ],
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009BC4) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "median": {
+        "fps": 60,
+        "frameMsAvg": 16.65,
+        "frameMsP95": 30,
+        "frameMsMax": 37.2,
+        "drawCalls": 62,
+        "triangles": 828163,
+        "heapMb": 261.8
+      },
+      "range": {
+        "fps": 0.8,
+        "frameMsAvg": 0.21,
+        "frameMsP95": 0.5,
+        "frameMsMax": 122.3,
+        "drawCalls": 0,
+        "triangles": 0,
+        "heapMb": 0.8
+      },
+      "loadMedian": {
+        "loadEventEnd": 390.3,
+        "firstDrawAt": 2695,
+        "firstDrawAfterLoad": 2329.2,
+        "totalEncodedBytes": 1493172,
+        "resources": 8
+      },
+      "loadRange": {
+        "loadEventEnd": 120.6,
+        "firstDrawAfterLoad": 369.5
+      }
+    }
+  ]
+}

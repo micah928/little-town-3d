@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#e7d8b8" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23a8322a'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23f7efdd' font-family='serif'%3E%E6%B1%B4%3C/text%3E%3C/svg%3E" />
+    <title>汴京图志 · 东京梦华</title>
+    <style>
+      html, body { margin: 0; min-height: 100%; background: #14100c; }
+      #boot-splash {
+        position: fixed; inset: 0; z-index: 10000; overflow: hidden;
+        background: #14100c; color: #f3e7cf; isolation: isolate;
+        opacity: 1; transition: opacity 580ms cubic-bezier(.22,.61,.36,1);
+      }
+      #boot-splash.is-done { opacity: 0; pointer-events: none; }
+      .boot-art {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: 50% 42%; transform: scale(1.025);
+        animation: boot-drift 22s ease-out both;
+      }
+      .boot-shade {
+        position: absolute; inset: 0;
+        background:
+          linear-gradient(90deg, rgba(13,10,8,.93) 0%, rgba(13,10,8,.68) 23%, rgba(13,10,8,.20) 52%, rgba(13,10,8,.06) 70%, rgba(13,10,8,.58) 100%),
+          linear-gradient(0deg, rgba(10,8,6,.95) 0%, rgba(10,8,6,.52) 23%, transparent 51%),
+          linear-gradient(180deg, rgba(10,8,6,.58) 0%, transparent 22%);
+      }
+      .boot-brand {
+        position: absolute; top: 8vh; left: 7vw; display: flex; align-items: flex-start;
+        gap: clamp(12px, 1.4vw, 22px);
+      }
+      .boot-seal {
+        width: clamp(44px, 4.2vw, 64px); aspect-ratio: 1; display: grid; place-items: center;
+        flex: 0 0 auto; background: #a8322a; color: #f7efdd;
+        border: 1px solid rgba(243,231,207,.62);
+        font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+        font-size: clamp(26px, 2.6vw, 40px); line-height: 1;
+        box-shadow: 0 8px 28px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.16);
+      }
+      .boot-title {
+        margin: 0; font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+        font-size: clamp(38px, 4.7vw, 68px); font-weight: 600; line-height: 1;
+        letter-spacing: .15em; text-shadow: 0 2px 22px rgba(0,0,0,.62);
+      }
+      .boot-subtitle {
+        margin-top: 13px; font-size: clamp(11px, .95vw, 15px);
+        letter-spacing: .3em; color: #d9c39c;
+      }
+      .boot-verse {
+        position: absolute; left: 7vw; top: calc(8vh + clamp(100px, 10vw, 148px));
+        font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+        font-size: clamp(12px, 1.05vw, 16px); letter-spacing: .32em;
+        color: rgba(243,231,207,.76);
+      }
+      .boot-progress {
+        position: absolute; left: 7vw; bottom: 13vh; width: min(520px, 42vw);
+        z-index: 2;
+      }
+      .boot-progress-head {
+        display: flex; align-items: baseline; justify-content: space-between;
+        font-size: 11px; letter-spacing: .2em; color: #e8d6b7;
+      }
+      .boot-percent {
+        margin-left: 20px; font-family: "SF Mono", "Consolas", monospace;
+        font-size: 10px; letter-spacing: .08em; color: #cda66d;
+      }
+      .boot-track {
+        height: 2px; margin-top: 10px; overflow: hidden;
+        background: rgba(243,231,207,.24);
+      }
+      .boot-bar {
+        display: block; width: 0%; height: 100%;
+        background: linear-gradient(90deg, #a8322a, #d8a868);
+        transition: width 420ms cubic-bezier(.22,.61,.36,1);
+      }
+      .boot-progress-foot {
+        display: flex; justify-content: space-between; gap: 18px; margin-top: 9px;
+        font-size: 9px; letter-spacing: .13em; color: rgba(243,231,207,.55);
+      }
+      .boot-credit {
+        position: absolute; right: 7vw; bottom: 13vh; z-index: 2;
+        font-family: "Songti SC", "STSong", serif;
+        font-size: 9px; letter-spacing: .18em; color: rgba(243,231,207,.42);
+      }
+      .boot-error {
+        position: absolute; inset: 0; z-index: 4; display: grid; place-items: center;
+        background: rgba(10,7,5,.72); backdrop-filter: blur(5px);
+      }
+      .boot-error[hidden] { display: none; }
+      #boot-splash.is-error .boot-progress,
+      #boot-splash.is-error .boot-credit { display: none; }
+      .boot-error-card {
+        width: min(460px, 82vw); padding: 28px 30px 26px;
+        background: rgba(22,17,12,.96); border: 1px solid rgba(200,164,103,.42);
+        box-shadow: 0 24px 70px rgba(0,0,0,.45);
+      }
+      .boot-error-card h2 {
+        margin: 0 0 12px; font-family: "Songti SC", "STSong", serif;
+        font-size: 20px; font-weight: 600; letter-spacing: .12em; color: #f3e7cf;
+      }
+      .boot-error-card p {
+        margin: 0 0 14px; font-size: 12px; line-height: 1.7; color: rgba(243,231,207,.72);
+      }
+      .boot-error-card pre {
+        max-height: 120px; margin: 0 0 18px; overflow: auto; white-space: pre-wrap;
+        font-family: "SF Mono", "Consolas", monospace; font-size: 10px; line-height: 1.5;
+        color: #d8a868;
+      }
+      .boot-error-card button {
+        padding: 8px 18px; border: 1px solid rgba(216,168,104,.7);
+        background: #a8322a; color: #f7efdd; font: inherit; font-size: 12px;
+        letter-spacing: .18em; cursor: pointer;
+      }
+      .canvas-error-fallback { position: absolute; inset: 0; background: #14100c; }
+      @keyframes boot-drift {
+        from { transform: scale(1.025) translate3d(0, 0, 0); }
+        to { transform: scale(1.075) translate3d(-.8%, -1.1%, 0); }
+      }
+      .boot-audio {
+        position: absolute; left: 50%; bottom: 22.5vh; z-index: 3; transform: translateX(-50%);
+        display: grid; justify-items: center; gap: 9px; width: min(520px, 86vw); text-align: center;
+      }
+      .boot-audio-hint {
+        margin: 0; color: rgba(243,231,207,.55); font-size: 10px; letter-spacing: .16em;
+      }
+      .boot-audio-actions { display: flex; gap: 10px; justify-content: center; }
+      .boot-audio-actions button {
+        min-width: 120px; padding: 8px 17px; font: inherit; font-size: 12px; letter-spacing: .16em;
+        cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease;
+      }
+      #boot-sound { border: 1px solid #b6533b; background: #9b3b28; color: #fbf1df; }
+      #boot-sound:hover { background: #b34a35; }
+      #boot-mute { border: 1px solid rgba(243,231,207,.28); background: rgba(20,16,12,.28); color: rgba(243,231,207,.82); }
+      #boot-mute:hover { border-color: rgba(243,231,207,.55); color: #f3e7cf; }
+      .boot-audio-actions button[aria-pressed="true"] { outline: 1px solid rgba(216,168,104,.72); outline-offset: 3px; }
+      @media (max-width: 720px) {
+        .boot-brand { top: 7vh; left: 6vw; }
+        .boot-title { font-size: 2.4rem; }
+        .boot-verse { left: 6vw; top: 17vh; font-size: 11px; }
+        .boot-progress { left: 6vw; bottom: 11vh; width: 82vw; }
+        .boot-audio { bottom: 20vh; gap: 7px; }
+        .boot-audio-hint { font-size: 9px; }
+        .boot-audio-actions button { min-width: 0; padding: 7px 13px; font-size: 11px; }
+        .boot-credit { display: none; }
+        .boot-progress-foot span:last-child { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-art { animation: none; }
+        #boot-splash { transition-duration: .01ms; }
+        .boot-bar { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="boot-splash" role="status" aria-live="polite" aria-label="汴京图志正在开城">
+      <img class="boot-art" src="/src/assets/splash-qingming.webp" alt="" aria-hidden="true" />
+      <div class="boot-shade" aria-hidden="true"></div>
+      <div class="boot-brand">
+        <div class="boot-seal" aria-hidden="true">汴</div>
+        <div>
+          <h1 class="boot-title">汴京图志</h1>
+          <p class="boot-subtitle">东京梦华 · 汴水千帆</p>
+        </div>
+      </div>
+      <p class="boot-verse">一卷汴河，千年入梦</p>
+      <div class="boot-progress">
+        <div class="boot-progress-head"><span id="boot-stage">卷帙初展</span><span class="boot-percent" id="boot-percent">0%</span></div>
+        <div class="boot-track"><i class="boot-bar" id="boot-bar"></i></div>
+        <div class="boot-progress-foot"><span id="boot-detail">正在展开汴京</span><span>清明上河图 · 张择端</span></div>
+      </div>
+      <p class="boot-credit">北宋 · 张择端《清明上河图》 · 公有领域</p>
+      <div class="boot-audio" id="boot-audio">
+        <p class="boot-audio-hint">入城时可选声景 · 进入后仍可随时调整</p>
+        <div class="boot-audio-actions">
+          <button id="boot-sound" type="button" aria-pressed="false">有声入城</button>
+          <button id="boot-mute" type="button" aria-pressed="false">静音入城</button>
+        </div>
+      </div>
+      <div class="boot-error" id="boot-error" hidden>
+        <div class="boot-error-card">
+          <h2>汴京暂未展开</h2>
+          <p>城郭绘制中断了。可以重试一次，或稍后再来。</p>
+          <pre id="boot-error-message"></pre>
+          <button id="boot-retry" type="button">重试开城</button>
+        </div>
+      </div>
+    </div>
+    <noscript><style>#boot-splash { display: none; }</style><p style="position:fixed;inset:0;display:grid;place-items:center;background:#14100c;color:#f3e7cf;font:16px serif;">请启用 JavaScript 以展开汴京。</p></noscript>
+    <script>
+      (function () {
+        var splash = document.getElementById("boot-splash");
+        if (!splash) return;
+        var bar = document.getElementById("boot-bar");
+        var stage = document.getElementById("boot-stage");
+        var percent = document.getElementById("boot-percent");
+        var detail = document.getElementById("boot-detail");
+        var error = document.getElementById("boot-error");
+        var errorMessage = document.getElementById("boot-error-message");
+        var retry = document.getElementById("boot-retry");
+        var skip = false;
+        try {
+          skip = new URLSearchParams(window.location.search).get("nosplash") === "1";
+        } catch (_) {}
+        var current = 0;
+        var uiReady = false;
+        var frameReady = false;
+        var finished = false;
+        var failed = false;
+        function set(value, stageText, detailText) {
+          if (skip || failed) return;
+          var next = Math.max(current, Math.min(100, Math.round(Number(value) || 0)));
+          if (next === current && !stageText && !detailText) return;
+          current = next;
+          if (bar) bar.style.width = current + "%";
+          if (percent) percent.textContent = current + "%";
+          if (stageText && stage) stage.textContent = stageText;
+          if (detailText && detail) detail.textContent = detailText;
+        }
+        function finish() {
+          if (skip || failed || finished || !uiReady || !frameReady) return;
+          finished = true;
+          set(100, "汴京已开", "城中百业已就位");
+          splash.classList.add("is-done");
+          splash.setAttribute("aria-hidden", "true");
+          window.setTimeout(function () {
+            if (splash.parentNode) splash.parentNode.removeChild(splash);
+          }, 640);
+        }
+        function fail(message) {
+          if (skip || finished || failed) return;
+          failed = true;
+          var text = String(message || "未知启动错误");
+          if (/webgl/i.test(text)) text = "浏览器无法创建 WebGL 画布。请检查硬件加速或显卡驱动后重试。";
+          splash.classList.add("is-error");
+          splash.setAttribute("aria-live", "assertive");
+          if (errorMessage) errorMessage.textContent = text;
+          if (error) error.hidden = false;
+        }
+        window.__ltBoot = {
+          skip: skip,
+          set: set,
+          mark: function (name) {
+            if (name === "ui") uiReady = true;
+            if (name === "frame") frameReady = true;
+            finish();
+          },
+          fail: fail
+        };
+        // Register before the skip branch so ?nosplash=1 also starts on the first gesture.
+        document.addEventListener("pointerdown", startSoundscapeOnGesture, { capture: true, once: true });
+        document.addEventListener("keydown", startSoundscapeOnGesture, { capture: true, once: true });
+        // Some mobile builds keep the context suspended when resume() is called during
+        // touchstart; resuming again on release lands inside the completed gesture.
+        document.addEventListener("pointerup", resumeAudioOnRelease, { capture: true, once: true });
+        document.addEventListener("touchend", resumeAudioOnRelease, { capture: true, once: true });
+        if (skip) {
+          if (splash.parentNode) splash.parentNode.removeChild(splash);
+          return;
+        }
+        set(8, "卷帙初展", "正在展开汴京");
+        var soundButton = document.getElementById("boot-sound");
+        var muteButton = document.getElementById("boot-mute");
+        // Single-file builds carry the mp3s as base64 blocks; the splash primes the
+        // same bytes so the first gesture never reaches the filesystem.
+        function resumeAudioOnRelease() {
+          try {
+            if (window.__ltAudioCtx && window.__ltAudioCtx.state === "suspended") window.__ltAudioCtx.resume();
+          } catch (_) {}
+        }
+        function audioWarmupSrc() {
+          var inline = window.__LT_AUDIO_INLINE__;
+          if (inline) {
+            var block = document.getElementById(inline["music/city/01-dongjing-xiaoshi.mp3"]);
+            if (block) return "data:audio/mpeg;base64," + block.textContent.replace(/\s+/g, "");
+          }
+          return new URL("audio/music/city/01-dongjing-xiaoshi.mp3", document.baseURI).href;
+        }
+        function chooseAudio(choice) {
+          window.__ltAudioIntent = choice;
+          try { window.localStorage.setItem("lt-audio-intent-v1", choice); } catch (_) {}
+          if (choice === "sound") {
+            try {
+              var Ctor = window.AudioContext || window.webkitAudioContext;
+              if (Ctor && !window.__ltAudioCtx) window.__ltAudioCtx = new Ctor();
+              if (window.__ltAudioCtx && window.__ltAudioCtx.state === "suspended") window.__ltAudioCtx.resume();
+              if (!window.__ltAudioWarmup) {
+                var warm = new Audio();
+                warm.muted = false;
+                // Silent priming: the AudioManager raises this only when a bgm track adopts the element.
+                warm.volume = 0;
+                warm.loop = true;
+                warm.preload = "auto";
+                warm.src = audioWarmupSrc();
+                window.__ltAudioWarmup = warm;
+                var warmPlay = warm.play();
+                if (warmPlay && warmPlay.catch) warmPlay.catch(function () {});
+              }
+            } catch (audioError) { window.__ltAudioError = String(audioError); }
+          }
+          if (soundButton) { soundButton.setAttribute("aria-pressed", choice === "sound" ? "true" : "false"); soundButton.textContent = choice === "sound" ? "声景已开" : "有声入城"; }
+          if (muteButton) { muteButton.setAttribute("aria-pressed", choice === "muted" ? "true" : "false"); muteButton.textContent = choice === "muted" ? "已静音入城" : "静音入城"; }
+          try { window.dispatchEvent(new CustomEvent("lt-audio-intent", { detail: choice })); } catch (_) {}
+        }
+        if (soundButton) soundButton.addEventListener("click", function () { chooseAudio("sound"); });
+        if (muteButton) muteButton.addEventListener("click", function () { chooseAudio("muted"); });
+        // The splash can finish before a visitor reaches its buttons. Start the
+        // soundscape on the first real pointer/key gesture instead of silently
+        // leaving the page in a muted state; an explicit "静音入城" still wins.
+        function savedAudioMuted() {
+          try {
+            var saved = JSON.parse(window.localStorage.getItem("lt-audio-settings-v1") || "null");
+            return !!(saved && saved.muted);
+          } catch (_) { return false; }
+        }
+        function startSoundscapeOnGesture(event) {
+          if (window.__ltAudioIntent) return;
+          var target = event && event.target;
+          if (target && target.closest && target.closest("#boot-mute")) return;
+          if (savedAudioMuted()) return;
+          chooseAudio("sound");
+        }
+        if (retry) retry.addEventListener("click", function () { window.location.reload(); });
+        window.addEventListener("error", function (event) {
+          if (event && event.error) fail(event.error.message || event.error);
+        }, true);
+        window.addEventListener("unhandledrejection", function (event) {
+          if (event && event.reason) fail(event.reason.message || event.reason);
+        });
+        window.addEventListener("webglcontextcreationerror", function (event) {
+          fail(event && event.statusMessage ? event.statusMessage : "无法创建 WebGL 画布");
+        }, true);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

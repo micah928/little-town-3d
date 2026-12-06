@@ -1,0 +1,419 @@
+/* ============================================================
+   Stage 9 — 情境外壳：中央三维是画面，两侧只在需要时出现
+   Loaded after stage82-shell.css so it can retune the shell
+   without rewriting the stage 8.2.1 draw rules. The inspector
+   keeps its three-column / drawer breakpoints; this file only
+   frees column 1, turns the nav into an overlay drawer and adds
+   the context card plus the right edge dock.
+   ============================================================ */
+
+:root {
+  --top-h: 54px;
+  --context-w: 268px;
+}
+
+/* ---- column 1 belongs to the context card, not to the nav ---- */
+
+.app-root,
+.app-root.left-open,
+.app-root.left-closed,
+.app-root.has-context,
+.app-root.has-context.left-open,
+.app-root.has-context.left-closed {
+  --rail: 0px;
+}
+
+.app-context {
+  position: fixed;
+  top: var(--top-h);
+  left: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+  min-width: 0;
+  width: min(var(--context-w), calc(100vw - 24px));
+  max-height: 100%;
+  padding: 14px 13px 13px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(-16px);
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(248, 241, 225, 0.9), rgba(236, 223, 198, 0.94));
+  border-right: 1px solid var(--rule-strong);
+  box-shadow: 0 10px 26px rgba(68, 48, 22, 0.16);
+  transition: opacity 180ms ease, transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.app-root.has-context .app-context {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+/* Hidden means gone: no padding, border or width to paint or to escape. */
+.app-root.no-context .app-context {
+  width: 0;
+  padding: 0;
+  border-width: 0;
+}
+.app-context__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.app-context__kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--vermilion);
+  font-size: var(--type-label);
+  letter-spacing: 0.2em;
+}
+.app-context__close {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  color: var(--ink-2);
+  font-family: var(--serif);
+  font-size: var(--type-label);
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.app-context__close:hover {
+  color: var(--vermilion-deep);
+  border-color: rgba(124, 43, 29, 0.4);
+}
+.app-context__title {
+  color: var(--ink-0);
+  font-size: var(--type-module);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app-context__line {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  white-space: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app-context__detail {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 5px 11px;
+  color: #fff4df;
+  background: linear-gradient(135deg, #a8432d, #85301f);
+  border: 1px solid rgba(124, 43, 29, 0.6);
+  border-radius: 2px;
+  font-family: var(--serif);
+  font-size: var(--type-label);
+  letter-spacing: 0.18em;
+  cursor: pointer;
+}
+.app-context__detail:hover {
+  background: linear-gradient(135deg, #b54a31, #8d3421);
+}
+
+/* Narrow screens cannot spare a column: the card rides over the stage. */
+@media (max-width: 1100px) {
+  .app-root.has-context,
+  .app-root.has-context.left-open,
+  .app-root.has-context.left-closed {
+    --rail: 0px;
+  }
+  .app-context {
+    width: min(280px, 88vw);
+    max-width: 280px;
+    box-shadow: 14px 0 36px rgba(54, 38, 18, 0.26);
+  }
+}
+
+/* ---- navigation: one overlay drawer at every width ---- */
+
+.app-nav {
+  position: fixed;
+  top: var(--top-h);
+  bottom: var(--bottom-h, 0px);
+  left: 0;
+  width: 224px;
+  z-index: 47;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-102%);
+  transition: transform 220ms ease;
+  box-shadow: var(--glass-shadow);
+}
+.app-root.left-open .app-nav {
+  transform: translateX(0);
+}
+.app-root.left-closed .app-nav {
+  transform: translateX(-102%);
+}
+/* A drawer never folds into an icon rail, so its labels always read. */
+.app-nav .nav-label,
+.app-nav .nav-head > span {
+  display: inline;
+}
+.app-nav .nav-item {
+  justify-content: flex-start;
+}
+.app-nav .nav-head {
+  justify-content: space-between;
+}
+.app-nav.collapsed .nav-label,
+.app-nav.collapsed .nav-head > span {
+  display: inline;
+}
+.app-nav.collapsed .nav-item {
+  justify-content: flex-start;
+  padding: 10px 12px;
+}
+.app-nav.collapsed .nav-head {
+  justify-content: space-between;
+}
+
+/* ---- selection card: a hairline tag hanging beside the object on screen ---- */
+
+/* The card hangs off its projected anchor instead of a column, so the wrapper
+   only marks how it was placed and paints nothing of its own. */
+.object-card {
+  display: contents;
+}
+
+.scene-card {
+  position: fixed;
+  z-index: 46;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  width: 256px;
+  max-width: min(256px, calc(100vw - 24px));
+  padding: 1px 0 1px 9px;
+  color: var(--ink);
+  font-family: var(--serif);
+  background: linear-gradient(180deg, var(--glass-fill), var(--glass-fill-soft));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 0;
+  border-left: 1px solid rgba(124, 43, 29, 0.36);
+  box-shadow: 0 6px 18px rgba(58, 44, 24, 0.1);
+  pointer-events: auto;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .scene-card {
+    background: linear-gradient(180deg, #fffcf4, #faf3e2);
+  }
+}
+/* Hairline leader plus a small pointing corner: the tag names its object. */
+.scene-card::before,
+.scene-card::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  pointer-events: none;
+}
+.scene-card::before {
+  width: 1px;
+  height: 18px;
+  background: linear-gradient(rgba(124, 43, 29, 0.42), rgba(124, 43, 29, 0));
+}
+.scene-card::after {
+  width: 7px;
+  height: 7px;
+  margin-left: -3px;
+  background: rgba(255, 252, 244, 0.92);
+  border: 1px solid rgba(124, 43, 29, 0.42);
+  transform: rotate(45deg);
+}
+.scene-card[data-side="above"]::before {
+  bottom: -18px;
+}
+.scene-card[data-side="above"]::after {
+  bottom: -26px;
+}
+.scene-card[data-side="below"]::before {
+  top: -18px;
+  background: linear-gradient(rgba(124, 43, 29, 0), rgba(124, 43, 29, 0.42));
+}
+.scene-card[data-side="below"]::after {
+  top: -26px;
+}
+/* Docked in the corner there is nothing to point at. */
+.object-card.is-docked .scene-card::before,
+.object-card.is-docked .scene-card::after {
+  display: none;
+}
+.scene-card__head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+}
+.scene-card__kind {
+  padding: 0 5px;
+  color: var(--vermilion-deep);
+  font-size: var(--type-label);
+  letter-spacing: 0.22em;
+  background: rgba(255, 252, 244, 0.92);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+.scene-card__close {
+  margin-left: auto;
+  padding: 0 2px;
+  color: rgba(74, 58, 40, 0.6);
+  font-family: var(--serif);
+  font-size: var(--type-label);
+  line-height: 1;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.scene-card__close:hover {
+  color: var(--vermilion-deep);
+}
+.scene-card__title {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: var(--type-module);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+.scene-card__fact {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+.scene-card__more {
+  margin-top: 3px;
+  padding: 0 0 1px;
+  color: var(--vermilion-deep);
+  font-family: var(--serif);
+  font-size: var(--type-label);
+  letter-spacing: 0.16em;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(124, 43, 29, 0.42);
+  cursor: pointer;
+}
+.scene-card__more:hover {
+  border-bottom-color: rgba(124, 43, 29, 0.85);
+}
+
+/* ---- detail page: a paper sheet laid over the stage, never squeezing it ---- */
+
+.app-inspector-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  background: rgba(40, 28, 16, 0.2);
+}
+/* Reserve the 26px decorative scroll lip so it never covers detail content. */
+.app-inspector.is-detail {
+  position: fixed;
+  top: var(--top-h);
+  right: 0;
+  bottom: calc(var(--bottom-h, 0px) + 26px);
+  left: auto;
+  display: flex;
+  flex-direction: column;
+  width: min(430px, 92vw);
+  max-width: 430px;
+  z-index: 45;
+  overflow: hidden;
+  background: var(--glass-fill-solid);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border-left: 1px solid var(--glass-border);
+  box-shadow: -10px 0 27px rgba(45, 31, 16, 0.10);
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.4);
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  animation: detail-page-in 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes detail-page-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.app-inspector.is-detail .inspector-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--glass-fill-solid);
+}
+.app-inspector.is-detail .inspector-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .app-inspector.is-detail {
+    background: rgba(247, 239, 221, 0.97);
+  }
+  .app-inspector.is-detail .inspector-head {
+    background: rgba(247, 239, 221, 0.98);
+  }
+}
+
+@media (max-width: 760px) {
+  .app-inspector.is-detail {
+    width: 100vw;
+    max-width: none;
+  }
+}
+
+/* The rails never widen the page: the stage column is the flexible one. */
+.app-root {
+  --insp: 0px;
+  overflow: hidden;
+}
+
+/* V1.2.2 night masthead: stage9 loads after stage82, so the night override lives here. */
+html[data-lt-night="1"] .app-top {
+  background: linear-gradient(90deg, rgba(20, 29, 39, 0.82), rgba(22, 32, 43, 0.62) 58%, rgba(20, 29, 39, 0.72)) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.05) inset, 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+html[data-lt-night="1"] .app-top .brand-text b,
+html[data-lt-night="1"] .app-top .brand-text em,
+html[data-lt-night="1"] .app-top .top-mini-entry,
+html[data-lt-night="1"] .app-top .top-mini-readout,
+html[data-lt-night="1"] .app-top .top-mini-caret {
+  color: #f4e8cf;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+}
+html[data-lt-night="1"] .app-top .top-chip { background: rgba(28, 38, 49, 0.58); border-color: rgba(230, 210, 170, 0.24); }
+html[data-lt-night="1"] .app-top .top-chip em { color: #d8c4a0; }
+html[data-lt-night="1"] .app-top .top-chip b { color: #f6ecd6; }
+html[data-lt-night="1"] .app-top .top-chip-sub { color: #cdb995; }
+html[data-lt-night="1"] .app-top .icon-button { color: #eadbbd; background: rgba(28, 38, 49, 0.5); border-color: rgba(230, 210, 170, 0.24); }
+
+html[data-lt-night="1"] .app-top .top-brand {
+  background: linear-gradient(90deg, rgba(20, 29, 39, 0.9), rgba(20, 29, 39, 0.55) 68%, transparent);
+}
+html[data-lt-night="1"] .app-top .top-chip { background: rgba(28, 38, 49, 0.58) !important; }
+html[data-lt-night="1"] .app-top .mode-switch { background: rgba(28, 38, 49, 0.5); border-color: rgba(230, 210, 170, 0.22); }
+html[data-lt-night="1"] .app-top .mode-switch button { color: #d8c4a0; }

@@ -1,0 +1,662 @@
+{
+  "build": "after",
+  "url": "http://localhost:5218/?seed=4242&pause=1&view=A&population=1200&weather=clear&at=10:00&debug=1",
+  "headless": true,
+  "startedAt": "2026-11-26T07:02:06.721Z",
+  "panels": [
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "cycles": 20,
+      "rounds": [
+        {
+          "round": 1,
+          "elapsedMs": 2230.2,
+          "frames": 46,
+          "frameMsMedian": 49.8,
+          "frameMsP95": 100,
+          "frameMsMax": 149.9
+        },
+        {
+          "round": 2,
+          "elapsedMs": 1919.5,
+          "frames": 39,
+          "frameMsMedian": 49.9,
+          "frameMsP95": 116.5,
+          "frameMsMax": 116.6
+        },
+        {
+          "round": 3,
+          "elapsedMs": 1798.5,
+          "frames": 38,
+          "frameMsMedian": 49.9,
+          "frameMsP95": 99.9,
+          "frameMsMax": 133.2
+        }
+      ],
+      "heap": {
+        "beforeMb": 207.8,
+        "afterCyclesNoGcMb": 220.5,
+        "afterGcMb": 210.3,
+        "afterIdle5sGcMb": 211.1,
+        "deltaVsBeforeMb": 3.3
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "cycles": 20,
+      "rounds": [
+        {
+          "round": 1,
+          "elapsedMs": 2174.5,
+          "frames": 68,
+          "frameMsMedian": 16.7,
+          "frameMsP95": 99.9,
+          "frameMsMax": 133.2
+        },
+        {
+          "round": 2,
+          "elapsedMs": 1902.5,
+          "frames": 62,
+          "frameMsMedian": 16.7,
+          "frameMsP95": 99.9,
+          "frameMsMax": 99.9
+        },
+        {
+          "round": 3,
+          "elapsedMs": 1899.8,
+          "frames": 63,
+          "frameMsMedian": 16.7,
+          "frameMsP95": 66.6,
+          "frameMsMax": 149.9
+        }
+      ],
+      "heap": {
+        "beforeMb": 207.6,
+        "afterCyclesNoGcMb": 247.7,
+        "afterGcMb": 209.9,
+        "afterIdle5sGcMb": 211.5,
+        "deltaVsBeforeMb": 3.9
+      }
+    }
+  ],
+  "buildings": [
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "clicks": 107,
+      "buildings": [
+        {
+          "x": 731,
+          "y": 216,
+          "title": "汴河酒肆",
+          "latencyMs": 31.3
+        },
+        {
+          "x": 808,
+          "y": 216,
+          "title": "bldg-0026",
+          "latencyMs": 29.7
+        },
+        {
+          "x": 500,
+          "y": 270,
+          "title": "王家杂货",
+          "latencyMs": 53
+        },
+        {
+          "x": 577,
+          "y": 270,
+          "title": "孙家酒楼",
+          "latencyMs": 177.2
+        },
+        {
+          "x": 808,
+          "y": 270,
+          "title": "同春茶坊",
+          "latencyMs": 70.9
+        },
+        {
+          "x": 885,
+          "y": 270,
+          "title": "bldg-0151",
+          "latencyMs": 138.8
+        },
+        {
+          "x": 962,
+          "y": 270,
+          "title": "济安药铺",
+          "latencyMs": 40.8
+        },
+        {
+          "x": 1347,
+          "y": 270,
+          "title": "兴记布庄",
+          "latencyMs": 38.5
+        },
+        {
+          "x": 654,
+          "y": 324,
+          "title": "永乐香铺",
+          "latencyMs": 19.8
+        },
+        {
+          "x": 731,
+          "y": 324,
+          "title": "张家食店",
+          "latencyMs": 53.3
+        },
+        {
+          "x": 885,
+          "y": 324,
+          "title": "汴京客店",
+          "latencyMs": 66.2
+        },
+        {
+          "x": 1039,
+          "y": 324,
+          "title": "bldg-0144",
+          "latencyMs": 62
+        },
+        {
+          "x": 1116,
+          "y": 324,
+          "title": "bldg-0039",
+          "latencyMs": 179
+        },
+        {
+          "x": 1270,
+          "y": 324,
+          "title": "临水茶坊",
+          "latencyMs": 56.6
+        },
+        {
+          "x": 269,
+          "y": 378,
+          "title": "bldg-0027",
+          "latencyMs": 61.7
+        },
+        {
+          "x": 1039,
+          "y": 378,
+          "title": "bldg-0041",
+          "latencyMs": 75.6
+        },
+        {
+          "x": 1193,
+          "y": 378,
+          "title": "李记车作",
+          "latencyMs": 22.9
+        },
+        {
+          "x": 1578,
+          "y": 432,
+          "title": "bldg-0056",
+          "latencyMs": 55.3
+        },
+        {
+          "x": 1655,
+          "y": 432,
+          "title": "bldg-0057",
+          "latencyMs": 165.4
+        },
+        {
+          "x": 269,
+          "y": 486,
+          "title": "bldg-0124",
+          "latencyMs": 155.9
+        }
+      ],
+      "latencies": [],
+      "distinct": 20,
+      "latency": {
+        "min": 19.8,
+        "median": 59.2,
+        "p95": 177.2,
+        "max": 179
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "clicks": 130,
+      "buildings": [
+        {
+          "x": 430,
+          "y": 154,
+          "title": "bldg-0026",
+          "latencyMs": 36.7
+        },
+        {
+          "x": 225,
+          "y": 192,
+          "title": "张家食店",
+          "latencyMs": 31.6
+        },
+        {
+          "x": 389,
+          "y": 192,
+          "title": "同春茶坊",
+          "latencyMs": 26.5
+        },
+        {
+          "x": 553,
+          "y": 192,
+          "title": "永乐香铺",
+          "latencyMs": 20.9
+        },
+        {
+          "x": 266,
+          "y": 230,
+          "title": "兴记布庄",
+          "latencyMs": 34.8
+        },
+        {
+          "x": 307,
+          "y": 230,
+          "title": "汴京客店",
+          "latencyMs": 89.3
+        },
+        {
+          "x": 512,
+          "y": 230,
+          "title": "bldg-0103",
+          "latencyMs": 32.9
+        },
+        {
+          "x": 594,
+          "y": 230,
+          "title": "bldg-0146",
+          "latencyMs": 33.4
+        },
+        {
+          "x": 758,
+          "y": 230,
+          "title": "孙家酒楼",
+          "latencyMs": 112.3
+        },
+        {
+          "x": 881,
+          "y": 230,
+          "title": "汴河酒肆",
+          "latencyMs": 35.8
+        },
+        {
+          "x": 553,
+          "y": 268,
+          "title": "bldg-0041",
+          "latencyMs": 25.3
+        },
+        {
+          "x": 676,
+          "y": 268,
+          "title": "李记车作",
+          "latencyMs": 35
+        },
+        {
+          "x": 840,
+          "y": 268,
+          "title": "临水茶坊",
+          "latencyMs": 26.7
+        },
+        {
+          "x": 676,
+          "y": 306,
+          "title": "王家杂货",
+          "latencyMs": 30.7
+        },
+        {
+          "x": 922,
+          "y": 306,
+          "title": "bldg-0056",
+          "latencyMs": 35.9
+        },
+        {
+          "x": 143,
+          "y": 344,
+          "title": "bldg-0092",
+          "latencyMs": 42.4
+        },
+        {
+          "x": 922,
+          "y": 344,
+          "title": "赵家木作",
+          "latencyMs": 37.8
+        },
+        {
+          "x": 102,
+          "y": 382,
+          "title": "bldg-0029",
+          "latencyMs": 22.6
+        },
+        {
+          "x": 184,
+          "y": 382,
+          "title": "bldg-0083",
+          "latencyMs": 42.1
+        },
+        {
+          "x": 225,
+          "y": 382,
+          "title": "bldg-0097",
+          "latencyMs": 23.3
+        }
+      ],
+      "latencies": [],
+      "distinct": 20,
+      "latency": {
+        "min": 20.9,
+        "median": 34.1,
+        "p95": 89.3,
+        "max": 112.3
+      }
+    }
+  ],
+  "debugLayers": [
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "off": {
+        "frames": 406,
+        "fps": 26.1,
+        "frameMsAvg": 38.28,
+        "frameMsP95": 70.1,
+        "frameMsMax": 92.2,
+        "drawCalls": 147,
+        "triangles": 814859,
+        "heapMb": 207.3
+      },
+      "on": {
+        "frames": 401,
+        "fps": 24.9,
+        "frameMsAvg": 40.17,
+        "frameMsP95": 53.3,
+        "frameMsMax": 91.5,
+        "drawCalls": 590,
+        "triangles": 815743,
+        "heapMb": 415.8
+      },
+      "delta": {
+        "fpsPct": -4.6,
+        "drawCalls": 443,
+        "triangles": 884
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "off": {
+        "frames": 414,
+        "fps": 46,
+        "frameMsAvg": 21.75,
+        "frameMsP95": 34.3,
+        "frameMsMax": 61.9,
+        "drawCalls": 147,
+        "triangles": 814859,
+        "heapMb": 207.9
+      },
+      "on": {
+        "frames": 413,
+        "fps": 41.8,
+        "frameMsAvg": 23.9,
+        "frameMsP95": 33.6,
+        "frameMsMax": 70.7,
+        "drawCalls": 568,
+        "triangles": 815699,
+        "heapMb": 415.2
+      },
+      "delta": {
+        "fpsPct": -9.1,
+        "drawCalls": 421,
+        "triangles": 840
+      }
+    }
+  ],
+  "crowd": [
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "source": "main scene stage7 population=1200 (not crowd-bench)",
+      "population": 1200,
+      "window": {
+        "frames": 610,
+        "fps": 26.2,
+        "frameMsAvg": 38.22,
+        "frameMsP95": 69.6,
+        "frameMsMax": 86.7,
+        "drawCalls": 147,
+        "triangles": 814859,
+        "heapMb": 207.6
+      },
+      "heapNote": "heap after forced GC in a fresh browser"
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "source": "main scene stage7 population=1200 (not crowd-bench)",
+      "population": 1200,
+      "window": {
+        "frames": 612,
+        "fps": 44,
+        "frameMsAvg": 22.71,
+        "frameMsP95": 34,
+        "frameMsMax": 55.7,
+        "drawCalls": 147,
+        "triangles": 814859,
+        "heapMb": 207.3
+      },
+      "heapNote": "heap after forced GC in a fresh browser"
+    }
+  ],
+  "weather": [
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "season": "spring",
+      "day": 40,
+      "target": "moderate-rain",
+      "dayRule": "startTotalMinutes=(day-1)*1440, anchor 1101-02-04",
+      "baselineFrameMsMedian": 33.3,
+      "baselineFrameMsP95": 66.8,
+      "switchResult": "moderate-rain",
+      "window3s": {
+        "frames": 71,
+        "frameMsMedian": 49.7,
+        "frameMsP95": 50.1,
+        "worstFrameMs": 116.5
+      },
+      "recovery": {
+        "ms": 257,
+        "worstAfterSwitchMs": 116.5,
+        "note": "steady"
+      }
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "season": "summer",
+      "day": 135,
+      "target": "moderate-rain",
+      "dayRule": "startTotalMinutes=(day-1)*1440, anchor 1101-02-04",
+      "baselineFrameMsMedian": 33.3,
+      "baselineFrameMsP95": 66.8,
+      "switchResult": "moderate-rain",
+      "window3s": {
+        "frames": 142,
+        "frameMsMedian": 33.5,
+        "frameMsP95": 50.1,
+        "worstFrameMs": 149.8
+      },
+      "recovery": {
+        "ms": 254,
+        "worstAfterSwitchMs": 149.8,
+        "note": "steady"
+      }
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "season": "autumn",
+      "day": 225,
+      "target": "fog",
+      "dayRule": "startTotalMinutes=(day-1)*1440, anchor 1101-02-04",
+      "baselineFrameMsMedian": 33.3,
+      "baselineFrameMsP95": 66.7,
+      "switchResult": "fog",
+      "window3s": {
+        "frames": 225,
+        "frameMsMedian": 33.4,
+        "frameMsP95": 66.7,
+        "worstFrameMs": 66.8
+      },
+      "recovery": {
+        "ms": 8,
+        "worstAfterSwitchMs": 66.8,
+        "note": "steady"
+      }
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "season": "winter",
+      "day": 320,
+      "target": "fog",
+      "dayRule": "startTotalMinutes=(day-1)*1440, anchor 1101-02-04",
+      "baselineFrameMsMedian": 33.3,
+      "baselineFrameMsP95": 66.7,
+      "switchResult": "fog",
+      "window3s": {
+        "frames": 300,
+        "frameMsMedian": 33.5,
+        "frameMsP95": 66.7,
+        "worstFrameMs": 66.7
+      },
+      "recovery": {
+        "ms": 6,
+        "worstAfterSwitchMs": 66.7,
+        "note": "steady"
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "season": "spring",
+      "day": 40,
+      "target": "moderate-rain",
+      "dayRule": "startTotalMinutes=(day-1)*1440, anchor 1101-02-04",
+      "baselineFrameMsMedian": 16.7,
+      "baselineFrameMsP95": 33.4,
+      "switchResult": "moderate-rain",
+      "window3s": {
+        "frames": 129,
+        "frameMsMedian": 16.7,
+        "frameMsP95": 33.4,
+        "worstFrameMs": 83.3
+      },
+      "recovery": {
+        "ms": 164,
+        "worstAfterSwitchMs": 83.3,
+        "note": "steady"
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "season": "summer",
+      "day": 135,
+      "target": "moderate-rain",
+      "dayRule": "startTotalMinutes=(day-1)*1440, anchor 1101-02-04",
+      "baselineFrameMsMedian": 16.7,
+      "baselineFrameMsP95": 33.4,
+      "switchResult": "moderate-rain",
+      "window3s": {
+        "frames": 246,
+        "frameMsMedian": 16.8,
+        "frameMsP95": 33.4,
+        "worstFrameMs": 83.3
+      },
+      "recovery": {
+        "ms": 236,
+        "worstAfterSwitchMs": 83.3,
+        "note": "steady"
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "season": "autumn",
+      "day": 225,
+      "target": "fog",
+      "dayRule": "startTotalMinutes=(day-1)*1440, anchor 1101-02-04",
+      "baselineFrameMsMedian": 16.7,
+      "baselineFrameMsP95": 33.4,
+      "switchResult": "fog",
+      "window3s": {
+        "frames": 372,
+        "frameMsMedian": 16.8,
+        "frameMsP95": 33.4,
+        "worstFrameMs": 49.8
+      },
+      "recovery": {
+        "ms": 83,
+        "worstAfterSwitchMs": 49.8,
+        "note": "steady"
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "season": "winter",
+      "day": 320,
+      "target": "fog",
+      "dayRule": "startTotalMinutes=(day-1)*1440, anchor 1101-02-04",
+      "baselineFrameMsMedian": 16.7,
+      "baselineFrameMsP95": 33.4,
+      "switchResult": "fog",
+      "window3s": {
+        "frames": 504,
+        "frameMsMedian": 16.7,
+        "frameMsP95": 33.4,
+        "worstFrameMs": 50
+      },
+      "recovery": {
+        "ms": 110,
+        "worstAfterSwitchMs": 50,
+        "note": "steady"
+      }
+    }
+  ]
+}

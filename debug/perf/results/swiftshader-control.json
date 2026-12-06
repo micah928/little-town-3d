@@ -1,0 +1,17 @@
+{
+  "build": "after",
+  "mode": "swiftshader-control (NOT evidence for 60 FPS)",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "frames": 162,
+  "fps": 1,
+  "frameMsAvg": 1000,
+  "frameMsP95": 1000,
+  "frameMsMax": 1000,
+  "drawCalls": 147,
+  "triangles": 814859,
+  "heapMb": 210.7,
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}

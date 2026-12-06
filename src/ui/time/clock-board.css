@@ -1,0 +1,540 @@
+/*
+ * Stage 10 · 底部时间条（clock board）
+ *
+ * 一条悬浮的纤细横带：第一行十二时辰读数，第二行历法，中间那根窄轨既是
+ * 十二时辰轴也是拖动面。控制条全部收在 `.cb-drawer` 里，默认收起。
+ * 字号一律取 stage82-shell.css 的 --type-* token；本文件不写字面 font-size，
+ * 也不使用 !important。轨道上的昼夜色是「轻色」区分：昼为暖米、夜为冷灰，
+ * 两者都留在浅色区间，压在轨道上的干支字才对 --ink-1 保持 ≥ 4.5:1。
+ */
+
+/* 外壳：透明、贴底，只留一条内边距给悬浮横带 */
+.app-bottom.cb-board {
+  padding: 4px 10px 6px;
+  gap: 0;
+  background: transparent;
+  border-top: 0;
+}
+
+.cb-band,
+.cb-drawer {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  border: 1px solid var(--glass-border);
+  border-radius: 3px;
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--glass-shadow);
+}
+
+.cb-band {
+  display: grid;
+  gap: 2px;
+  padding: 4px 12px 5px;
+}
+
+/* ── 第一行：时辰读数 ─────────────────────────────────── */
+.cb-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.cb-row--watch {
+  height: 28px;
+  font-size: var(--type-label);
+  line-height: var(--leading-body);
+  color: var(--ink-2);
+}
+
+.cb-watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+/* 时辰的图案与读数同一基线中心：字形不会被读成多出一个字 */
+.cb-watch .sh-glyph {
+  display: block;
+  flex: none;
+}
+
+.cb-watch__now {
+  font-size: var(--type-module);
+  line-height: var(--leading-body);
+  color: var(--ink-0);
+  font-family: var(--serif);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.cb-watch__quarter {
+  font-size: var(--type-caption);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* 数字时间只是辅读：小一号、压到 --ink-1，不与时辰争主位 */
+.cb-watch__clock {
+  font-size: var(--type-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-1);
+  letter-spacing: 0.02em;
+}
+
+.cb-watch__preview {
+  padding: 0 5px;
+  border-radius: 2px;
+  background: var(--vermilion-deep);
+  color: var(--paper-0);
+  font-size: var(--type-caption);
+}
+
+.cb-sun {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--type-caption);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.cb-sun__mark {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vermilion);
+}
+
+.cb-sun--set .cb-sun__mark {
+  background: transparent;
+  border: 1.5px solid var(--gilt-ink);
+}
+
+.cb-climate {
+  font-size: var(--type-caption);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cb-sep {
+  color: var(--ink-3);
+}
+
+.cb-fold {
+  margin-left: auto;
+  padding: 1px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: var(--type-caption);
+  line-height: var(--leading-body);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cb-fold:hover,
+.cb-fold:focus-visible {
+  border-color: var(--rule-strong);
+  color: var(--ink-0);
+}
+
+.cb-fold__arrow {
+  margin-left: 4px;
+  color: var(--ink-3);
+}
+
+/* ── 第二行：十二时辰轴（同时是拖动面） ───────────────── */
+.cb-axis {
+  position: relative;
+  height: 22px;
+}
+
+.cb-axis__rail {
+  position: relative;
+  height: 100%;
+  overflow: visible;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+  background-color: #f4e7c6;
+  background-image: linear-gradient(
+    90deg,
+    #b9c6d2 0%,
+    #b9c6d2 var(--cb-rise, 0%),
+    #f4e7c6 var(--cb-rise, 0%),
+    #f4e7c6 var(--cb-set, 100%),
+    #b9c6d2 var(--cb-set, 100%),
+    #b9c6d2 100%
+  );
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 日出或日落缺失时不画渐变：宁可整条单色，也不拿默认刻度编时间 */
+.cb-axis__rail.is-flat {
+  background-image: none;
+  background-color: #e9ddc2;
+}
+
+.cb-axis__rail.is-locked {
+  cursor: not-allowed;
+}
+
+.cb-axis__rail.is-locked .cb-axis__pill {
+  cursor: not-allowed;
+}
+
+.cb-axis__rail:focus-visible {
+  outline: 1px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+.cb-axis__segs {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  pointer-events: none;
+}
+
+.cb-axis__seg {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 段界只是刻度，不是表格线：半人高的短竖痕 */
+.cb-axis__seg::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: rgba(70, 56, 32, 0.22);
+}
+
+.cb-axis__seg:first-child::before {
+  display: none;
+}
+
+.cb-axis__seg[data-current="true"] {
+  background: rgba(216, 194, 148, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(124, 43, 29, 0.3);
+}
+
+.cb-axis__char {
+  font-size: var(--type-caption);
+  line-height: 1;
+  color: var(--ink-1);
+  font-family: var(--serif);
+}
+
+.cb-axis__seg[data-current="true"] .cb-axis__char {
+  color: var(--vermilion-deep);
+}
+
+/* 日出 / 日落是独立标记：一根竖线加一个头，不是文字附注 */
+.cb-axis__sun {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 0;
+  pointer-events: none;
+}
+
+.cb-axis__sun::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--vermilion);
+}
+
+.cb-axis__sun::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vermilion);
+}
+
+.cb-axis__sun--set::before {
+  background: var(--gilt-ink);
+}
+
+.cb-axis__sun--set::after {
+  background: transparent;
+  border: 1.5px solid var(--gilt-ink);
+}
+
+/* 游标：拖动时只改这一个变量的写入，不触发 React 重渲染 */
+.cb-axis__pill {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--vermilion-deep);
+  pointer-events: none;
+}
+
+.cb-axis__pill::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: -4px;
+  width: 6px;
+  height: 6px;
+  background: var(--vermilion-deep);
+  transform: rotate(45deg);
+}
+
+.cb-axis__rail.is-dragging .cb-axis__pill {
+  width: 2px;
+}
+
+/* ── 第三行：历法 ─────────────────────────────────────── */
+.cb-row--calendar {
+  height: 20px;
+  font-size: var(--type-caption);
+  line-height: var(--leading-body);
+  color: var(--ink-2);
+}
+
+.cb-date {
+  color: var(--ink-1);
+  white-space: nowrap;
+}
+
+.cb-lunar {
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.cb-lunar.is-unavailable {
+  color: var(--vermilion-deep);
+}
+
+.cb-caveat {
+  padding: 0 4px;
+  border: 1px dashed var(--rule-strong);
+  border-radius: 2px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.cb-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-0);
+  font-size: var(--type-caption);
+  font-family: var(--serif);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cb-term:hover,
+.cb-term:focus-visible {
+  background: rgba(168, 121, 47, 0.14);
+}
+
+.cb-season {
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* 行止同时是入口：点击直接打开「时序回溯」，不必先展开抽屉。 */
+.cb-mode {
+  margin-left: auto;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 2px;
+  appearance: none;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  background: rgba(124, 43, 29, 0.1);
+  color: var(--vermilion-deep);
+  white-space: nowrap;
+}
+
+.cb-mode:hover,
+.cb-mode:focus-visible {
+  filter: brightness(0.94);
+  outline: 1px solid rgba(124, 43, 29, 0.38);
+  outline-offset: 1px;
+}
+
+.cb-mode.is-realtime {
+  background: rgba(101, 74, 22, 0.12);
+  color: var(--gilt-ink);
+}
+
+.cb-mode__wall {
+  margin-left: 5px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+}
+
+/* ── 抽屉：原有控制条一件不少，只是默认收起 ───────────── */
+.cb-drawer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+  padding: 8px 12px 10px;
+}
+
+.cb-drawer__wheel {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  width: 300px;
+}
+
+/* 物候卡是横排的一条，不再往轮子底下叠高度 */
+.cb-drawer__term {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule);
+}
+
+.cb-drawer__term-name {
+  font-size: var(--type-module);
+  color: var(--ink-0);
+  font-family: var(--serif);
+}
+
+.cb-drawer__term-meta {
+  font-size: var(--type-caption);
+  color: var(--ink-2);
+}
+
+.cb-drawer__term-note {
+  flex: 1;
+  min-width: 180px;
+  margin: 0;
+  font-size: var(--type-caption);
+  line-height: var(--leading-body);
+  color: var(--ink-1);
+}
+
+.cb-drawer__jump {
+  margin-top: 0;
+  padding: 2px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  background: rgba(250, 243, 226, 0.72);
+  color: var(--ink-0);
+  font-size: var(--type-caption);
+  cursor: pointer;
+}
+
+.cb-drawer__jump:disabled {
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+.cb-drawer__jump-target {
+  font-size: var(--type-caption);
+  color: var(--ink-3);
+}
+
+.cb-drawer__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cb-drawer__main .sim-clock-bar {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+.cb-drawer .timeline-label {
+  font-size: var(--type-caption);
+  color: var(--ink-2);
+}
+
+.cb-drawer .timeline-now-label {
+  font-size: var(--type-caption);
+  color: var(--ink-3);
+}
+
+/* 天气芯片的样式原本在不再加载的 stage9-board.css 里，这里按 token 补齐 */
+.cb-board .alm-weather {
+  font-size: var(--type-caption);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .app-bottom.cb-board { padding: 3px 6px 4px; }
+  .cb-band { padding: 3px 8px 4px; }
+  .cb-row { gap: 5px; }
+  .cb-row--watch { height: 24px; }
+  .cb-row--watch .cb-sun,
+  .cb-row--watch .cb-climate,
+  .cb-row--watch .alm-weather,
+  .cb-row--watch .cb-sep { display: none; }
+  .cb-watch__now { font-size: 16px; }
+  .cb-watch__clock { font-size: 13px; }
+  .cb-fold { padding: 1px 6px; font-size: 12px; }
+  .cb-row--calendar { gap: 4px; font-size: 12px; }
+  .cb-date,
+  .cb-lunar,
+  .cb-term,
+  .cb-season,
+  .cb-mode { font-size: 12px; }
+  .cb-row--calendar .cb-season,
+  .cb-row--calendar .cb-caveat { display: none; }
+  .cb-row--calendar .cb-mode { padding: 2px 6px; }
+}
+
+@media (max-width: 1100px) {
+  .cb-band {
+    padding: 3px 8px 4px;
+  }
+
+  .cb-row {
+    gap: 6px;
+  }
+
+  .cb-watch__quarter {
+    display: none;
+  }
+
+  .cb-drawer {
+    gap: 10px;
+    padding: 6px 8px 8px;
+  }
+
+  .cb-drawer__term-note {
+    min-width: 120px;
+  }
+}

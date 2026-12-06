@@ -1,0 +1,321 @@
+.opening-tour {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 22px 84px;
+  pointer-events: none;
+}
+
+.opening-tour::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(58% 58% at 50% 78%, rgba(16, 12, 8, 0.42), transparent 72%);
+  pointer-events: none;
+}
+
+.opening-tour-card {
+  position: relative;
+  width: min(640px, calc(100vw - 44px));
+  padding: 22px 26px 18px;
+  color: var(--ink-0, #241d13);
+  background:
+    linear-gradient(180deg, rgba(250, 243, 226, 0.96), rgba(241, 229, 204, 0.94)),
+    repeating-linear-gradient(0deg, rgba(84, 62, 34, 0.04) 0 1px, transparent 1px 4px);
+  border: 1px solid rgba(104, 80, 44, 0.42);
+  border-radius: 2px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 18px 48px rgba(38, 26, 12, 0.3);
+  font-family: var(--serif, "Noto Serif SC", serif);
+  pointer-events: auto;
+  animation: opening-tour-rise 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.opening-tour-card::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124, 43, 29, 0.42), transparent);
+}
+
+.opening-tour-kicker {
+  margin: 0 0 2px;
+  color: var(--vermilion-deep, #7c2b1d);
+  font-size: 13px;
+  letter-spacing: 0.24em;
+}
+
+.opening-tour-card h2 {
+  margin: 0;
+  color: var(--ink-0, #241d13);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
+}
+
+.opening-tour-intro h2 { font-size: 31px; }
+
+.opening-tour-date {
+  margin: 8px 0 0;
+  color: var(--ink-1, #3c3121);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+.opening-tour-festival {
+  margin: 2px 0 0;
+  color: var(--gilt-ink, #654a16);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.opening-tour-lede {
+  margin: 12px 0 0;
+  max-width: 54ch;
+  color: var(--ink-2, #6a5a42);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.opening-tour-detail {
+  margin: 8px 0 0;
+  max-width: 54ch;
+  color: var(--ink-2, #6a5a42);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.opening-tour-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.opening-tour-actions button {
+  min-height: 34px;
+  padding: 6px 16px;
+  color: var(--ink-1, #3c3121);
+  background: rgba(255, 252, 244, 0.56);
+  border: 1px solid rgba(104, 80, 44, 0.34);
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.opening-tour-actions button:hover {
+  color: var(--vermilion-deep, #7c2b1d);
+  border-color: rgba(124, 43, 29, 0.55);
+}
+
+.opening-tour-actions button:focus-visible,
+.photo-mode-dock button:focus-visible {
+  outline: 2px solid var(--vermilion-deep, #7c2b1d);
+  outline-offset: 2px;
+}
+
+.opening-tour-actions .opening-tour-primary {
+  color: #fff5df;
+  background: linear-gradient(180deg, #a8432d, #7c2b1d);
+  border-color: #6f2618;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.24) inset;
+}
+
+.opening-tour-actions .opening-tour-primary:hover {
+  color: #fff5df;
+  background: linear-gradient(180deg, #b84b34, #8a3020);
+}
+
+.opening-tour-hint {
+  margin: 10px 0 0;
+  color: var(--ink-3, #5f4f38);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.opening-tour-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+  color: var(--ink-2, #6a5a42);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+}
+
+.opening-tour-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.opening-tour-dots i {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: rgba(104, 80, 44, 0.26);
+}
+
+.opening-tour-dots i.is-on { background: var(--vermilion-deep, #7c2b1d); }
+
+.nav-foot p {
+  margin: 0 0 6px;
+}
+
+.nav-foot-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-foot-actions button {
+  min-height: 28px;
+  padding: 4px 8px;
+  color: var(--ink-1, #3c3121);
+  background: rgba(255, 252, 244, 0.5);
+  border: 1px solid rgba(104, 80, 44, 0.28);
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-foot-actions button:hover {
+  color: var(--vermilion-deep, #7c2b1d);
+  border-color: rgba(124, 43, 29, 0.5);
+}
+
+.nav-foot-actions button:focus-visible {
+  outline: 2px solid var(--vermilion-deep, #7c2b1d);
+  outline-offset: 1px;
+}
+
+.photo-mode-dock {
+  position: fixed;
+  right: 22px;
+  bottom: 20px;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 8px 7px 14px;
+  color: var(--ink-1, #3c3121);
+  background: rgba(247, 239, 221, 0.84);
+  border: 1px solid rgba(104, 80, 44, 0.34);
+  border-radius: 2px;
+  box-shadow: 0 8px 24px rgba(38, 26, 12, 0.18);
+  backdrop-filter: blur(8px);
+  font-family: var(--serif, "Noto Serif SC", serif);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.photo-mode-dock button {
+  min-height: 28px;
+  padding: 4px 12px;
+  color: #fff5df;
+  background: linear-gradient(180deg, #a8432d, #7c2b1d);
+  border: 1px solid #6f2618;
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.app-root.photo-mode > :not(.app-center):not(.photo-mode-dock):not(.scroll-backdrop) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-root.photo-mode .app-center { inset: 0; }
+
+@keyframes opening-tour-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 720px) {
+  /* Portrait keeps the card in the empty sky above the skyline, so the city
+     and the bottom timeline stay readable behind it. */
+  .opening-tour { align-items: flex-start; padding: 74px 10px 0; }
+  .opening-tour-card {
+    width: calc(100vw - 20px);
+    max-height: calc(100vh - 88px);
+    max-height: calc(100dvh - 88px);
+    overflow-y: auto;
+    padding: 18px 18px 14px;
+  }
+  .opening-tour-card h2, .opening-tour-intro h2 { font-size: 24px; }
+  .opening-tour-intro h2 { font-size: 26px; }
+  .opening-tour-date { margin-top: 6px; font-size: 14px; }
+  .opening-tour-festival { font-size: 14px; }
+  .opening-tour-lede {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-top: 10px;
+    line-height: 1.65;
+  }
+  .opening-tour-detail { margin-top: 6px; font-size: 13px; line-height: 1.6; }
+  .opening-tour-actions { margin-top: 12px; gap: 10px; }
+  .opening-tour-actions button { min-height: 44px; padding: 10px 18px; font-size: 15px; }
+  .opening-tour-hint { margin-top: 8px; font-size: 11px; }
+  .opening-tour-progress { margin-bottom: 6px; }
+  .photo-mode-dock { right: 10px; bottom: 10px; }
+}
+
+@media (max-width: 720px) {
+  /* The almanac strip cannot fit beside the brand and actions on a phone; the
+     date and festival are already in the opening card and the timeline. */
+  .app-top:not(.is-mini) { gap: 8px; padding: 0 10px; }
+  .app-top:not(.is-mini) .top-brand { min-width: 0; gap: 8px; }
+  .app-top:not(.is-mini) .brand-text em { display: none; }
+  .app-top:not(.is-mini) .brand-text b { font-size: 16px; letter-spacing: 0.12em; }
+  .app-top:not(.is-mini) .top-readouts { display: none; }
+  .app-top:not(.is-mini) .top-actions { margin-left: auto; }
+  .app-top:not(.is-mini) .mode-switch { display: none; }
+  .app-top:not(.is-mini) .icon-button { width: 44px; height: 44px; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1000px) {
+  /* A short landscape screen cannot stack a sheet above the city: dock it to
+     the left so the river and bridge stay visible on the right. */
+  .opening-tour { align-items: flex-start; justify-content: flex-start; padding: 64px 0 0 12px; }
+  .opening-tour-card {
+    width: min(440px, 54vw);
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+    padding: 14px 16px 12px;
+  }
+  .opening-tour-intro h2 { font-size: 22px; }
+  .opening-tour-lede { display: none; }
+  .opening-tour-date { margin-top: 4px; font-size: 13px; }
+  .opening-tour-festival { font-size: 13px; }
+  .opening-tour-detail { font-size: 12px; line-height: 1.55; }
+  .opening-tour-actions { margin-top: 10px; gap: 8px; }
+  .opening-tour-actions button { min-height: 36px; padding: 6px 14px; font-size: 14px; }
+  .opening-tour-hint { margin-top: 6px; font-size: 11px; }
+}
+
+@media (max-width: 720px) and (max-height: 700px) {
+  .opening-tour { padding-top: 62px; }
+  .opening-tour-lede { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-tour-card { animation: none; }
+  .app-root.photo-mode > :not(.app-center):not(.photo-mode-dock):not(.scroll-backdrop) { transition: none; }
+}
