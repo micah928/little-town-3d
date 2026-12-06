@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://micah928.github.io/little-town-3d-web/little-town-3d-promo.mp4">
-    <img src="docs/images/video-cover.jpg" alt="《汴京图志·东京梦华》1 分钟演示视频" width="100%">
+    <img src="https://micah928.github.io/little-town-3d-web/video-cover.jpg" alt="《汴京图志·东京梦华》1 分钟演示视频" width="100%">
   </a>
 </p>
 
