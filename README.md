@@ -16,7 +16,7 @@
 | 方式 | 说明 |
 | --- | --- |
 | **在线版**（手机可开） | <https://micah928.github.io/little-town-3d-web/> · GitHub Pages，轻量音频 |
-| **单文件**（发给别人） | 在 [Releases](https://github.com/micah928/little-town-3d/releases) 下载 `汴京图志-东京梦华-原音质.html` 或 `轻量版.html`，双击即开；39 条 mp3 已内嵌，不需要服务器和同目录音频 |
+| **单文件**（发给别人） | 在 [Releases](https://github.com/micah928/little-town-3d/releases/tag/v1.3.0) 下载 `little-town-3d-v1.3.0-original.html`（原音质 65.8 MB）或 `little-town-3d-v1.3.0-light.html`（轻量 42.8 MB），双击即开；39 条 mp3 已内嵌，不需要服务器和同目录音频 |
 | **本地完整声景** | `python serve.py`（或双击 `打开网页版.bat`）→ <http://127.0.0.1:5288/>；同一局域网的手机用脚本打印的 `http://<本机IP>:5288/` |
 | **源码开发** | `npm install && npm run dev` → <http://localhost:5173> |
 
