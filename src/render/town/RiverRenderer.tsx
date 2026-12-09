@@ -9,6 +9,7 @@ import { dayOfYear, solarVector } from "../environment/sky/sky-direction";
 import { useSimulationStore } from "../store/useSimulationStore";
 import { buildRiverRibbon, riverRings, RIVER_WATER_Y } from "./river-ribbon";
 import { PlanarReflection, planarReflectionEnabled } from "../water/planar-reflection";
+import { useQualityTier } from "../quality-runtime";
 
 /** Water-edge polygon, wound so the ground plate can cut it out. */
 export function riverHolePolygon(river: RiverSystem): Array<{ x: number; z: number }> {
@@ -48,32 +49,82 @@ const SEASON_COLORS: Record<Season, THREE.Color> = {
 };
 
 const MUD_TINT = new THREE.Color("#6B7258");
-const WATER_PROGRAM_KEY = "river-water-flow-v3";
+const WATER_PROGRAM_KEY = "river-water-flow-v4";
 const WEATHER_SAMPLE_SECONDS = 0.25;
 const WAKE_SLOTS = 6;
 const WAKE_SAMPLE_SECONDS = 0.2;
 
-/** Analytic waves in flow space: along the local tangent, never along world X. */
+/**
+ * Water surface: value-noise FBM in flow space (along the local tangent, never
+ * along world X), with every octave faded out once its wavelength shrinks below a
+ * few pixel footprints. The fade is the anti-shimmer mechanism: without it the
+ * high octaves alias into a crawling sparkle at the far end of the river.
+ */
+// Functions have to live at file scope, so they are injected with <common>;
+// only the per-pixel body is injected inside main().
+const RIPPLE_NOISE = `
+float hash21(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+// Value noise: four hashes at the cell corners, smoothstep-interpolated.
+float valueNoise(vec2 p) {
+  vec2 cell = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  float a = hash21(cell);
+  float b = hash21(cell + vec2(1.0, 0.0));
+  float c = hash21(cell + vec2(0.0, 1.0));
+  float d = hash21(cell + vec2(1.0, 1.0));
+  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y) * 2.0 - 1.0;
+}
+`;
+
+
 const RIPPLE_FRAGMENT = `
+
 float t = uTime * uFlow;
 float along = vRiverFlow.x;
 float across = vRiverFlow.y;
 vec2 dir = normalize(vRiverDir);
 vec2 side = vec2(-dir.y, dir.x);
-// Traffic moves along +arc, so the whole wave train drifts downstream.
-float warp = 0.55 * sin(across * 0.42 + t * 0.31) + 0.35 * sin(along * 0.17 - t * 0.19);
-float qa = along + warp;
-float qc = across + 0.35 * sin(along * 0.11 + t * 0.23);
-float s1 = sin(qa * 0.42 - t * 1.15 + qc * 0.13 + 1.7);
-float s2 = sin(qa * 1.25 - t * 1.9 + qc * 0.52 + 4.2);
-float s3 = sin(qa * 2.70 - t * 2.7 + qc * 1.05 + 2.1);
-float s4 = sin(qa * 5.90 - t * 3.6 + qc * 1.90 + 5.3);
-float c1 = cos(qa * 0.42 - t * 1.15 + qc * 0.13 + 1.7);
-float c2 = cos(qa * 1.25 - t * 1.9 + qc * 0.52 + 4.2);
-float c3 = cos(qa * 2.70 - t * 2.7 + qc * 1.05 + 2.1);
-float c4 = cos(qa * 5.90 - t * 3.6 + qc * 1.90 + 5.3);
-float dAlong = c1 * 0.42 * 0.30 + c2 * 1.25 * 0.12 + c3 * 2.70 * 0.05 + c4 * 5.90 * 0.02;
-float dAcross = c1 * 0.13 * 0.30 + c2 * 0.52 * 0.12 + c3 * 1.05 * 0.05 + c4 * 1.90 * 0.02;
+// How many metres of flow space one screen pixel covers. Drives the octave fade.
+float footprint = max(fwidth(along), fwidth(across)) + 1e-5;
+// Domain warp: a slow noise displaces the sample point, so crests curve instead
+// of lining up in rows the way a plain sine stack does.
+vec2 warp = vec2(
+  valueNoise(vec2(along * 0.07 - t * 0.05, across * 0.11 + 3.1)),
+  valueNoise(vec2(along * 0.05 + t * 0.04, across * 0.09 + 8.4))
+) * 2.4;
+// The wave train drifts downstream: the whole field slides along -arc with time.
+vec2 sp = vec2(along, across) + warp - vec2(t * 0.85, 0.0);
+
+float dAlong = 0.0;
+float dAcross = 0.0;
+float freq = 0.34;
+float amp = 0.82;
+for (int i = 0; i < 3; i++) {
+  float wavelength = 1.0 / freq;
+  // Anti-aliasing: an octave whose wavelength is close to the pixel footprint
+  // cannot be resolved, so it fades out instead of aliasing.
+  float fade = 1.0 - smoothstep(wavelength * 0.20, wavelength * 0.65, footprint);
+  if (fade > 0.001) {
+    float eps = wavelength * 0.12;
+    vec2 q = sp * freq;
+    // Central differences give the slope; the field is only evaluated, never
+    // differentiated analytically, which keeps the noise code short.
+    float hL = valueNoise(q - vec2(eps * freq, 0.0));
+    float hR = valueNoise(q + vec2(eps * freq, 0.0));
+    float hD = valueNoise(q - vec2(0.0, eps * freq));
+    float hU = valueNoise(q + vec2(0.0, eps * freq));
+    dAlong += (hR - hL) / (2.0 * eps) * amp * fade;
+    dAcross += (hU - hD) / (2.0 * eps) * amp * fade;
+  }
+  freq *= 2.17;
+  amp *= 0.58;
+}
 dAlong += cos(along * 7.0 + across * 2.0 - t * 5.0) * 0.055 * uRain;
 dAcross += cos(across * 9.0 - along * 2.3 + t * 4.0) * 0.045 * uRain;
 float gust = 0.62 + 0.38 * sin(t * 0.33 + along * 0.021 + across * 0.017);
@@ -101,7 +152,7 @@ for (int i = 0; i < 6; i++) {
   }
 }
 slope += wake * 0.36;
-vec3 riverN = normalize(vec3(-slope.x * 0.55 * uRipple * gust * (1.0 - uIce * 0.75), 1.0, -slope.y * 0.55 * uRipple * gust * (1.0 - uIce * 0.75)));
+vec3 riverN = normalize(vec3(-slope.x * 0.75 * uRipple * gust * (1.0 - uIce * 0.75), 1.0, -slope.y * 0.75 * uRipple * gust * (1.0 - uIce * 0.75)));
 normal = normalize((viewMatrix * vec4(riverN, 0.0)).xyz);
 `;
 
@@ -114,6 +165,7 @@ function rainStrength(type: string | undefined): number {
 
 
 export function RiverRenderer({ river }: { river: RiverSystem }) {
+  const tier = useQualityTier();
   const planarEnabled = useMemo(() => planarReflectionEnabled(), []);
   const planar = useMemo(() => (planarEnabled ? new PlanarReflection(RIVER_WATER_Y) : null), [planarEnabled]);
   const { gl, scene, camera, size } = useThree();
@@ -206,13 +258,16 @@ export function RiverRenderer({ river }: { river: RiverSystem }) {
       shader.fragmentShader = shader.fragmentShader
         .replace(
           "#include <common>",
-          "#include <common>\nvarying vec2 vRiverFlow;\nvarying vec2 vRiverDir;\nvarying vec3 vRiverWorld;\nuniform float uTime;\nuniform float uFlow;\nuniform float uRipple;\nuniform float uRain;\nuniform float uHalfWidth;\nuniform vec4 uWake[6];\nuniform vec3 uSkyColor;\nuniform vec3 uSunDir;\nuniform vec3 uSunColor;\nuniform vec3 uMoonDir;\nuniform vec3 uMoonColor;\nuniform float uDaylight;\nuniform float uNight;\nuniform float uDusk;\nuniform float uIce;\nuniform float uIceShore;\nuniform float uIceCenter;\n#ifdef USE_PLANAR_REFLECTION\nuniform sampler2D uReflectionMap;\nuniform mat4 uReflectMatrix;\nuniform float uReflectStrength;\n#endif"
+          "#include <common>\nvarying vec2 vRiverFlow;\nvarying vec2 vRiverDir;\nvarying vec3 vRiverWorld;\nuniform float uTime;\nuniform float uFlow;\nuniform float uRipple;\nuniform float uRain;\nuniform float uHalfWidth;\nuniform vec4 uWake[6];\nuniform vec3 uSkyColor;\nuniform vec3 uSunDir;\nuniform vec3 uSunColor;\nuniform vec3 uMoonDir;\nuniform vec3 uMoonColor;\nuniform float uDaylight;\nuniform float uNight;\nuniform float uDusk;\nuniform float uIce;\nuniform float uIceShore;\nuniform float uIceCenter;\n#ifdef USE_PLANAR_REFLECTION\nuniform sampler2D uReflectionMap;\nuniform mat4 uReflectMatrix;\nuniform float uReflectStrength;\n#endif\n" + RIPPLE_NOISE
         )
-        .replace("#include <normal_fragment_begin>", "#include <normal_fragment_begin>\n" + RIPPLE_FRAGMENT)
-        .replace("#include <alphamap_fragment>", "#include <alphamap_fragment>\nfloat shore = smoothstep(0.55, 1.0, abs(vRiverFlow.y) / uHalfWidth);\ndiffuseColor.a *= mix(1.0, 0.62, shore);\nfloat foamEdge = smoothstep(0.86, 0.99, abs(vRiverFlow.y) / uHalfWidth);\nfloat foamPulse = 0.55 + 0.45 * sin(vRiverFlow.x * 2.4 - uTime * uFlow * 2.6);\nfloat foam = foamEdge * foamPulse;\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.80, 0.85, 0.82), foam * 0.35);\nvec3 riverView = normalize(cameraPosition - vRiverWorld);\nfloat riverFresnel = pow(1.0 - clamp(riverView.y, 0.0, 1.0), 3.0);\nvec3 riverReflect = reflect(-riverView, vec3(0.0, 1.0, 0.0));\nfloat sunDot = max(dot(riverReflect, uSunDir), 0.0);\nfloat sunGlint = pow(sunDot, 120.0) * uDaylight;\nfloat sunWash = pow(sunDot, 6.0) * uDaylight;\nfloat moonGlint = pow(max(dot(riverReflect, uMoonDir), 0.0), 96.0) * uNight;\nfloat lampBand = smoothstep(0.62, 0.98, abs(vRiverFlow.y) / uHalfWidth) * uNight;\nfloat lampWave = 0.55 + 0.45 * sin(vRiverFlow.x * 1.9 - uTime * uFlow * 2.1 + vRiverFlow.y * 0.7);\ndiffuseColor.rgb = mix(diffuseColor.rgb, uSkyColor, 0.16 + riverFresnel * 0.5);\n#ifdef USE_PLANAR_REFLECTION\nvec4 reflectCoord = uReflectMatrix * vec4(vRiverWorld, 1.0);\nvec2 reflectUv = reflectCoord.xy / max(reflectCoord.w, 1e-4);\nreflectUv += vec2(sin(vRiverFlow.x * 0.35 + uTime * 0.9), cos(vRiverFlow.y * 0.3 - uTime * 0.7)) * 0.003 * uRipple;\nreflectUv = clamp(reflectUv, vec2(0.002), vec2(0.998));\nvec3 planarColor = max(texture2D(uReflectionMap, reflectUv).rgb, vec3(0.0));\nfloat planarWeight = uReflectStrength * (0.52 + 0.30 * riverFresnel);\ndiffuseColor.rgb = mix(diffuseColor.rgb, planarColor, planarWeight);\n#endif\ndiffuseColor.rgb += uSunColor * (sunGlint * 0.75 + sunWash * 0.1);\ndiffuseColor.rgb += uMoonColor * moonGlint * 0.45;\nfloat windowStreak = smoothstep(0.18, 0.92, 0.5 + 0.5 * sin(vRiverFlow.x * 0.9 + vRiverFlow.y * 0.12 - uTime * 0.4));\nfloat lampReflection = lampBand * (lampWave * (0.14 + 0.30 * uNight) + windowStreak * uNight * 0.16);\ndiffuseColor.rgb += vec3(1.0, 0.62, 0.28) * lampReflection;\nfloat reflectBand = smoothstep(0.50, 0.94, abs(vRiverFlow.y) / uHalfWidth);\nfloat reflectWave = 0.35 + 0.65 * sin(vRiverWorld.x * 0.16 - uTime * uFlow * 1.8 + vRiverWorld.z * 0.8);\ndiffuseColor.rgb += mix(uSkyColor, vec3(1.0, 0.58, 0.28), 0.55) * reflectBand * reflectWave * (0.2 + 0.18 * uNight);\nfloat iceShore = smoothstep(0.3, 1.0, abs(vRiverFlow.y) / uHalfWidth);\n// Two ledgers: the banks freeze and thaw on their own schedule, then the channel closes.\nfloat shoreIce = smoothstep(0.02, 0.34, uIceShore) * mix(0.35, 1.0, iceShore);\nfloat channelIce = smoothstep(0.48, 0.92, uIceCenter);\nfloat iceAmount = max(channelIce, shoreIce * mix(0.55, 1.0, iceShore));\nfloat iceCrack = smoothstep(0.82, 0.99, abs(sin(vRiverWorld.x * 0.63 + vRiverWorld.z * 0.47)));\nfloat iceSnow = smoothstep(0.55, 0.95, uIce) * smoothstep(0.18, 0.82, abs(sin(vRiverWorld.x * 1.7 + vRiverWorld.z * 1.3))) * 0.38;\nvec3 iceTint = mix(vec3(0.63, 0.74, 0.78), vec3(0.88, 0.93, 0.93), iceCrack);\niceTint = mix(iceTint, vec3(0.94, 0.96, 0.95), iceSnow);\ndiffuseColor.rgb = mix(diffuseColor.rgb, iceTint, iceAmount * 0.78);\ndiffuseColor.a = mix(diffuseColor.a, 0.92, iceAmount * 0.65);\ndiffuseColor.a = max(diffuseColor.a, foam * 0.5);")
-        .replace("#include <dithering_fragment>", "#include <dithering_fragment>\nfloat reflEdge = abs(vRiverFlow.y) / uHalfWidth;\nfloat reflMask = 1.0 - smoothstep(0.55, 0.98, reflEdge);\nfloat reflWave = 0.5 + 0.5 * sin(vRiverWorld.x * 0.14 - uTime * uFlow * 1.7 + vRiverWorld.z * 0.9);\nvec3 reflTint = mix(uSkyColor, vec3(1.0, 0.55, 0.25), clamp(0.45 + 0.35 * uNight + 0.3 * uDusk, 0.0, 1.0));\ngl_FragColor.rgb += reflTint * reflMask * reflWave * (0.08 + 0.12 * uNight + 0.20 * uDusk);");
-    };
-    material.customProgramCacheKey = () => `${WATER_PROGRAM_KEY}-${planarEnabled ? "planar" : "base"}`;
+        .replace(
+          "#include <normal_fragment_begin>",
+          "#include <normal_fragment_begin>\n" + RIPPLE_FRAGMENT
+        )
+        .replace("#include <alphamap_fragment>", "#include <alphamap_fragment>\nfloat shore = smoothstep(0.55, 1.0, abs(vRiverFlow.y) / uHalfWidth);\ndiffuseColor.a *= mix(1.0, 0.62, shore);\nfloat foamEdge = smoothstep(0.86, 0.99, abs(vRiverFlow.y) / uHalfWidth);\nfloat foamPulse = 0.55 + 0.45 * sin(vRiverFlow.x * 2.4 - uTime * uFlow * 2.6);\nfloat foam = foamEdge * foamPulse;\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.80, 0.85, 0.82), foam * 0.35);\nvec3 riverView = normalize(cameraPosition - vRiverWorld);\nfloat riverCos = clamp(riverView.y, 0.0, 1.0);\n// Schlick Fresnel for water (F0 = 0.02): at grazing angles the surface reflects\n// the sky almost fully, head-on it shows the water body. This is the weight\n// behind both the sky tint and the planar reflection strength.\nfloat riverFresnel = 0.02 + 0.98 * pow(1.0 - riverCos, 5.0);\nvec3 riverReflect = reflect(-riverView, vec3(0.0, 1.0, 0.0));\nfloat sunDot = max(dot(riverReflect, uSunDir), 0.0);\nfloat sunGlint = pow(sunDot, 120.0) * uDaylight;\nfloat sunWash = pow(sunDot, 6.0) * uDaylight;\nfloat moonGlint = pow(max(dot(riverReflect, uMoonDir), 0.0), 96.0) * uNight;\nfloat lampBand = smoothstep(0.62, 0.98, abs(vRiverFlow.y) / uHalfWidth) * uNight;\n// Light spilling off the banks is smeared *along* the flow by the ripples. A\n// transverse sine here reads as corrugated metal — that was the transverse-line complaint\n// complaint — so both terms are noise stretched along the channel instead.\nfloat streakCoarse = valueNoise(vec2(vRiverFlow.x * 0.22 - uTime * uFlow * 0.4, vRiverFlow.y * 1.5));\nfloat streakFine = valueNoise(vec2(vRiverFlow.x * 0.85 - uTime * uFlow * 1.2, vRiverFlow.y * 4.0));\ndiffuseColor.rgb = mix(diffuseColor.rgb, uSkyColor, 0.12 + riverFresnel * 0.42);\n#ifdef USE_PLANAR_REFLECTION\nvec4 reflectCoord = uReflectMatrix * vec4(vRiverWorld, 1.0);\nvec2 reflectUv = reflectCoord.xy / max(reflectCoord.w, 1e-4);\nreflectUv += vec2(sin(vRiverFlow.x * 0.35 + uTime * 0.9), cos(vRiverFlow.y * 0.3 - uTime * 0.7)) * 0.0015 * uRipple;\n// Clamping alone drags the edge pixels across the whole plane; fade out the\n// samples that fall outside the mirror instead (that stretch is what made the\n// reflection look like a detached sheet).\nfloat uvMask = smoothstep(0.0, 0.05, reflectUv.x) * (1.0 - smoothstep(0.95, 1.0, reflectUv.x))\n  * smoothstep(0.0, 0.05, reflectUv.y) * (1.0 - smoothstep(0.95, 1.0, reflectUv.y));\nreflectUv = clamp(reflectUv, vec2(0.002), vec2(0.998));\nvec3 planarColor = max(texture2D(uReflectionMap, reflectUv).rgb, vec3(0.0));\n// A night sky is dimmer than daylight, so the mirror is dimmed with it;\n// otherwise the dark water reads like a daylight lake at midnight.\nplanarColor *= mix(0.45, 1.0, clamp(uDaylight, 0.0, 1.0));\n// The banks are where the mirror breaks down (the ribbon ends there), so the reflection fades out towards the shore instead of smearing off the edge.\nfloat planarShore = 1.0 - smoothstep(0.72, 0.98, abs(vRiverFlow.y) / uHalfWidth);\nfloat planarWeight = uReflectStrength * (0.12 + 0.62 * riverFresnel) * planarShore * uvMask;\ndiffuseColor.rgb = mix(diffuseColor.rgb, planarColor, planarWeight);\n#endif\ndiffuseColor.rgb += uSunColor * (sunGlint * 0.75 + sunWash * 0.1);\ndiffuseColor.rgb += uMoonColor * moonGlint * 0.45;\nfloat lampReflection = lampBand * (0.14 + 0.30 * uNight) * (0.62 * (0.55 + 0.45 * streakCoarse) + 0.38 * (0.5 + 0.5 * streakFine));\ndiffuseColor.rgb += vec3(1.0, 0.62, 0.28) * lampReflection;\nfloat reflectBand = smoothstep(0.50, 0.94, abs(vRiverFlow.y) / uHalfWidth);\nfloat reflectWave = 0.55 + 0.45 * valueNoise(vec2(vRiverWorld.x * 0.045, vRiverWorld.z * 0.35 + 11.7));\ndiffuseColor.rgb += mix(uSkyColor, vec3(1.0, 0.58, 0.28), 0.55) * reflectBand * reflectWave * (0.18 + 0.16 * uNight);\nfloat iceShore = smoothstep(0.3, 1.0, abs(vRiverFlow.y) / uHalfWidth);\n// Two ledgers: the banks freeze and thaw on their own schedule, then the channel closes.\nfloat shoreIce = smoothstep(0.02, 0.34, uIceShore) * mix(0.35, 1.0, iceShore);\nfloat channelIce = smoothstep(0.48, 0.92, uIceCenter);\nfloat iceAmount = max(channelIce, shoreIce * mix(0.55, 1.0, iceShore));\nfloat iceCrack = smoothstep(0.82, 0.99, abs(sin(vRiverWorld.x * 0.63 + vRiverWorld.z * 0.47)));\nfloat iceSnow = smoothstep(0.55, 0.95, uIce) * smoothstep(0.18, 0.82, abs(sin(vRiverWorld.x * 1.7 + vRiverWorld.z * 1.3))) * 0.38;\nvec3 iceTint = mix(vec3(0.63, 0.74, 0.78), vec3(0.88, 0.93, 0.93), iceCrack);\niceTint = mix(iceTint, vec3(0.94, 0.96, 0.95), iceSnow);\ndiffuseColor.rgb = mix(diffuseColor.rgb, iceTint, iceAmount * 0.78);\ndiffuseColor.a = mix(diffuseColor.a, 0.92, iceAmount * 0.65);\ndiffuseColor.a = max(diffuseColor.a, foam * 0.5);")
+            };
+    material.customProgramCacheKey = () =>
+      `${WATER_PROGRAM_KEY}-${planarEnabled ? "planar" : "base"}`;
     return material;
   }, [uniforms, planarEnabled]);
   const bedMaterial = useMemo(() => {
@@ -353,8 +408,10 @@ export function RiverRenderer({ river }: { river: RiverSystem }) {
     }
 
     if (planar && waterMesh.current && camera instanceof THREE.PerspectiveCamera) {
-      planar.render(gl, scene, camera, waterMesh.current);
-      uniforms.uReflectStrength.value = planar.isReady ? 1 : 0;
+      // The low tier drops the second scene pass entirely and hands the water back
+      // to the faked reflection (sky tint + lamp streaks), which costs nothing.
+      if (tier === "high") planar.render(gl, scene, camera, waterMesh.current);
+      uniforms.uReflectStrength.value = planar.isReady && tier === "high" ? 1 : 0;
     }
   });
 
@@ -362,7 +419,13 @@ export function RiverRenderer({ river }: { river: RiverSystem }) {
     <group>
       {ribbon.bed && <mesh geometry={ribbon.bed} material={bedMaterial} receiveShadow />}
       {ribbon.sand && <mesh geometry={ribbon.sand} material={sandMaterial} receiveShadow />}
-      {ribbon.water && <mesh ref={waterMesh} geometry={ribbon.water} material={waterMaterial} renderOrder={2} receiveShadow />}
+      {ribbon.water && <mesh
+        ref={waterMesh}
+        geometry={ribbon.water}
+        material={waterMaterial}
+        renderOrder={2}
+        receiveShadow
+      />}
       {ribbon.bank && <mesh geometry={ribbon.bank} material={bankMaterial} receiveShadow />}
       {ribbon.quay && <mesh geometry={ribbon.quay} material={quayMaterial} receiveShadow />}
       {ribbon.coping && <mesh geometry={ribbon.coping} material={copingMaterial} receiveShadow />}

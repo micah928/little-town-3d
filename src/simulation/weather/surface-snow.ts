@@ -295,7 +295,13 @@ export function advanceSurfaceSnow(
       // new layer reset the settled state only partially.
       const gain = (0.12 + intensity * 0.62) * (step / 60);
       const slopeLoss = 1 - profile.slope * 0.28;
-      coverage += (profile.maxCoverage - coverage) * Math.min(0.45, gain * profile.accumulation * slopeLoss * 2.2);
+      // A bare surface catches snow fast; an almost-covered one only fills in.
+      // Without the burst the first hour of snowfall left roofs, branches and the
+      // road clean while the flakes were already falling — the scene read as a
+      // bug. The long tail (settling, compaction, melt) is untouched, so a snow
+      // day still builds up over hours instead of appearing in one frame.
+      const burst = 1 + 6 * (1 - coverage);
+      coverage += (profile.maxCoverage - coverage) * Math.min(0.45, gain * profile.accumulation * slopeLoss * 2.2 * burst);
       depthCm += (0.4 + intensity * 1.6) * profile.accumulation * slopeLoss * (1 - depthCm / profile.maxDepthCm) * (step / 60);
       age = 0;
       lastSnow = nextMinute;

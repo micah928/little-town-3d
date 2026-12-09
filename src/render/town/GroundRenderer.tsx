@@ -7,6 +7,7 @@ import { riverZAt } from "../../world/riverfront/frontage-generator";
 import { riverRings } from "./river-ribbon";
 import { useSimulationStore } from "../store/useSimulationStore";
 import { buildCompoundOverlay } from "../compound/compound-overlay-data";
+import { SNOW_SHEEN, snowSheenIntensity } from "../environment/snow-light";
 
 
 /** How far the city platform reaches below grade, and how much its base pulls in. */
@@ -195,6 +196,8 @@ export function GroundRenderer({
     () =>
       new THREE.MeshLambertMaterial({
         color: "#eef2ed",
+        emissive: SNOW_SHEEN.clone(),
+        emissiveIntensity: 0,
         transparent: true,
         opacity: 0,
         depthWrite: false,
@@ -223,6 +226,8 @@ export function GroundRenderer({
     () =>
       new THREE.MeshLambertMaterial({
         color: "#eef2ed",
+        emissive: SNOW_SHEEN.clone(),
+        emissiveIntensity: 0,
         transparent: true,
         opacity: 0,
         depthWrite: false,
@@ -260,12 +265,14 @@ export function GroundRenderer({
     const target = climate?.surfaces?.road.coverage ?? 0;
     snowLevel.current += (target - snowLevel.current) * 0.08;
     snowMaterial.opacity = snowLevel.current * 0.72;
+    snowMaterial.emissiveIntensity = snowSheenIntensity(engine?.clock.time.minuteOfDay ?? 0, snowLevel.current);
     const mesh = snowRef.current;
     if (mesh) mesh.visible = snowLevel.current > 0.01;
 
     const courtyardTarget = climate?.surfaces?.courtyard.coverage ?? 0;
     courtyardLevel.current += (courtyardTarget - courtyardLevel.current) * 0.08;
     courtyardMaterial.opacity = courtyardLevel.current * 0.78;
+    courtyardMaterial.emissiveIntensity = snowSheenIntensity(engine?.clock.time.minuteOfDay ?? 0, courtyardLevel.current);
     const courtyard = courtyardRef.current;
     if (courtyard) courtyard.visible = courtyardLevel.current > 0.01;
   });

@@ -174,30 +174,6 @@ function wallQuad(
   pushQuadGradient(target, at(-half, y0), at(half, y0), at(half, y1), at(-half, y1), bottom, top);
 }
 
-function addWindow(
-  target: NightSurfacePlan,
-  building: Building,
-  side: number,
-  u: number,
-  y: number,
-  width: number,
-  height: number,
-  color: RGB
-): void {
-  const frame = facadeFrame(building, side);
-  const n = frame.normal;
-  const t = frame.tangent;
-  const off = frame.half + 0.085;
-  const at = (du: number, dy: number): Point => localToWorld(
-    building,
-    n[0] * off + t[0] * (u + du),
-    y + dy,
-    n[2] * off + t[2] * (u + du)
-  );
-  const hw = width / 2;
-  const hh = height / 2;
-  pushQuad(target, at(-hw, -hh), at(hw, -hh), at(hw, hh), at(-hw, hh), color);
-}
 
 function addOrdinaryBuilding(building: Building, surfaces: NightSurfacePlan, windows: NightSurfacePlan): void {
   const w = building.width;
@@ -260,22 +236,10 @@ function addOrdinaryBuilding(building: Building, surfaces: NightSurfacePlan, win
   for (const side of [1, -1]) {
     pushLocalBox(surfaces, building, 0, h + 0.05, side * metrics.halfDepth, metrics.halfWidth * 2, 0.14, 0.14, rgb("#a9692e"), rgb("#f0b25b"));
   }
-  // Windows and door on the facade that faces the river.
-  const windowColor = rgb("#ffd18a");
-  const doorColor = rgb("#ffc06a");
-  const rows = Math.max(1, floors);
-  for (let row = 0; row < rows; row += 1) {
-    const y = 1.15 + row * (h / rows);
-    if (y > h - 0.5) continue;
-    for (let col = 0; col < 3; col += 1) {
-      const u = (col - 1) * Math.min(2.1, w * 0.26);
-      addWindow(windows, building, riverSide, u, y, Math.min(0.78, w * 0.15), Math.min(0.9, h / rows * 0.35), windowColor);
-    }
-  }
-  addWindow(windows, building, riverSide, 0, 1.15, 1.25, 1.95, doorColor);
-  if (building.historical?.facade.signboardEnabled || building.type === "shop") {
-    addWindow(windows, building, riverSide, 0, 2.55, Math.min(2.3, w * 0.55), 0.58, rgb("#ffb35f"));
-  }
+  // No painted windows or doors here: these buildings already carry real frames
+  // and window glow from TraditionalBuildingRenderer, and a second set of light
+  // quads floating 0.09 in front of the wall reads as light bleeding through the
+  // masonry. The wall wash, storey bands, columns and eave lighting stay.
   if (building.historical?.galleryDepth && building.historical.galleryDepth > 0.4) {
     const g = building.historical.galleryDepth;
     pushLocalBox(surfaces, building, 0, 2.6, d / 2 + g / 2, w + 0.2, 0.12, g, rgb("#3b2410"), rgb("#9a5b27"));

@@ -17,6 +17,7 @@ import {
   type DecorationSpan,
 } from "./event-decorations";
 import { venueCentre } from "./venue-centre";
+import { BLOOM_LAYER } from "../postprocessing/bloom-layer";
 import { solarState } from "../environment/sky/solar";
 import { dayOfYear } from "../environment/sky/sky-direction";
 
@@ -83,7 +84,6 @@ export function EventDecorations() {
         transparent: true,
         opacity: 0.9,
         depthWrite: false,
-        toneMapped: false,
         side: THREE.DoubleSide,
       }),
     [],
@@ -140,7 +140,6 @@ export function EventDecorations() {
         opacity: 0,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
-        toneMapped: false,
       }),
     [glowMap],
   );
@@ -165,6 +164,13 @@ export function EventDecorations() {
   const elapsed = useRef(0);
   const swayClock = useRef(0);
   const bannerAnchors = useRef<readonly DecorationAnchor[]>([]);
+
+  // The halo is the bloom source, not the paper body beside it: the body is lit
+  // by the scene, so it dims honestly during the day, while a halo left on the
+  // layer at noon would glow against the sun. Opacity already fades it to zero.
+  useEffect(() => {
+    glows.current?.layers.enable(BLOOM_LAYER);
+  }, []);
 
   useEffect(() => {
     return () => {

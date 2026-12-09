@@ -1,24 +1,32 @@
 import * as THREE from "three";
+import { defaultPlanarReflection } from "../quality";
 
-/** Reflection resolution as a fraction of the canvas; Planar is an opt-in experiment. */
+/** Reflection resolution as a fraction of the canvas. */
 const REFLECTION_SCALE = 0.5;
 /** Render every other frame; the water shader distorts the image anyway. */
 const FRAME_INTERVAL = 2;
 
 /**
- * Reads the independent `?reflect=planar` experiment flag. The default city
- * never builds a reflection target; the release bundle stays single-pass.
+ * Planar reflections are ON by default since lesson 7: without them the river
+ * reads as a flat grey sheet (no depth, no bank, no bridge). `?reflect=off`
+ * returns to the single-pass faked reflection for low-end profiles.
  */
 export function planarReflectionEnabled(search: string = window.location.search): boolean {
   const value = new URLSearchParams(search).get("reflect");
-  return value === "planar" || value === "1" || value === "true";
+  if (value === "off" || value === "0" || value === "false") return false;
+  if (value === "on" || value === "planar" || value === "1" || value === "true") return true;
+  // No explicit flag: the quality profile decides (low drops the second pass).
+  return defaultPlanarReflection();
 }
 
 /**
  * One mirror camera and one half-resolution render target for the river plane.
- * It is deliberately not wired into the default render path: every frame costs
- * a second scene render, so callers must opt in and size the experiment first.
+ * Every refresh costs a second scene render, so it runs every other frame at
+ * half resolution and the quality profile can switch it off entirely.
  */
+/** Metres the mirror clip plane sits below the water surface (see update()). */
+const CLIP_BIAS = 0.06;
+
 export class PlanarReflection {
   readonly texture: THREE.Texture;
   readonly textureMatrix = new THREE.Matrix4();
@@ -90,7 +98,10 @@ export class PlanarReflection {
     this.virtualCamera.projectionMatrix.copy(camera.projectionMatrix);
     this.virtualCamera.updateMatrixWorld();
 
-    this.planePoint.set(0, this.waterY, 0);
+    // Clip slightly below the surface. The water mesh lies exactly on the
+    // mirror plane, so without this bias it is half inside its own reflection,
+    // which shows up as a dark chevron smeared under the bridges.
+    this.planePoint.set(0, this.waterY - CLIP_BIAS, 0);
     this.plane.setFromNormalAndCoplanarPoint(this.normal, this.planePoint);
     this.plane.applyMatrix4(this.virtualCamera.matrixWorldInverse);
     const projection = this.virtualCamera.projectionMatrix;

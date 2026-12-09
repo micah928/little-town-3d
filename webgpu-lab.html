@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>第 8 课：WebGPU / TSL 实验场</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #10161c; overflow: hidden; }
+      canvas { display: block; }
+      #hud { position: fixed; left: 16px; top: 14px; font: 13px/1.6 ui-monospace, Menlo, monospace;
+        color: #dfe9f2; background: rgba(10, 18, 24, 0.72); padding: 10px 14px; border-radius: 8px;
+        border: 1px solid rgba(140, 180, 210, 0.28); white-space: pre; }
+      #hud b { color: #7fd4ff; }
+    </style>
+  </head>
+  <body>
+    <div id="hud">正在初始化…</div>
+    <script type="module" src="/src/labs/webgpu-lab.ts"></script>
+  </body>
+</html>

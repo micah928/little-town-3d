@@ -6,6 +6,7 @@ import type { PavementPatch, SurfacePreset, VenueLight, VenueDressingPlan } from
 import { venueDressingFor } from "../../world/venues/venue-plan-cache";
 import { planWaterReflections } from "../../world/venues/water-reflections";
 import { HistoricalPropRenderer } from "../historical-props/HistoricalPropRenderer";
+import { BLOOM_LAYER } from "../postprocessing/bloom-layer";
 import { solarState } from "../environment/sky/solar";
 import { dayOfYear } from "../environment/sky/sky-direction";
 import { useSimulationStore } from "../store/useSimulationStore";
@@ -26,6 +27,11 @@ const SURFACE_TINT: Record<SurfacePreset, string> = {
 /** Above the road's sidewalk plane (y = 0.04) or every slab hides under it. */
 const PAVEMENT_LIFT = 0.055;
 const LAMP_GLOW = "#ffd79a";
+/**
+ * 灯泡本身不到 1.0，够不上泛光的 HDR 阈值；乘一个系数把它顶到 1 以上。
+ * 只在很小的一枚球上有影响，主通道观感靠 A/B 图确认（见 docs/learning/lesson-01-notes.md）。
+ */
+const LAMP_HDR_GAIN = 1.7;
 const LAMP_LIGHT = "#ffb765";
 
 /**
@@ -111,7 +117,6 @@ function VenueWaterReflections({ lights, river }: { lights: VenueLight[]; river:
         opacity: 0,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
-        toneMapped: false,
       }),
     [texture]
   );
@@ -131,6 +136,8 @@ function VenueWaterReflections({ lights, river }: { lights: VenueLight[]; river:
     instanced.renderOrder = 3;
     instanced.frustumCulled = false;
     instanced.visible = false;
+    // 河面灯影是纯加法光带，进泛光层只是「多一条来源」，主通道照旧画。
+    instanced.layers.enable(BLOOM_LAYER);
     return instanced;
   }, [plan, material]);
 
@@ -167,7 +174,7 @@ function VenueWaterReflections({ lights, river }: { lights: VenueLight[]; river:
  */
 function VenueNightLights({ lights }: { lights: VenueLight[] }) {
   const material = useMemo(
-    () => new THREE.MeshBasicMaterial({ color: LAMP_GLOW, transparent: true, opacity: 0, toneMapped: false }),
+    () => new THREE.MeshBasicMaterial({ color: new THREE.Color(LAMP_GLOW).multiplyScalar(LAMP_HDR_GAIN), transparent: true, opacity: 0 }),
     []
   );
   const glow = useMemo(() => {
@@ -183,6 +190,7 @@ function VenueNightLights({ lights }: { lights: VenueLight[] }) {
     mesh.instanceMatrix.needsUpdate = true;
     mesh.frustumCulled = false;
     mesh.visible = false;
+    mesh.layers.enable(BLOOM_LAYER);
     return mesh;
   }, [lights, material]);
 

@@ -4,12 +4,12 @@
 
 <p align="center">
   <a href="https://micah928.github.io/little-town-3d-web/little-town-3d-promo.mp4">
-    <img src="https://micah928.github.io/little-town-3d-web/video-cover.jpg" alt="《汴京图志·东京梦华》1 分钟演示视频" width="100%">
+    <img src="https://micah928.github.io/little-town-3d-web/video-cover.jpg" alt="《汴京图志·东京梦华》1 分钟演示视频：春夏秋冬四季" width="100%">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://micah928.github.io/little-town-3d-web/little-town-3d-promo.mp4"><b>▶ 观看 1 分钟演示视频</b></a>
+  <a href="https://micah928.github.io/little-town-3d-web/little-town-3d-promo.mp4"><b>▶ 观看 1 分钟演示视频（春夏秋冬）</b></a>
   ·
   <a href="https://micah928.github.io/little-town-3d-web/">在线版</a>
 </p>

@@ -58,7 +58,7 @@ function mergeTintedPolygons(items: readonly TintedPolygon[]): THREE.BufferGeome
 function OverlayPlane({ geometry, opacity, y }: { geometry: THREE.BufferGeometry; opacity: number; y: number }) {
   return (
     <mesh geometry={geometry} position={[0, y, 0]}>
-      <meshBasicMaterial vertexColors transparent opacity={opacity} side={THREE.DoubleSide} toneMapped={false} />
+      <meshBasicMaterial vertexColors transparent opacity={opacity} side={THREE.DoubleSide} />
     </mesh>
   );
 }

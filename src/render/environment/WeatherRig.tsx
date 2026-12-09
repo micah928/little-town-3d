@@ -4,10 +4,13 @@ import * as THREE from "three";
 import { useSimulationStore } from "../store/useSimulationStore";
 import { useTownStore } from "../store/useTownStore";
 import { planRainDetails } from "./rain-details";
+import { GPUSnow } from "../particles/GPUSnow";
+import { readSnowMode } from "../particles/snow-mode";
 import { weatherEffects } from "../../simulation/weather/weather-effects";
 import type { WeatherState, WeatherType } from "../../simulation/weather/weather-types";
 import type { Season } from "../../simulation/calendar/calendar-types";
 import { DUSK_SUN, NIGHT_SKY, NIGHT_SUN, warmthFactor } from "./day-night";
+import { daylightSignal } from "./daylight-signal";
 import { solarState } from "./sky/solar";
 import { dayOfYear, solarVector } from "./sky/sky-direction";
 
@@ -104,6 +107,8 @@ const RAIN_BOX = 50;
 const RAIN_HEIGHT = 36;
 /** The sheet hangs between the camera and what it looks at, not at its feet. */
 const RAIN_REACH = 45;
+/** ?snow=cpu keeps the instanced fallback; the GPU sheet is the default. */
+const SNOW_MODE = readSnowMode(window.location.search);
 const SNOW_COUNT = 2000;
 const SNOW_BOX = 62;
 const SNOW_HEIGHT = 30;
@@ -143,6 +148,8 @@ export function WeatherRig() {
   const snowRef = useRef<THREE.InstancedMesh | null>(null);
   const snowClockRef = useRef(0);
   const snowWindRef = useRef(0);
+  // WeatherRig decides, GPUSnow draws: one owner for the weather, one for pixels.
+  const snowDrive = useRef({ level: 0, wind: 0 });
 
   const rain = useMemo(() => {
     const geometry = new THREE.BoxGeometry(0.05, 0.62, 0.05);
@@ -151,7 +158,6 @@ export function WeatherRig() {
       transparent: true,
       opacity: 0.5,
       depthWrite: false,
-      toneMapped: false,
     });
     const drops = new Float32Array(RAIN_COUNT * 4);
     // Fixed lattice jitter, not Math.random: two screenshots of the same minute
@@ -198,7 +204,6 @@ export function WeatherRig() {
       transparent: true,
       opacity: 0.8,
       depthWrite: false,
-      toneMapped: false,
     });
     // x, y, z, phase, fall speed (m/s), size; a fixed lattice, not Math.random,
     // so the same minute always shows the same fall.
@@ -232,7 +237,6 @@ export function WeatherRig() {
       transparent: true,
       opacity: 0,
       depthWrite: false,
-      toneMapped: false,
     });
     return { geometry, material };
   }, []);
@@ -253,7 +257,6 @@ export function WeatherRig() {
       transparent: true,
       opacity: 0,
       depthWrite: false,
-      toneMapped: false,
       polygonOffset: true,
       polygonOffsetFactor: -3,
       polygonOffsetUnits: -3,
@@ -268,7 +271,6 @@ export function WeatherRig() {
       transparent: true,
       opacity: 0.7,
       depthWrite: false,
-      toneMapped: false,
     });
     return { geometry, material };
   }, []);
@@ -368,6 +370,8 @@ export function WeatherRig() {
       // copper sky loses the streets entirely.
       const fillDay = THREE.MathUtils.smoothstep(solar.sunElevationDeg, -13, 4);
       const night = 1 - day;
+      // Decorative unlit layers (river foam) read the same day factor the sky uses.
+      daylightSignal.value = day;
       const moonlight = solar.nightFactor > 0.5;
       const azimuth = moonlight ? solar.moonAzimuthDeg : solar.sunAzimuthDeg;
       const elevation = moonlight ? solar.moonElevationDeg : solar.sunElevationDeg;
@@ -421,6 +425,8 @@ export function WeatherRig() {
       }
       const snowLevel = SNOW_LEVEL[state.type];
       snowWindRef.current = state.type === "snow" ? state.windStrength : 0;
+      snowDrive.current.level = snowLevel;
+      snowDrive.current.wind = snowWindRef.current;
       const flakeMesh = snowRef.current;
       if (flakeMesh) {
         flakeMesh.count = Math.round(SNOW_COUNT * snowLevel);
@@ -527,13 +533,17 @@ export function WeatherRig() {
     <>
       <mesh ref={wetRef} args={[wet.geometry, wet.material]} position={[0, 0.04, 0]} renderOrder={1} visible={false} />
       <instancedMesh ref={rainRef} args={[rain.geometry, rain.material, RAIN_COUNT]} frustumCulled={false} visible={false} />
-      <instancedMesh
-        ref={snowRef}
-        args={[snow.geometry, snow.material, SNOW_COUNT]}
-        frustumCulled={false}
-        visible={false}
-        renderOrder={2}
-      />
+      {SNOW_MODE === "gpu" ? (
+        <GPUSnow drive={snowDrive} />
+      ) : (
+        <instancedMesh
+          ref={snowRef}
+          args={[snow.geometry, snow.material, SNOW_COUNT]}
+          frustumCulled={false}
+          visible={false}
+          renderOrder={2}
+        />
+      )}
       <instancedMesh
         ref={puddleRef}
         args={[puddles.geometry, puddles.material, Math.max(1, details.puddles.length)]}

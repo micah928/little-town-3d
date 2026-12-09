@@ -88,6 +88,9 @@ uniform float uDim;
 uniform float uStar;
 uniform float uStarRotation;
 uniform float uTime;
+uniform float uToneExposure;
+// 0 = ACES filmic, 1 = AgX. Must match renderer.toneMapping; one owner, two curves.
+uniform int uToneMode;
 
 varying vec3 vDir;
 
@@ -107,6 +110,85 @@ float hash13(vec3 p) {
   return fract((p3.x + p3.y) * p3.z);
 }
 
+// The dome mixes colours that were authored against a display-referred output,
+// but the frame now has one global tone mapper (OutputPass). ACES's toe costs
+// about 3x at the night sky's 0.013 linear, which crushes the gradient instead
+// of shaping it. Inverting the curve here hands the tone mapper a radiance that
+// maps back onto the authored value, so the palette survives the migration.
+const mat3 SKY_ACES_IN = mat3(
+  vec3(0.59719, 0.07600, 0.02840),
+  vec3(0.35458, 0.90834, 0.13383),
+  vec3(0.04823, 0.01566, 0.83777)
+);
+const mat3 SKY_ACES_OUT = mat3(
+  vec3( 1.60475, -0.10208, -0.00327),
+  vec3(-0.53108,  1.10813, -0.07276),
+  vec3(-0.07367, -0.00605,  1.07602)
+);
+
+// AgX (three r160+): wider shoulder, gentler hue skew in the highlights, but it
+// also darkens midtones. Same trick applies — invert it so the authored palette
+// survives, and let the comparison be about the town, not about a shifted sky.
+const mat3 SKY_SRGB_TO_REC2020 = mat3(
+  vec3(0.6274, 0.0691, 0.0164),
+  vec3(0.3293, 0.9195, 0.0880),
+  vec3(0.0433, 0.0113, 0.8956)
+);
+const mat3 SKY_REC2020_TO_SRGB = mat3(
+  vec3( 1.6605, -0.1246, -0.0182),
+  vec3(-0.5876,  1.1329, -0.1006),
+  vec3(-0.0728, -0.0083,  1.1187)
+);
+const mat3 SKY_AGX_IN = mat3(
+  vec3(0.856627153315983,  0.137318972929847, 0.11189821299995),
+  vec3(0.0951212405381588, 0.761241990602591, 0.0767994186031903),
+  vec3(0.0482516061458583, 0.101439036467562, 0.811302368396859)
+);
+const mat3 SKY_AGX_OUT = mat3(
+  vec3( 1.1271005818144368, -0.1413297634984383, -0.14132976349843826),
+  vec3(-0.11060664309660323, 1.157823702216272, -0.11060664309660294),
+  vec3(-0.016493938717834573, -0.016493938717834257, 1.2519364065950405)
+);
+
+vec3 skyAgxContrast(vec3 x) {
+  vec3 x2 = x * x;
+  vec3 x4 = x2 * x2;
+  return 15.5 * x4 * x2 - 40.14 * x4 * x + 31.96 * x4 - 6.868 * x2 * x + 0.4298 * x2 + 0.1191 * x - 0.00232;
+}
+
+vec3 skyAgxToneMap(vec3 color) {
+  color *= uToneExposure;
+  color = SKY_SRGB_TO_REC2020 * color;
+  color = SKY_AGX_IN * color;
+  color = max(color, vec3(1e-10));
+  color = log2(color);
+  color = clamp((color + 12.47393) / 16.5000, 0.0, 1.0);
+  color = skyAgxContrast(color);
+  color = SKY_AGX_OUT * color;
+  color = pow(max(vec3(0.0), color), vec3(2.2));
+  color = SKY_REC2020_TO_SRGB * color;
+  return clamp(color, 0.0, 1.0);
+}
+
+vec3 skyToneMap(vec3 color) {
+  if (uToneMode == 1) return skyAgxToneMap(color);
+  color *= uToneExposure / 0.6;
+  color = SKY_ACES_IN * color;
+  vec3 a = color * (color + 0.0245786) - 0.000090537;
+  vec3 b = color * (0.983729 * color + 0.4329510) + 0.238081;
+  return clamp(SKY_ACES_OUT * (a / b), 0.0, 1.0);
+}
+
+// Damped multiplicative inversion: the step clamp keeps a channel from
+// overshooting when the ACES matrices couple it to its neighbours.
+vec3 skyInverseToneMap(vec3 target) {
+  vec3 v = max(target, 0.0);
+  for (int i = 0; i < 8; i++) {
+    vec3 f = skyToneMap(v);
+    v = min(v * clamp(target / max(f, vec3(1e-4)), vec3(0.1), vec3(10.0)), vec3(128.0));
+  }
+  return v;
+}
 float valueNoise(vec2 p) {
   vec2 i = floor(p);
   vec2 f = fract(p);
@@ -273,7 +355,7 @@ void main() {
     sky += starField(starDir) * starMask;
   }
 
-  gl_FragColor = vec4(clamp(sky, 0.0, 1.0), 1.0);
+  gl_FragColor = vec4(skyInverseToneMap(clamp(sky, 0.0, 1.0)), 1.0);
   // Every uniform above is authored in sRGB and linearised on upload, so the
   // shader must hand linear light back to the renderer's output space; without
   // this chunk a midday zenith renders about 1.4 stops too dark.
@@ -305,6 +387,8 @@ function createUniforms() {
     uDim: { value: 0 },
     uStar: { value: 0 },
     uStarRotation: { value: 0 },
+    uToneExposure: { value: 1 },
+  uToneMode: { value: 0 },
   };
 }
 
@@ -334,7 +418,6 @@ export function SkyDome({ minuteOfDay, dayOfYear, weather, season, moonPhase }: 
         depthTest: true,
         side: THREE.BackSide,
         fog: false,
-        toneMapped: false,
       }),
     [uniforms],
   );
@@ -355,6 +438,9 @@ export function SkyDome({ minuteOfDay, dayOfYear, weather, season, moonPhase }: 
   useFrame((state, delta) => {
     // Clouds drift and stars twinkle; nothing is allocated here.
     uniforms.uTime.value += delta;
+    // Keep the dome's inverse in step with the tone mapper that will undo it.
+    uniforms.uToneExposure.value = state.gl.toneMappingExposure;
+    uniforms.uToneMode.value = state.gl.toneMapping === THREE.AgXToneMapping ? 1 : 0;
     // The sky is a direction, not a place: keep the dome on the camera so an
     // off-centre welcome camera cannot bend every disc towards the origin.
     meshRef.current?.position.copy(state.camera.position);

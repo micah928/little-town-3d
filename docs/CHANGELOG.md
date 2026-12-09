@@ -37,6 +37,18 @@
 - 重新发布：`npm run build:share` 后用轻量音频 `npm run build:online:light`（会重建 `dist-online/`，保留 `dist-online/.git`），提交并推送 `dist-online` 的 `index.html`；也可用 GitHub Contents API 只替换 `index.html`。
 - 详细构建、缓存与验证记录见 `docs/online-distribution.md`。
 
+## 这一版新增（V1.4.0 · 渲染管线与四季影像）
+
+- **选择性 Bloom 有了遮挡**：泛光 pass 共享主 pass 的深度纹理，被屋面/墙体挡住的灯不再漏光；同时修掉「窗光四边形穿过屋面」和「假窗层盖住檐口」两处旧疾。
+- **抗锯齿换档**：SMAA 取代 4x MSAA（同机 1600x900 省 8.1 ms，P95 省 18.7 ms），`?aa=msaa` 可回退。
+- **阴影距离门**：只对离相机 220 m 内的表面采样阴影贴图，平均省 2.4 ms，draw call 与三角形一个没变（`?shadowRange=<米>`）。
+- **画质档位与自适应**：`?quality=high|low` 两档静态，外加运行时 governor（2 秒窗口、4 秒预热），低档在 1600x900 下 38.1 → 30.8 ms。
+- **水面重做**：去掉四条等距正弦（掠射角下的横线就是它们），改为沿流拉伸的噪声 + Schlick 菲涅尔 + 默认开启的半分辨率平面反射（`?reflect=off` 回退）。
+- **墙面程序化材质**：世界坐标驱动的雨痕、抹灰斑驳、苔藓与砖缝，带 `fwidth` 频带衰减防远处闪烁（`?wall=off` 对照）。
+- **雪夜微光**：夜间积雪不再是灰石色；初雪加速避免「下雪第一小时全干净」。
+- **调色 LUT**：`?grade=warm|cool|film` 三个预设，现场生成 32 立方 3D LUT，默认关闭。
+- **演示视频重做**：1 分钟，春 / 夏 / 秋 / 冬四段，每段 15 秒，配对应季节曲目；同时更新在线版。
+- 八节课的结论、代码落点、证据与开关分别记在 `docs/learning/`（索引见 `docs/learning/deliverables-2026-12.md`）。
 ## 这一版新增（V1.3.0）
 
 - 门真正成为城市事件源：54 樘临街实体门改为可旋转门扇，点击或 NPC 到入口派发 `lt-door-request`，门状态机 0.45 s 开 / 1.1 s 保持 / 0.45 s 关，最大角 1.35 rad；`lt-door-event` 只在门扇真正开始开/关时派发，音频契约不变。

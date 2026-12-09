@@ -9,6 +9,7 @@ import { GroundRenderer } from "../town/GroundRenderer";
 import { RoadRenderer, HISTORICAL_ROAD_TONE } from "../town/RoadRenderer";
 import { ParkRenderer } from "../town/ParkRenderer";
 import { RiverRenderer } from "../town/RiverRenderer";
+import { GPGPURiver } from "../particles/GPGPURiver";
 import { TraditionalBuildingRenderer } from "../traditional-buildings/TraditionalBuildingRenderer";
 import { RainbowBridgeRenderer } from "../bridges/RainbowBridgeRenderer";
 import { ShopfrontRenderer } from "../shopfronts/ShopfrontRenderer";
@@ -36,7 +37,21 @@ import { useSimulationStore } from "../store/useSimulationStore";
 import { useTownStore } from "../store/useTownStore";
 import { NORTHERN_SONG_STREETS, type StreetClass } from "../../data/styles/northern-song/street-config";
 
+import { defaultFoam } from "../quality";
+
 const SKY = "#cfd9d4";
+
+/**
+ * Foam is 65k points plus a compute pass. `?foam=0` forces it off, `?foam=1`
+ * forces it on, and with no flag the quality profile decides (low drops it).
+ */
+const FOAM_PARAM =
+  typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("foam");
+const FOAM_ENABLED = FOAM_PARAM === null ? defaultFoam() : FOAM_PARAM !== "0";
+
+/** `?shadow=0` drops the sun depth pass, the single most expensive pass here. */
+const SHADOWS_ENABLED =
+  typeof window === "undefined" || new URLSearchParams(window.location.search).get("shadow") !== "0";
 
 /**
  * Northern-Song Bianjing: river first, then streets, bridges, timber buildings
@@ -64,13 +79,21 @@ export function BianjingScene({ world }: { world: TownWorld }) {
     <>
       <color attach="background" args={[SKY]} />
       <fog attach="fog" args={[SKY, 190, 520]} />
-      <Lighting shadows bounds={170} sunIntensity={1.95} skyColor="#dbe6dd" groundColor="#cfc3a8" fillIntensity={1.55} />
+      <Lighting
+        shadows={SHADOWS_ENABLED}
+        bounds={170}
+        sunIntensity={1.95}
+        skyColor="#dbe6dd"
+        groundColor="#cfc3a8"
+        fillIntensity={1.55}
+      />
       <SkyDomeLive />
       <CameraController />
 
       <GroundRenderer world={world} showGrid={layers.grid} color={M.groundEarth} />
 
       {layers.river && world.river && <RiverRenderer river={world.river} />}
+      {layers.river && world.river && FOAM_ENABLED ? <GPGPURiver river={world.river} /> : null}
       <FogBanks world={world} />
       {layers.roads && <RoadRenderer world={world} tone={HISTORICAL_ROAD_TONE} kerbWidth={kerbWidth} />}
       {layers.green && <ParkRenderer world={world} color="#7f8f63" />}

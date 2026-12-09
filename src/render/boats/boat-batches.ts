@@ -83,7 +83,9 @@ export class BoatBatches {
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       // Instances move every frame; the base geometry bounds mean nothing.
       mesh.frustumCulled = false;
-      mesh.castShadow = true;
+      // Boats move every frame, so casting would force a shadow refresh per move.
+      // They are excluded on purpose (lesson 6): the frozen map stays valid.
+      mesh.castShadow = false;
       mesh.receiveShadow = spec.id === "hull" || spec.id === "cabin" || spec.id === "cargo";
       mesh.name = "boat-" + spec.id;
       return {

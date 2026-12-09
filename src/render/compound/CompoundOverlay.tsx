@@ -45,11 +45,11 @@ export function CompoundOverlay(): ReactElement | null {
   const quadGeometry = useMemo(() => new THREE.BoxGeometry(1, 1, 1), []);
   const markerGeometry = useMemo(() => new THREE.BoxGeometry(1, 1, 1), []);
   const plateMaterial = useMemo(
-    () => new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.72, depthWrite: false, toneMapped: false }),
+    () => new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.72, depthWrite: false }),
     []
   );
   const markerMaterial = useMemo(
-    () => new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.9, depthWrite: false, toneMapped: false }),
+    () => new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.9, depthWrite: false }),
     []
   );
   useEffect(
@@ -155,7 +155,7 @@ export function CompoundOverlay(): ReactElement | null {
           <bufferAttribute attach="attributes-position" args={[lineBuffer, 3]} usage={THREE.DynamicDrawUsage} />
           <bufferAttribute attach="attributes-color" args={[lineColours, 3]} usage={THREE.DynamicDrawUsage} />
         </bufferGeometry>
-        <lineBasicMaterial vertexColors transparent opacity={0.9} depthWrite={false} toneMapped={false} />
+        <lineBasicMaterial vertexColors transparent opacity={0.9} depthWrite={false} />
       </lineSegments>
     </>
   );

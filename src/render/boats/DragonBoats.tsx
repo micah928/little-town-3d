@@ -233,11 +233,14 @@ export function DragonBoats() {
     if (flagMesh.instanceColor) flagMesh.instanceColor.needsUpdate = true;
   });
 
+  // Boats used to cast shadows. They are the only moving casters in the town, and
+  // a moving caster forces a shadow refresh that costs ~30 ms per refresh; the
+  // trade taken in lesson 6 is no boat shadow.
   return (
     <group name="dragon-boats">
-      <instancedMesh ref={heads} name="dragon-heads" args={[geometry.head, lacquer, DRAGON_BOAT_CAPACITY]} frustumCulled={false} castShadow />
+      <instancedMesh ref={heads} name="dragon-heads" args={[geometry.head, lacquer, DRAGON_BOAT_CAPACITY]} frustumCulled={false} />
       <instancedMesh ref={eyes} name="dragon-eyes" args={[geometry.eye, trim, DRAGON_BOAT_CAPACITY]} frustumCulled={false} />
-      <instancedMesh ref={tails} name="dragon-tails" args={[geometry.tail, lacquer, DRAGON_BOAT_CAPACITY]} frustumCulled={false} castShadow />
+      <instancedMesh ref={tails} name="dragon-tails" args={[geometry.tail, lacquer, DRAGON_BOAT_CAPACITY]} frustumCulled={false} />
       <instancedMesh
         ref={skins}
         name="dragon-hull-stripes"
@@ -258,7 +261,7 @@ export function DragonBoats() {
       />
       <instancedMesh ref={drums} name="dragon-drums" args={[geometry.drum, trim, DRAGON_BOAT_CAPACITY]} frustumCulled={false} />
       <instancedMesh ref={drummers} name="dragon-drummers" args={[geometry.drummer, rower, DRAGON_BOAT_CAPACITY]} frustumCulled={false} />
-      <instancedMesh ref={flags} name="dragon-flags" args={[geometry.flag, flag, DRAGON_BOAT_CAPACITY * 2]} frustumCulled={false} castShadow />
+      <instancedMesh ref={flags} name="dragon-flags" args={[geometry.flag, flag, DRAGON_BOAT_CAPACITY * 2]} frustumCulled={false} />
     </group>
   );
 }

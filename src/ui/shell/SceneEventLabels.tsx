@@ -62,7 +62,9 @@ export function SceneEventLabels() {
         const distance = Math.hypot(label.x - camera.x, label.z - camera.z);
         return { label, distance, score: label.participants / (1 + distance / DISTANCE_SCALE) };
       })
-      .filter((entry) => entry.distance <= MAX_DISTANCE)
+      // A label with no one at it is noise: it floats over empty water reading
+      // "元日 0人". Only label events that actually drew a crowd.
+      .filter((entry) => entry.distance <= MAX_DISTANCE && entry.label.participants > 0)
       .sort((a, b) => b.score - a.score);
     const picked = scored.slice(0, MAX_LABELS);
     const capped = picked.map((entry) => entry.label);

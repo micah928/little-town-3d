@@ -12,7 +12,28 @@ export default defineConfig({
   plugins: [react()],
   build: shareBuild
     ? { cssCodeSplit: false, rollupOptions: { output: { inlineDynamicImports: true } } }
-    : {},
+    : {
+        // The app ships three + R3F + the Rapier wasm next to its own code, so a
+        // single 6 MB chunk re-downloads every engine upgrade in full. Splitting
+        // the vendors keeps the app chunk small and cacheable on its own.
+        // three is one 1.08 MB vendor chunk and cannot be split usefully; rapier
+        // is 4.3 MB but lazy, so it never sits on the critical path. Anything
+        // eager above this number is a regression worth looking at.
+        chunkSizeWarningLimit: 1200,
+        rollupOptions: {
+          output: {
+            manualChunks: (id: string) => {
+              if (id.includes("node_modules")) {
+                if (id.includes("@dimforge")) return "rapier";
+                if (id.includes("three")) return "three";
+                if (id.includes("@react-three")) return "r3f";
+                if (id.includes("react") || id.includes("scheduler")) return "react";
+              }
+              return undefined;
+            },
+          },
+        },
+      },
   server: {
     // Editor temp directories wedged the file watcher with EBUSY on this host.
     watch: { ignored: ["**/.*.tmpdir/**", "**/*.tmp"] }

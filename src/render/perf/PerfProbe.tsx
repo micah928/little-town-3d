@@ -12,6 +12,7 @@ import { frameStats } from "./frame-stats";
  */
 export function PerfProbe() {
   const scene = useThree((state) => state.scene);
+  const gl = useThree((state) => state.gl);
 
   useEffect(() => {
     (window as unknown as { __ltPerf?: unknown }).__ltPerf = frameStats;
@@ -25,8 +26,20 @@ export function PerfProbe() {
     }
   }, [scene]);
 
-  useFrame((state, delta) => {
-    frameStats.sample(delta * 1000, state.gl);
+  // The composer renders a frame in several passes and three resets `info` at the
+  // start of every `render()` call, so reading it once after the composer reports
+  // only the last full-screen quad (1 call, 1 triangle). Keep the counters across
+  // the whole frame and clear them after sampling instead.
+  useEffect(() => {
+    gl.info.autoReset = false;
+    return () => {
+      gl.info.autoReset = true;
+    };
+  }, [gl]);
+
+  useFrame((_state, delta) => {
+    frameStats.sample(delta * 1000, gl);
+    gl.info.reset();
   });
 
   return null;

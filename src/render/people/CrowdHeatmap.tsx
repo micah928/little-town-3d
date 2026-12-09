@@ -28,7 +28,6 @@ export function CrowdHeatmap() {
         transparent: true,
         opacity: 0.72,
         depthWrite: false,
-        toneMapped: false,
         vertexColors: false,
       }),
     [],

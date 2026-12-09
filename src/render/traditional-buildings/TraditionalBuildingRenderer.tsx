@@ -39,6 +39,7 @@ import {
 } from "../../world/historical-buildings/entrance-steps";
 import { buildCompound, isCompoundArchetype } from "./compound-layout";
 import { solarState } from "../environment/sky/solar";
+import { SNOW_SHEEN, snowSheenIntensity } from "../environment/snow-light";
 import { dayOfYear } from "../environment/sky/sky-direction";
 import { useSimulationStore } from "../store/useSimulationStore";
 import {
@@ -49,6 +50,8 @@ import {
   createWindowGlowSink,
   type WindowGlowQuad,
 } from "./window-glow";
+import { BLOOM_LAYER } from "../postprocessing/bloom-layer";
+import { MODULE_ADDITIVE_GAIN, WINDOW_GLOW_GAIN } from "../postprocessing/post-settings";
 import { reportStreet } from "./structure-report";
 import type {
   StructureBand,
@@ -1089,6 +1092,91 @@ export function TraditionalBuildingRenderer({
     }
   });
 
+/**
+ * Wall patina: weathering streaks, patchy moss near the ground and a slow
+ * brightness mottling, all driven by world position so the batched walls need no
+ * UVs. `?wall=off` restores the flat colour for A/B captures.
+ */
+const WALL_PATINA =
+  typeof window === "undefined" || new URLSearchParams(window.location.search).get("wall") !== "off";
+
+/** Value noise + three-octave fBm; functions live at file scope, not in main(). */
+const PATINA_NOISE = `
+float wallHash(vec2 p) {
+  p = fract(p * vec2(127.11, 311.7));
+  p += dot(p, p + 34.23);
+  return fract(p.x * p.y);
+}
+
+float wallNoise(vec2 p) {
+  vec2 cell = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  float a = wallHash(cell);
+  float b = wallHash(cell + vec2(1.0, 0.0));
+  float c = wallHash(cell + vec2(0.0, 1.0));
+  float d = wallHash(cell + vec2(1.0, 1.0));
+  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float wallFbm(vec2 p) {
+  return 0.5 * wallNoise(p) + 0.25 * wallNoise(p * 2.03 + 5.7) + 0.125 * wallNoise(p * 4.01 - 3.1);
+}
+`;
+
+function applyWallPatina(material: THREE.MeshLambertMaterial, strength: number, joints: boolean): void {
+  // The cache key is set even when the patina is off so probes can still find the
+  // wall batches (`?wall=off` must be identifiable, not invisible).
+  material.customProgramCacheKey = () => "wall-patina-v1-" + strength + (joints ? "-joints" : "");
+  if (!WALL_PATINA) return;
+  material.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vWallWorld;\nvarying vec3 vWallNormal;")
+      .replace(
+        "#include <begin_vertex>",
+        [
+          "#include <begin_vertex>",
+          "vWallWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;",
+          "vWallNormal = normalize(mat3(modelMatrix) * normal);",
+        ].join("\n")
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        "#include <common>\n#define WALL_PATINA " + strength.toFixed(2) + "\nvarying vec3 vWallWorld;\nvarying vec3 vWallNormal;\n" + PATINA_NOISE
+      )
+      // Vertical streaks: the sample is stretched in Y, so the pattern runs down
+      // the wall the way rain and dirt actually do.
+      .replace(
+        "#include <color_fragment>",
+        [
+          "#include <color_fragment>",
+          "float wallStreak = wallFbm(vec2((vWallWorld.x + vWallWorld.z) * 0.85, vWallWorld.y * 0.16));",
+          "float wallWeather = 1.0 - 0.30 * WALL_PATINA * smoothstep(0.2, 0.8, wallStreak);",
+          "float wallMottle = 1.0 + 0.09 * (wallFbm(vec2(vWallWorld.x, vWallWorld.z) * 4.0) - 0.5);",
+          "diffuseColor.rgb *= wallWeather * wallMottle;",
+          // Moss only where the wall meets the ground, and only in patches: the
+          // height gate alone would paint a solid green skirting board.
+          "float wallMossMap = wallFbm(vec2(vWallWorld.x * 1.6 + 11.0, vWallWorld.z * 1.6 - 5.0));",
+          "float wallMossHeight = smoothstep(3.4, 0.5, vWallWorld.y);",
+          "float wallMoss = wallMossHeight * smoothstep(0.34, 0.74, wallMossMap) * WALL_PATINA;",
+          "diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.60, 0.72, 0.50), wallMoss * 0.8);",
+          // Brick joints: the wall batch is merged and has no UVs, so the courses
+          // are derived from world position, projected onto whichever axis the
+          // face looks along (a cheap two-axis version of triplanar mapping).
+          "vec3 wallAbsNormal = abs(vWallNormal);",
+          "vec2 wallCourse = wallAbsNormal.x > wallAbsNormal.z ? vec2(vWallWorld.z, vWallWorld.y) : vec2(vWallWorld.x, vWallWorld.y);",
+          "vec2 wallGrid = wallCourse * vec2(3.4, 7.6);",
+          "vec2 wallInCell = abs(fract(wallGrid) - 0.5);",
+          "float wallJoint = smoothstep(0.40, 0.50, max(wallInCell.x, wallInCell.y));",
+          // Same anti-aliasing argument as the water octaves: once one pixel spans
+          // most of a brick, the course pattern is noise, so fade it out.
+          "float wallJointFade = 1.0 - smoothstep(0.35, 0.9, length(fwidth(wallGrid)));",
+          joints ? "diffuseColor.rgb *= mix(1.0, mix(1.0, 0.78, wallJoint), wallJointFade);" : "",
+        ].join("\n")
+      );
+  };
+}
   // Lambert, not Standard: the palette is flat-shaded with roughness ≥ 0.8, so
   // the PBR specular lobe never shows, but it is paid for on every covered
   // pixel. Measured on the 1920×1080 bird's-eye: -1.0 ms for the whole town.
@@ -1099,10 +1187,14 @@ export function TraditionalBuildingRenderer({
 
     const timberDark = lit({ color: palette.timberDark });
     const timberWarm = lit({ color: palette.timberWarm });
+    const plaster = lit({ color: palette.wallPlaster });
+    const brick = lit({ color: palette.wallBrick });
+    applyWallPatina(plaster, 0.7, false);
+    applyWallPatina(brick, 0.5, true);
     return {
       stone: lit({ color: palette.stoneBank }),
-      plaster: lit({ color: palette.wallPlaster }),
-      brick: lit({ color: palette.wallBrick }),
+      plaster,
+      brick,
       timberDark,
       timberWarm,
       // 椽檩成批只为能整批开关，不该多出一份材质：直接复用木构那两份实例。
@@ -1120,22 +1212,40 @@ export function TraditionalBuildingRenderer({
 
   // 窗光：一批加法光面。白天只把材质 opacity 归零并整批不画，几何与材质都不重建；
   // 门控与四盏场地灯同一口径——都读太阳高度，不读固定黄昏窗。
+  const glowLattice = useMemo(() => createWindowGlowLattice(), []);
+  // 加法光面在 composer 的线性缓冲里叠得比旧 sRGB 缓冲更亮（实测约 1.5×），
+  // 前墙与屋面上因此会浮出本不该那么显眼的窗光块。主通道按补偿增益压回来，
+  // 泛光另用一份代理网格：同一份几何、同一张窗棂贴图，只活在 layer 1。
   const glowMaterial = useMemo(
     () =>
       new THREE.MeshBasicMaterial({
         vertexColors: true,
         color: "#ffffff",
-        alphaMap: createWindowGlowLattice(),
+        alphaMap: glowLattice ?? undefined,
         blending: THREE.AdditiveBlending,
         transparent: true,
         opacity: 0,
         depthWrite: false,
-        toneMapped: false,
         side: THREE.DoubleSide,
       }),
-    []
+    [glowLattice]
+  );
+  const glowProxyMaterial = useMemo(
+    () =>
+      new THREE.MeshBasicMaterial({
+        vertexColors: true,
+        color: "#ffffff",
+        alphaMap: glowLattice ?? undefined,
+        blending: THREE.AdditiveBlending,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      }),
+    [glowLattice]
   );
   const glowRef = useRef<THREE.Mesh | null>(null);
+  const glowProxyRef = useRef<THREE.Mesh | null>(null);
   const glowCheck = useRef(0);
 
   // Snow lies on the roof planes but not on the ridge: the bone of the roof
@@ -1143,6 +1253,8 @@ export function TraditionalBuildingRenderer({
   const snowMaterial = useMemo(() => {
     const material = new THREE.MeshLambertMaterial({
       color: "#eef2ee",
+      emissive: SNOW_SHEEN.clone(),
+      emissiveIntensity: 0,
       transparent: true,
       opacity: 0,
       depthWrite: false,
@@ -1189,10 +1301,12 @@ export function TraditionalBuildingRenderer({
   useEffect(
     () => () => {
       glowMaterial.dispose();
+      glowProxyMaterial.dispose();
+      glowLattice?.dispose();
       snowMaterial.dispose();
       wetMaterial.dispose();
     },
-    [glowMaterial, snowMaterial, wetMaterial]
+    [glowLattice, glowMaterial, glowProxyMaterial, snowMaterial, wetMaterial]
   );
   useEffect(
     () => () => {
@@ -1200,6 +1314,12 @@ export function TraditionalBuildingRenderer({
     },
     [batches]
   );
+
+  // 窗光是唯一天黑必然存在的一批加法光面，正好当选择性泛光的稳定来源；
+  // 代理网格用 set：只进泛光缓冲，主通道一眼都不画它。
+  useEffect(() => {
+    glowProxyRef.current?.layers.set(BLOOM_LAYER);
+  }, [batches.glowGeometry]);
   useFrame((_, delta) => {
     // 0.25 s 一次，与 WeatherRig 的昼夜读数同频：只写标量，不新建任何对象。
     glowCheck.current -= delta;
@@ -1210,9 +1330,14 @@ export function TraditionalBuildingRenderer({
     const night = time
       ? solarState(time.minuteOfDay, time.calendar ? dayOfYear(time.calendar.gregorian) : 1).nightFactor
       : 0;
-    if (Math.abs(glowMaterial.opacity - night) > 0.004) glowMaterial.opacity = night;
+    const glowLevel = night * (MODULE_ADDITIVE_GAIN === 1 ? 1 : WINDOW_GLOW_GAIN);
+    if (Math.abs(glowMaterial.opacity - glowLevel) > 0.004) glowMaterial.opacity = glowLevel;
+    // 代理网格保持原始亮度，阈值看到的仍是改造前那份光。
+    if (Math.abs(glowProxyMaterial.opacity - night) > 0.004) glowProxyMaterial.opacity = night;
     const mesh = glowRef.current;
     if (mesh) mesh.visible = night > 0.004;
+    const proxy = glowProxyRef.current;
+    if (proxy) proxy.visible = night > 0.004;
 
     const climate = engine?.weather.climateFor(engine.clock.totalMinutes);
     // Roof-sun and roof-shade sit on the same merged mesh; the shader below
@@ -1223,6 +1348,9 @@ export function TraditionalBuildingRenderer({
     const snowTarget = (roofSun + roofShade) / 2;
     snowLevel.current += (snowTarget - snowLevel.current) * 0.12;
     snowMaterial.opacity = snowLevel.current * 0.62;
+    // Snow is lit-only, so at night the blanket would vanish; a cold sheen keeps
+    // it readable without turning the roof into a lantern.
+    snowMaterial.emissiveIntensity = snowSheenIntensity(time?.minuteOfDay ?? 0, snowLevel.current);
     const snowMesh = snowRef.current;
     if (snowMesh) snowMesh.visible = snowLevel.current > 0.01;
 
@@ -1309,12 +1437,20 @@ export function TraditionalBuildingRenderer({
       )}
 
       {batches.glowGeometry && (
-        <mesh
-          ref={glowRef}
-          name="window-glow"
-          geometry={batches.glowGeometry}
-          material={glowMaterial}
-        />
+        <>
+          <mesh
+            ref={glowRef}
+            name="window-glow"
+            geometry={batches.glowGeometry}
+            material={glowMaterial}
+          />
+          <mesh
+            ref={glowProxyRef}
+            name="window-glow-bloom"
+            geometry={batches.glowGeometry}
+            material={glowProxyMaterial}
+          />
+        </>
       )}
 
       {/* 实墙门扇：每栋一枚实例，静置角度与旧静态板门一致；点击门洞时绕左门轴转开。 */}

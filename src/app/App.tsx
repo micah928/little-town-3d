@@ -10,6 +10,8 @@ import { TimelineConsole } from "../ui/shell/TimelineConsole";
 import { ScrollBackdrop } from "../ui/shell/ScrollBackdrop";
 import { SeasonInfoPanel } from "../ui/calendar/SeasonInfoPanel";
 import { readCrowdBenchParams } from "../render/crowd-bench/crowd-bench-params";
+import { BridgeheadStandPanel } from "../ui/bridgehead/BridgeheadStandPanel";
+import { readBridgeheadTestParams } from "../render/bridgehead/bridgehead-params";
 import { CanvasErrorBoundary } from "../boot/CanvasErrorBoundary";
 import { bootMark, bootStage } from "../boot/boot-progress";
 import { AudioSystem } from "../audio/AudioSystem";
@@ -109,6 +111,23 @@ export function App() {
     useTownStore.setState({ layers: restorePlanLayers(useTownStore.getState().layers, planLayers.current) });
     planLayers.current = [];
   }, [mode]);
+
+  // ?scene=bridgehead-physics-test keeps the host canvas and shell frame, but
+  // swaps the city for the stand and its own panel.
+  if (readBridgeheadTestParams(window.location.search)) {
+    return (
+      <div className="app-root bridgehead-stand">
+        <main className="app-center">
+          <div className="app-canvas">
+            <CanvasErrorBoundary>
+              <TownCanvas />
+            </CanvasErrorBoundary>
+          </div>
+        </main>
+        <BridgeheadStandPanel />
+      </div>
+    );
+  }
 
   // ?bench=crowd swaps the whole console for the crowd-rendering benchmark.
   const bench = readCrowdBenchParams(window.location.search);

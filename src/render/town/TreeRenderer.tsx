@@ -4,6 +4,7 @@ import * as THREE from "three";
 import type { TownProp } from "../../world/types";
 import type { Season } from "../../simulation/calendar/calendar-types";
 import { useSimulationStore } from "../store/useSimulationStore";
+import { SNOW_SHEEN, snowSheenIntensity } from "../environment/snow-light";
 
 const TRUNK_COLOR = "#7a6350";
 
@@ -37,7 +38,12 @@ export function TreeRenderer({ trees }: { trees: TownProp[] }) {
     canopyGeo.translate(0, 2.1, 0);
 
     const trunkMat = new THREE.MeshStandardMaterial({ color: TRUNK_COLOR, roughness: 0.95 });
-    const canopyMat = new THREE.MeshStandardMaterial({ roughness: 0.85, flatShading: true });
+    const canopyMat = new THREE.MeshStandardMaterial({
+      roughness: 0.85,
+      flatShading: true,
+      emissive: SNOW_SHEEN.clone(),
+      emissiveIntensity: 0,
+    });
 
     const trunkMesh = new THREE.InstancedMesh(trunkGeo, trunkMat, Math.max(1, trees.length));
     const canopyMesh = new THREE.InstancedMesh(canopyGeo, canopyMat, Math.max(1, trees.length));
@@ -82,6 +88,10 @@ export function TreeRenderer({ trees }: { trees: TownProp[] }) {
     const targetSnow =
       engine.weather.climateFor(engine.clock.totalMinutes).surfaces?.canopy.coverage ?? 0;
     const nextSnow = snowRef.current + (targetSnow - snowRef.current) * Math.min(1, delta * 2.5);
+    // Canopy snow is a colour lerp, so at night it needs the same sheen the
+    // ground and roofs get or the trees look bare while the town is buried.
+    (canopyMesh.material as THREE.MeshStandardMaterial).emissiveIntensity =
+      snowSheenIntensity(engine.clock.time.minuteOfDay, nextSnow) * 0.6;
     const seasonChanged = season !== seasonRef.current;
     const progressChanged = Math.abs(progress - progressRef.current) > 0.004;
     const snowChanged = Math.abs(nextSnow - snowRef.current) > 0.004;

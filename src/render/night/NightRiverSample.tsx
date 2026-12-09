@@ -6,8 +6,17 @@ import { useSimulationStore } from "../store/useSimulationStore";
 import { isNightMinute, planNightSample, type NightSurfacePlan } from "./night-sample-plan";
 import { solarState } from "../environment/sky/solar";
 import { dayOfYear } from "../environment/sky/sky-direction";
+import { MODULE_ADDITIVE_GAIN } from "../postprocessing/post-settings";
 
 const SURFACE_COLOR = "#ffffff";
+
+/**
+ * Everything in this file is additive night light. Under the composer that light
+ * lands in a linear HDR buffer instead of the sRGB framebuffer, so the authored
+ * opacities read roughly 1.5x stronger — enough to wash walls and roofs out.
+ * MODULE_ADDITIVE_GAIN scales back only on the composer path; ?post=0 is untouched.
+ */
+const COMPOSITE_GAIN = MODULE_ADDITIVE_GAIN;
 
 function makeSurfaceMaterial(opacity: number, vertexColors = true): THREE.MeshBasicMaterial {
   return new THREE.MeshBasicMaterial({
@@ -19,7 +28,6 @@ function makeSurfaceMaterial(opacity: number, vertexColors = true): THREE.MeshBa
     depthWrite: false,
     depthTest: true,
     side: THREE.DoubleSide,
-    toneMapped: false,
     polygonOffset: true,
     polygonOffsetFactor: -2,
     polygonOffsetUnits: -2,
@@ -83,11 +91,11 @@ export function NightRiverSample({ world }: { world: TownWorld }) {
   }, []);
 
   useEffect(() => {
-    surfaceMaterial.opacity = lampFactor * 0.46;
-    windowMaterial.opacity = lampFactor * 0.98;
-    pagodaMaterial.opacity = lampFactor * 0.58;
+    surfaceMaterial.opacity = lampFactor * 0.46 * COMPOSITE_GAIN;
+    windowMaterial.opacity = lampFactor * 0.98 * COMPOSITE_GAIN;
+    pagodaMaterial.opacity = lampFactor * 0.58 * COMPOSITE_GAIN;
     for (const key of Object.keys(BRIDGE_STYLE) as Array<keyof BridgeBatches>) {
-      bridgeMaterials[key].opacity = lampFactor * BRIDGE_STYLE[key].opacity;
+      bridgeMaterials[key].opacity = lampFactor * BRIDGE_STYLE[key].opacity * COMPOSITE_GAIN;
     }
   }, [bridgeMaterials, lampFactor, pagodaMaterial, surfaceMaterial, windowMaterial]);
 
