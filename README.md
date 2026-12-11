@@ -3,13 +3,13 @@
 **一座可运行的北宋汴京三维城。** 昼夜、四季、天气、节庆、一千二百名居民的一日行程，以及 39 条真实录音组成的声景，都跑在同一套模拟里。
 
 <p align="center">
-  <a href="https://micah928.github.io/little-town-3d-web/little-town-3d-promo.mp4">
-    <img src="https://micah928.github.io/little-town-3d-web/video-cover.jpg" alt="《汴京图志·东京梦华》1 分钟演示视频：春夏秋冬四季" width="100%">
+  <a href="https://micah928.github.io/little-town-3d-web/little-town-3d-promo-seasons.mp4">
+    <img src="https://micah928.github.io/little-town-3d-web/video-cover-seasons.jpg" alt="《汴京图志·东京梦华》四季演示片：1080p / 56 秒" width="100%">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://micah928.github.io/little-town-3d-web/little-town-3d-promo.mp4"><b>▶ 观看 1 分钟演示视频（春夏秋冬）</b></a>
+  <a href="https://micah928.github.io/little-town-3d-web/little-town-3d-promo.mp4"><b>▶ 观看四季演示片（1080p · 56 秒）</b></a>
   ·
   <a href="https://micah928.github.io/little-town-3d-web/">在线版</a>
 </p>
